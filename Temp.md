@@ -1,4 +1,4 @@
-* the reason initial loading is slow is because many modules are loaded as eager loading, see see imports list in app.module.ts. You can consider to change to lazy loading or preloading
+* the reason initial loading is slow is because many modules are loaded as eager loading, see the imports list in app.module.ts. You may consider to change to lazy loading or preloading
 * auth service contains:
   * a bearer token 
   * a getToken method that returns the stored token, return null if not exist
