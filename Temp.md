@@ -28,5 +28,28 @@
     * if status code is 401, call the refreshUser. If it returns true, call getToken to get the bearer token, clone the http request to add bearer token in header then send the request again
     * optionally handle other errors that needs only a generic handling, e.g. for 500 server error just display a message on screen
 
+```javascript
+const asyncTask$ = timer(1000).pipe(
+  tap(()=>console.log('t', Date.now()))
+);
+
+throwError(400).pipe(
+  catchError(err => { 
+    switch(err) {
+    case 300:
+       throw new Error('300');
+       break;
+    case 400:
+       return of(err).pipe(delayWhen(() => asyncTask$));
+       break;
+    default:
+      return of(err);
+    }
+  })
+).subscribe(value=> {
+   console.log('s', Date.now());
+});
+```
+
 
  
