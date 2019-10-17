@@ -1,3 +1,16 @@
+Assume the server side is protected by OAuth2 Authorization Server and Resource Server:
+* as an Authorization Server, it contains a token endpoint
+  * when no userID or password is passed to it, it tries to get userID from the forms authentication ticket
+    * if found, create new token
+    * if not found, return 400 error
+  * when username and password are password to it, it verifies the correctness of them
+    * if correct, create new token
+    * if incorrect, return 400 error
+* as an Resource Server, if the token passed to server is incorrect or expired, return 401 error
+* as a web api site, most of the resource endpoints are protected by a custom authorize attribute, which returns 403 error if either token or forms authentication ticket does not exist
+
+Next let us consider the Angular side feature.
+
 ##### 1. auth service contains
 * a bearer token 
 * a getToken method that returns the stored token, return null if not exist
