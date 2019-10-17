@@ -40,5 +40,5 @@ Next let us consider the Angular side features. How do we properly divide the du
 * add pipe with error handling code to the http call result
   * if status code is 400, ask auth service to redirect user to the login page
   * if status code is 401, call the refreshUser. If it returns true, call getToken to get the bearer token, clone the http request to add bearer token in header then send the request again
-  * optionally handle other errors that needs only a generic handling, e.g. for 500 server error just display a message on screen
+  * optionally handle other errors that needs only a generic handling, e.g. for 403 (Forbidden) error and 500 server error just display a message on screen
 
