@@ -9,7 +9,7 @@ Assume the server side is protected by OAuth2 Authorization Server and Resource 
 * as an Resource Server, if the token passed to server is incorrect or expired, return 401 (Unauthorized) error
 * as a web api site, most of the resource endpoints are protected by a custom authorize attribute, which returns 403 (Forbidden) error if either token or forms authentication ticket does not exist
 
-Next let us consider the Angular side features. How do we properly divide the duties of auth service, Login guard, and http interceptor? Auth service, as a service, provides backbone to the login guard and http interceptor, thus it should do as much work as possible, so it make the other two dedicate to the work they are intend to do. Between login guard and http interceptor, login guard is a higher-level of concept, therefore it should only concern of user info (e.g. userID, roles) not token, whereas http interceptor should concern token only.
+Next let us consider the Angular side features. How do we properly divide the duties of auth service, login guard, and http interceptor? Auth service, as a service, provides backbone to the login guard and http interceptor, thus it should do as much work as possible, so it make the other two dedicate to the work they are intend to do. Between login guard and http interceptor, login guard is a higher-level of concept, therefore it should only concern of user info (e.g. userID, roles) not token, whereas http interceptor should concern token only.
 
 ##### 1. auth service contains
 * a bearer token 
