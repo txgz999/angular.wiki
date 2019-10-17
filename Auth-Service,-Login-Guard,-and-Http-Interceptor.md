@@ -1,4 +1,4 @@
-##### auth service contains
+##### 1. auth service contains
 * a bearer token 
 * a getToken method that returns the stored token, return null if not exist
 * a fetchToken method, with a parameter of boolean requiresNew, which returns an Observable
@@ -18,11 +18,11 @@
 * an extendTicket method used by the idle service and the timeout monitor service
 * a login method that returns an Observable<boolean>: passing the user name and password that user provides to server to authenticate. If token receives, return true, otherwise return false
 
-##### login(auth) guard
+##### 2. login(auth) guard
 * in canActivate method (which returns Observable<boolean>), starts from the call to fetchUserInfo of the auth service, then pipe the result to a switchMap to check userInfo. If it is null, ask auth service to redirect user to the login page and return false. If it is not null, then return true          
 * (optionally) you make need a separate role guard to check if user have certain role, which can be set in data parameter in the router mapping (e.g. this component can be accessed only by users with this role), but that is another story
 
-##### http interceptor
+##### 3. http interceptor
 * in the intercept method: call getToken of the auth service. If token exists clone the http request to add bearer token in header and send. Otherwise send the original request 
 * add pipe with error handling code to the http call result
   * if status code is 400, ask auth service to redirect user to the login page
