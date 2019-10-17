@@ -18,7 +18,7 @@
 * an extendTicket method used by the idle service and the timeout monitor service
 * a login method that returns an Observable<boolean>: passing the user name and password that user provides to server to authenticate. If token receives, return true, otherwise return false
 
-##### 2. login(auth) guard
+##### 2. login guard (auth guard)
 * in the CanActivate method (which returns Observable<boolean>), starts from the call to fetchUserInfo of the auth service, then pipe the result to a switchMap to check userInfo. If it is null, ask auth service to redirect user to the login page and return false. If it is not null, then return true          
 * (optionally) we may need a separate role guard to check if user have certain role, which can be set in data parameter in the router mapping (e.g. this component can be accessed only by users with this role), but that is another story
 
