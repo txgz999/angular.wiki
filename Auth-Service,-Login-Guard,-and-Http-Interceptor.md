@@ -9,25 +9,24 @@ Assume the server side is protected by OAuth2 Authorization Server and Resource 
 * as an Resource Server, if the token passed to server is incorrect or expired, return 401 (Unauthorized) error
 * as a web api site, most of the resource endpoints are protected by a custom authorize attribute, which returns 403 (Forbidden) error if either token or forms authentication ticket does not exist
 
-Next let us consider the Angular side features. How do we properly divide the duties of auth service, login guard, and http interceptor? Auth service, as a service, provides backbone to the login guard and http interceptor, thus it should do as much work as possible, so it make the other two dedicate to the work they are intend to do. Between login guard and http interceptor, login guard is a higher-level of concept, therefore it should only concern of user info (e.g. userID, roles) not token, whereas http interceptor should concern token only.
+Next let us consider the Angular side features. How do we properly divide the duties of auth service, login guard, and http interceptor? Auth service, as a service, provides backbone to the login guard and http interceptor, thus it should do as much work as possible (e.g. holds token and user info, get them from server), so the other two can dedicate to the work they are intend to do. Between login guard and http interceptor, login guard is a higher-level concept, therefore it should only concern of user info (e.g. userID, roles) not token.
 
 ##### 1. auth service contains
-* a bearer token 
-* a getToken method that returns the stored token, return null if not exist
-* a fetchToken method, with a parameter of boolean requiresNew, which returns an Observable
-  * if token exists and requiresNew is false, return it
-  * otherwise request a new token from server (based on ticket), return it   
+* a private bearer token, and expose it via a getToken method
 * a private behavior subject to hold userInfo, and expose it as a getUserInfo Observable 
-* a fetchUserInfo method that returns an Observable
-  * if userInfo exists, return it
-    * otherwise if token not exist, call fetchToken
-  * if token exists, request userInfo from server
-    * otherwise return null    
+* a refreshToken method that requests a new token from server and updates the stored token
+* a refreshUserInfo method that requests user info from server, updates the userInfo subject
 * a refreshUser method, which returns an Observable<boolean>, does the following:
-  * call fetchToken with requiresNew set to true
-  * if token exists, request userInfo from server
+  * request token from server (by calling refreshToken)
+  * if token exists, request userInfo from server (by calling refreshUserInfo)
   * return true if both calls are successful
   * make sure no more than one such calls are running at the same time (see https://blog.angularindepth.com/top-10-ways-to-use-interceptors-in-angular-db450f8a62d6)
+* a fetchToken method: return stored token if exists, otherwise request a new token and new user info from server and return the new token (i.e. fetchToken = getToken + refreshToken + refreshUserInfo)  
+* a fetchUserInfo method (fetchUserInfo = getUserInfo + refreshUserInfo + fetchToken)
+  * if userInfo exists, return it (by calling getUserInfo)
+  * if userInfo not exist
+    * if token exist, request userInfo from server (by calling refreshUserInfo) 
+    * if token not exist, request token and userInfo from server (by calling fetchToken then getUserInfo)  
 * an extendTicket method used by the idle service and the timeout monitor service
 * a login method that returns an Observable<boolean>: passing the user name and password that user provides to server to authenticate. If token receives, return true, otherwise return false
 
