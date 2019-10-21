@@ -9,7 +9,7 @@ Assume the server side is protected by OAuth2 Authorization Server and Resource 
 * as an Resource Server, if the token passed to server is incorrect or expired, return 401 (Unauthorized) error
 * as a web api site, most of the resource endpoints are protected by a custom authorize attribute, which returns 403 (Forbidden) error if either token or forms authentication ticket is missing or is invalid
 
-Next let us consider the Angular side features. How do we properly divide the duties of auth service, login guard, and http interceptor? Auth service, as a service, provides backbone to the login guard and http interceptor (as well as other entities such as head component and login component), thus it should do as much work as possible (e.g. holds token and user info, get them from server), so the other two can dedicate to the work they are suppose to do. Between login guard and http interceptor, login guard is a higher-level concept, therefore it should only concern of user info (e.g. userID, roles) not token.
+Next let us consider the Angular side features. How do we properly divide the duties of auth service, login guard, and http interceptor? Auth service, as a service, provides backbone to the login guard and http interceptor (as well as other entities such as head component and login component), thus it should do as much work as possible (e.g. holds token and user info, get them from server), so the other two can dedicate to the work they are supposed to do. Between login guard and http interceptor, login guard is a higher-level concept, therefore it should only concern of user info (e.g. userID, roles) not token.
 
 ##### 1. auth service contains
 * a private bearer token, and expose it via a getToken method
@@ -41,4 +41,4 @@ Next let us consider the Angular side features. How do we properly divide the du
 * subscribe to the getUserInfo Observable of the auth service, and display the user name
 
 ##### 5. login component
-* provider form for user to submit userID and password, then call the login method of the auth service. If it returns true, redirect user to the home page  
+* provide form for user to submit userID and password, then call the login method of the auth service. If it returns true, redirect user to the home page  
