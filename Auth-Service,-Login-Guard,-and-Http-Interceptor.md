@@ -39,6 +39,7 @@ Next let us consider the Angular side features. How do we properly divide the du
 
 ##### 4. head component
 * subscribe to the getUserInfo Observable of the auth service, and display the user name
+* provide logout link which calls the logout method of the auth service
 
 ##### 5. login component
 * provide form for user to submit userID and password, then call the login method of the auth service. If it returns true, redirect user to the home page  
