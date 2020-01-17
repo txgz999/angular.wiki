@@ -1,3 +1,4 @@
+* sanjiv kumar, [Complete beginner guide to publish an Angular library to npm](https://medium.com/@esanjiv/complete-beginner-guide-to-publish-an-angular-library-to-npm-d42343801660)
 * Alexis Hevia, [The magic behind npm link](https://medium.com/@alexishevia/the-magic-behind-npm-link-d94dcb3a81af) (use `npm root -g` to find your global node_modules directory)
 
 * Tomas Trajan, [The Best Way To Unsubscribe RxJS Observables In The Angular Applications!](https://blog.angularindepth.com/the-best-way-to-unsubscribe-rxjs-observable-in-the-angular-applications-d8f9aa42f6a0)
