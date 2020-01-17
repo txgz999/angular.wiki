@@ -1,3 +1,4 @@
+* angular.io, [Creating Libraries](https://angular.io/guide/creating-libraries)
 * Sanjiv Kumar, [Complete beginner guide to publish an Angular library to npm](https://medium.com/@esanjiv/complete-beginner-guide-to-publish-an-angular-library-to-npm-d42343801660)
 * Alexis Hevia, [The magic behind npm link](https://medium.com/@alexishevia/the-magic-behind-npm-link-d94dcb3a81af) (use `npm root -g` to find your global node_modules directory) (Library support is added in Angular 6)
 
