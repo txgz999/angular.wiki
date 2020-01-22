@@ -1,6 +1,8 @@
 Schematics provides a way to create and modify files.
 
-* https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4
+* Tomas Trajan, [Total Guide To Custom Angular Schematics](https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4)
+
+### Steps
 
 1) install schematics tool
 * `npm install -g @angular-devkit/schematics-cli`
