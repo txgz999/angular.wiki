@@ -31,6 +31,5 @@ import { MyLibModule  } from 'my-lib';
 *  ng build --base-href="/my-test/" --prod
 *  create a virtual directory in IIS, my-test, pointing to the build destination folder: my-test/dist/my-test
 *  add url rewrite rule
-*  then we can access the site via 
-> http://localhost/my-test
+*  then we can access the site via `http://localhost/my-test`
 
