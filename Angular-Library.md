@@ -7,16 +7,20 @@
 * `ng new my-workspace --create-application=false`
 * `cd my-workspace`
 * `ng generate library my-lib`
+* (optional) modify my-lib/package.json to give a unique name to the library (instead of using my-lib)
+```xml
+  "name": "txgz999-my-lib",
+```
 * `ng build`
 * `cd dist/my-lib`
 * `npm link`
 
 2) create an angular application that consumes the library, from any parent folder
 * `ng new my-test`
-* `npm link my-lib`
+* `npm link txgz999-my-lib`
 * modify app.module.ts to import my-lib module
 ```javascript
-import { MyLibModule  } from 'my-lib';
+import { MyLibModule  } from 'txgz999-my-lib';
 
 @NgModule({
    ...
@@ -44,7 +48,7 @@ Here production use means production use of the library, not production web site
 * `ng new my-workspace --create-application=false`
 * `cd my-workspace`
 * `ng generate library my-lib`
-* modify my-lib/package.json to giave a unique name to the library
+* modify my-lib/package.json to give a unique name to the library
 ```xml
   "name": "txgz999-my-lib",
 ```
