@@ -1,3 +1,5 @@
+* Will Taylor, [A complete guide to Angular libraries](https://willtaylor.blog/complete-guide-to-angular-libraries/)
+
 ### Basic Steps to Create and Use a Angular Library
 
 1) create an angular library for shared components, from any parent folder
