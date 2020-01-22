@@ -1,4 +1,5 @@
 * https://angular.io/guide/creating-libraries
+* https://angular.io/guide/schematics-for-libraries#schematics-for-libraries
 * Will Taylor, [A complete guide to Angular libraries](https://willtaylor.blog/complete-guide-to-angular-libraries/)
 * `t***9**/F***2020#S*******`
 
