@@ -3,6 +3,8 @@
 
 See https://stackoverflow.com/questions/19578796/what-is-the-save-option-for-npm-install/19578808
 
+Also notice the shortcut for `--save-dev` is `-D`.
+
 ### Deploy to IIS
 
 Essentially just need to run ng build then copy the output folder to IIS. But notice when we run project in Angular developement server, when you navigate from browser address bar to url within the project root url, e.g. http://localhost:4200/mytest would be redirected to http://localhost:4200/index.html. In IIS, same request would likely got 404 response. In order to make the application to behave the same as the Angular Development Server, we need to install  URL Rewrite Module, then need to config the rewrite rule in web.config. For details, see Todd Palmer, [Deploy an Angular Application to IIS](https://blog.angularindepth.com/deploy-an-angular-application-to-iis-60a0897742e7)
