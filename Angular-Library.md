@@ -23,6 +23,9 @@ Notice that tsconfig.json has been modified to include a path to the build desti
 That makes possible for applications in the same workspace to consume the library locally from the library's build destination folder.
 * `ng build`
 
+Notice when a workspace contains multiple projects, 'ng build' builds only one project, which is the one specified as the defaultProject in angular.json (by default that is the first project created in this workspace.) For building other project, we need to use the project option:
+* `ng build --project=my-lib`
+
 2) create an angular application that consumes the library
 * `ng generate application my-app`
 * modify projects/my-app/src/app/app.module.ts to import my-lib module
