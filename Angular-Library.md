@@ -1,4 +1,3 @@
-* Tomas Trajan, [Total Guide To Custom Angular Schematics](https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4) (notice the need of using --debug=false in the schematics command)
 * https://angular.io/guide/creating-libraries
 * https://angular.io/guide/schematics-for-libraries#schematics-for-libraries
 * Will Taylor, [A complete guide to Angular libraries](https://willtaylor.blog/complete-guide-to-angular-libraries/)
