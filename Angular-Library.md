@@ -22,7 +22,7 @@
 * `npm link txgz999-my-lib`
 * modify app.module.ts to import my-lib module
 ```javascript
-import { MyLibModule  } from 'txgz999-my-lib';
+import { MyLibModule } from 'txgz999-my-lib';
 
 @NgModule({
    ...
@@ -44,13 +44,13 @@ import { MyLibModule  } from 'txgz999-my-lib';
 *  then we can access the site via `http://localhost/my-test`
 
 ### Production Use
-Here production use means production use of the library, not production web site. We publish the library to the npmjs web site, then install it to an angular application project, just like we install a third-party package.
+Here production use means production use of the library, not production web site. We publish the library to npm, then anyone can install it to an angular application project, just like we install a third-party package.
 
 1) publish to npmjs
 * `ng new my-workspace --create-application=false`
 * `cd my-workspace`
 * `ng generate library my-lib`
-* modify my-lib/package.json to give a unique name to the library
+* modify my-lib/package.json to give a unique package name
 ```xml
   "name": "txgz999-my-lib",
 ```
