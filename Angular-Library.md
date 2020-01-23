@@ -25,6 +25,8 @@ That makes possible for applications in the same workspace to consume the librar
 
 Notice when a workspace contains multiple projects, 'ng build' builds only one project, which is the one specified as the defaultProject in angular.json (by default that is the first project created in this workspace.) For building other project, we need to use the project option:
 * `ng build --project=my-lib`
+Similarly `ng-serve` works only if the defaultProject is an application. Otherwise the following build error would appear:
+> [error] Error: Cannot determine project or target for command.
 
 2) create an angular application that consumes the library
 * `ng generate application my-app`
@@ -44,7 +46,7 @@ Notice the reason we can import the library module via name is the build destina
 ```html
 <lib-my-lib></lib-my-lib>
 ```
-* `ng serve -o`
+* `ng serve --application=my-app -o`
 
 angular.json is the workspace definition file, it lists a list of angular projects, each with its own build, for example, it contains:
 * projects/my-lib/projectType: library
