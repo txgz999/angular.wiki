@@ -16,19 +16,18 @@ Schematics provides a way to create and modify files.
 tree.create(`${_options.name}.html`, `<h1>Hello ${_options.name}</h1>`);
 ```
 * `npm run build`
-
-3) local use of schematics
-> schematics <package-name>:<schematic-name> [...options]
-> schematics <relative-path>:<schematic-name> [...options]
-
+* we can now use it locally with relative path
+> `schematics <relative-path>:<schematic-name> [...options]`
 * `schematics .:hello --name=test1 --debug=false // a new file test1.html is created`
-* modify package.json to give the project a unique package name
-* npm link
 
-4) use in an Angular project, in a parent folder
+3) use in an Angular project
+* we can add the schematics package to global node modules using `npm link` or publish it to npmjs.com using `npm publish` (we may need to modify package.json to give the schematics project a unique package name)
+
+in a parent folder
 * `ng new hellotest`
 * `cd hellotest`
-* `npm link txgz999-hello`
+* `npm link txgz999-hello` or `npm install txgz999-hello`, depends on where the schematics is
+> `schematics <package-name>:<schematic-name> [...options]`
 * `schematics txgz999-hello:hello --name=test2`
 * `ng generate txgz999-hello:hello --name=test3`
 
