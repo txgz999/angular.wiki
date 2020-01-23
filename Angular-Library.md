@@ -3,20 +3,30 @@
 * Will Taylor, [A complete guide to Angular libraries](https://willtaylor.blog/complete-guide-to-angular-libraries/)
 * `t***9**/F***2020#S*******`
 
-### Basic Steps to Create a Angular Library and Consume it via Relative Path
+### Basic Steps to Create an Angular Library and Test it from an Application in the Same Workspace
 
 1) create a workspace with one library project and one application project, from any parent folder
 * `ng new my-workspace --create-application=false`
 * `cd my-workspace`
 * `ng generate library my-lib`
-* `ng generate application my-test`
+Notice that tsconfig.json has been modified to include a path to the build destination folder of the library:
+```json
+    "paths": {
+      "my-lib": [
+        "dist/my-lib"
+      ],
+      "my-lib/*": [
+        "dist/my-lib/*"
+      ]
+    }
+```
+* `ng build`
 
-2) create an angular application that consumes the library, from any parent folder
-* `ng new my-test`
-* `npm link txgz999-my-lib`
-* modify projects/my-test/src/app/app.module.ts to import my-lib module
+2) create an angular application that consumes the library
+* `ng generate application my-app`
+* modify projects/my-app/src/app/app.module.ts to import my-lib module
 ```javascript
-import { MyLibModule } from '../../../my-lib/src/lib/my-lib.module';
+import { MyLibModule } from 'my-lib';
 
 @NgModule({
    ...
@@ -25,7 +35,8 @@ import { MyLibModule } from '../../../my-lib/src/lib/my-lib.module';
     MyLibModule
   ],
 ```
-* modify app.component.html to use the component defined in my-lib:
+Notice the reason we can import the library module via name is the build destination path has been added to tsconfig.tson, and that is also the reason that we need to build the library first. 
+* modify projects/my-app/src/app/app.component.html to use the component defined in my-lib:
 ```html
 <lib-my-lib></lib-my-lib>
 ```
@@ -33,12 +44,12 @@ import { MyLibModule } from '../../../my-lib/src/lib/my-lib.module';
 
 angular.json is the workspace definition file, it lists a list of angular projects, each with its own build, for example, it contains:
 * projects/my-lib/projectType: library
-* projects/architect/build/builder: @angular-devkit/build-ng-package:build
-* projects/my-test/projectType: application
-* projects/my-test/architect/build/builder: @angular-devkit/build-angular:browser
+* projects/my-lib/architect/build/builder: @angular-devkit/build-ng-package:build
+* projects/my-app/projectType: application
+* projects/my-app/architect/build/builder: @angular-devkit/build-angular:browser
 Notice the setting for build is quite different for these two projects, that is the reason when we build a library, we get a npm package.
 
-### Basic Steps to Create a Angular Library and Consume it via npm link
+### Basic Steps to Create an Angular Library and Consume it via symlink
 
 1) create an angular library for shared components, from any parent folder
 * `ng new my-workspace --create-application=false`
@@ -77,7 +88,7 @@ import { MyLibModule } from 'my-lib';
 ### Production Use
 Here production use means production use of the library, not production web site. We publish the library to npm, then anyone can install it to an angular application project, just like we install a third-party package.
 
-Basic Steps to Create a Angular Library and Consume it via npm package
+Basic Steps to Create an Angular Library and Consume it from npm
 
 1) create an angular library for shared components, from any parent folder
 * `ng new my-workspace --create-application=false`
