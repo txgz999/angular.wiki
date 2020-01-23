@@ -82,7 +82,8 @@ Now any one can install this package in any folder and use it there
 
 Notice now `schematics` and `ng generate` behave the same, which means
 > `ng generate schematics-package-name:schematic-name [...options]` is the same as `schematics schematics-package-name:schematic-name [...options]`
-similarly
+
+Similarly
 > `ng add schematics-package-name [...options]` is the same as `schematics schematics-package-name:ng-add [...options]`
 where ng-add needs to be a schematic in this package.
 
