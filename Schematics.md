@@ -86,6 +86,14 @@ similarly
 > `ng add schematics-package-name [...options]` is the same as `schematics schematics-package-name:ng-add [...options]`
 where ng-add needs to be a schematic in this package.
 
+`schematics` command considers @schematics/schematics, installed in the global node modules folder, as the default schematics package and can be omitted. Thus the following two are equivalent:
+* `schematics blank hello`
+* `schematics @schematics/schematics:blank hello`
+
+Similarly `ng generate` considers @schematics/angular, normally installed in the node modules folder of each Angular workspace, as the default schematics package, Thus the following two are equivalent:
+* `ng generate component hello`
+* `ng generate @schematics/angular:component hello`
+
 # List Schematics in a Collection
 ```
 --list-schematics   List all schematics from the collection, by name. A collection name
