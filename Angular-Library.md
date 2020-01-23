@@ -20,6 +20,7 @@ Notice that tsconfig.json has been modified to include a path to the build desti
       ]
     }
 ```
+That makes possible for applications in the same workspace to consume the library locally from the library's build destination folder.
 * `ng build`
 
 2) create an angular application that consumes the library
@@ -50,6 +51,8 @@ angular.json is the workspace definition file, it lists a list of angular projec
 Notice the setting for build is quite different for these two projects, that is the reason when we build a library, we get a npm package.
 
 ### Basic Steps to Create an Angular Library and Consume it via symlink
+
+This approach creates a symlink on the global node modules folder to the library's build destination folder, so any application on the same machine to consume it via a symlink from the local node modules folder to the global node modules folder.
 
 1) create an angular library for shared components, from any parent folder
 * `ng new my-workspace --create-application=false`
