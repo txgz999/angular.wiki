@@ -29,7 +29,14 @@ import { MyLibModule } from '../../../my-lib/src/lib/my-lib.module';
 ```html
 <lib-my-lib></lib-my-lib>
 ```
-* `ng serve -o` 
+* `ng serve -o`
+
+angular.json is the workspace definition file, it lists a list of angular projects, each with its own build, for example, it contains:
+* projects/my-lib/projectType: library
+* projects/architect/build/builder: @angular-devkit/build-ng-package:build
+* projects/my-test/projectType: application
+* projects/my-test/architect/build/builder: @angular-devkit/build-angular:browser
+Notice the setting for build is quite different for these two projects, that is the reason when we build a library, we get a npm package.
 
 ### Basic Steps to Create a Angular Library and Consume it via npm link
 
