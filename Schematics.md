@@ -1,6 +1,7 @@
 Schematics provides a way to create and modify files.
 
 * Tomas Trajan, [Total Guide To Custom Angular Schematics](https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4) (notice the need of using --debug=false in the schematics command)
+* https://brianflove.com/2018/12/15/ng-add-schematic/
 
 ### Steps
 
@@ -32,5 +33,4 @@ in a parent folder
 * `ng generate txgz999-hello:hello --name=test3`
 
 Notice now `schematics` and `ng generate` behave the same.
-
 
