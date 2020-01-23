@@ -34,3 +34,32 @@ in a parent folder
 * `ng generate txgz999-hello:hello --name=test3`
 
 Notice now `schematics` and `ng generate` behave the same.
+
+# List Schematics in a Collection
+```
+--list-schematics   List all schematics from the collection, by name. A collection name
+                        should be suffixed by a colon. Example: '@schematics/schematics:'.
+```
+
+```
+D:\Notes\test200123\my-workspace2>schematics @schematics/schematics: --list-schematics
+blank
+schematic
+
+D:\Notes\test200123\my-workspace2>schematics @schematics/angular: --list-schematics
+appShell
+application
+class
+component
+directive
+enum
+guard
+interface
+library
+module
+pipe
+service
+serviceWorker
+universal
+webWorker
+```
