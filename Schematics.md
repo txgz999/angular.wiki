@@ -6,7 +6,7 @@ Schematics provides a way to create and modify files.
 
 ### Steps
 
-1) install schematics tool
+1) install schematics cli tool
 * `npm install -g @angular-devkit/schematics-cli`
 
 2) create schematics project (notice this is just a node project, not an Angular project)
@@ -44,27 +44,47 @@ function hello(_options) {
 }
 exports.hello = hello;
 ```
-* we can now use it from the project folder
-* `schematics .:hello --name=test1 --debug=false // a new file test1.html is created`
 
-We can also use it in any folder in the same drive (I believe) using the relative path
+3) consume the schematics
+
+3a) we can now use it from the project folder
+`schematics .:hello --name=test --debug=false // a new file test.html is created`
+
+3b) We can also use it in any folder in the same drive (I believe) using the relative path
 > `schematics <relative-path-to-collection.json>:<schematic-name> [...options]`
-* `D:\notes\test200123>schematics .\hello\src\collection.json:hello --name=test1 --debug=false`
-* `D:\notes\test200122>schematics ..\test200123\hello\src\collection.json:hello --name=test1 --debug=false`
+* `D:\notes\test200123>schematics .\hello\src\collection.json:hello --name=test --debug=false`
+* `D:\notes\test200122>schematics ..\test200123\hello\src\collection.json:hello --name=test --debug=false`
 It seems to me the relation path should starts with either .\ or ..\, and starting with folder name sometimes does not work.
 
-3) use in an Angular project
-* we can add the schematics package to global node modules using `npm link` or publish it to npm using `npm publish` (we may need to modify package.json to give the schematics project a unique package name)
+3c) We can create a symlink in global node modules folder to this schematics package
+* `npm link`
+then we can use it in any folder
+> `schematics <package-name>:<schematic-name> [...options]`
+* `schematics hello:hello --name=test`
 
-in a parent folder
+3d) We can publish our schematics package to npm, then anyone can install and use it. But before we do that, we better to give our schematics a unique package name:
+* change package.json to have
+```
+"name": "txgz999-hello",
+```
+* `npm login`
+* `npm publish`
+Now any one can install this package in any folder and use it there
+* `npm install txgz999-hello`
+* `schematics txgz999-hello:hello --name=test`
+
+4) use in an Angular project, from a parent folder
 * `ng new hellotest`
 * `cd hellotest`
-* `npm link txgz999-hello` or `npm install txgz999-hello`, depends on where the schematics is
-> `schematics <package-name>:<schematic-name> [...options]`
-* `schematics txgz999-hello:hello --name=test2`
-* `ng generate txgz999-hello:hello --name=test3`
+* `npm install txgz999-hello` (assuming the schematics package has been published to npm). If a symlink is created in global node modules folder, then this step is not needed
+* `schematics txgz999-hello:hello --name=test1`
+* `ng generate txgz999-hello:hello --name=test2`
 
-Notice now `schematics` and `ng generate` behave the same.
+Notice now `schematics` and `ng generate` behave the same, which means
+> `ng generate schematics-package-name:schematic-name [...options]` is the same as `schematics schematics-package-name:schematic-name [...options]`
+similarly
+> `ng add schematics-package-name [...options]` is the same as `schematics schematics-package-name:ng-add [...options]`
+where ng-add needs to be a schematic in this package.
 
 # List Schematics in a Collection
 ```
