@@ -10,7 +10,7 @@ Schematics provides a way to create and modify files.
 1) install schematics cli tool
 * `npm install -g @angular-devkit/schematics-cli`
 
-2) create schematics project (notice this is just a node project, not an Angular project)
+2) create schematics project (notice this is just a npm project, not an Angular project)
 * `schematics blank hello`
 * `cd hello`
 * (optional) `code .` to observe files generated: a schematic collection file is created in src/collection.json, which contains one schematic named `hello`:
@@ -22,7 +22,15 @@ Schematics provides a way to create and modify files.
     }
   }
 ```
-This file may contain multiple schematics. The `hello` schematic implementation is defined in the `factory` node, which points to the a function hello in the hello/index.js file. This file will be generated from the typescript source code file hello/index.ts in the build process:
+This file may contain multiple schematics. The `schematics` command allows us not only to create new schematics project (with one schematic of the same name), but also add more schematics to an existing schematics project, i.e. to the same schematics collection.
+```cmd
+cd hello
+schematics blank hello2
+schematics blank hello3
+```
+Then two schematics folder src/hello2 and src/hello3 are created, in parallel to the existing src/hello folder. Moreover the collection.json is updated to include these two new schematics in the collection. There is nothing special to the schematic hello created with the project, and we can delete it by removing it from the collection.json as well as deleting src/hello.
+
+The `hello` schematic implementation is defined in the `factory` node, which points to the a function hello in the hello/index.js file. This file will be generated from the typescript source code file hello/index.ts in the build process:
 ```javascript
 -- index.ts
 export function hello(_options: any): Rule {
