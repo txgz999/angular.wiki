@@ -1,3 +1,6 @@
+### How to resolve selector conflict
+Angular does not provide a way to the library user to choose the prefix for selectors introduced from an imported library, it is determined by the library author when creating the library with the {{-prefix}} parameter. Thus what happens when we import two libraries that contain the same selector? The suggestion in https://stackoverflow.com/questions/39533051/angular-2-change-component-selector is when such situation happens, wrap one of them in our own component with your own prefix.
+
 ### --save option is not needed for npm install
 > As of npm 5.0.0, installed modules are added as a dependency by default, so the --save option is no longer needed. The other save options still exist and are listed in the documentation for npm install.
 
