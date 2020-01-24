@@ -102,6 +102,8 @@ Similarly `ng generate` considers @schematics/angular, normally installed in the
 * `ng generate component hello`
 * `ng generate @schematics/angular:component hello`
 
+I am not sure if the claims above are correct.
+
 # List Schematics in a Collection
 ```
 --list-schematics   List all schematics from the collection, by name. A collection name
