@@ -54,13 +54,17 @@ exports.hello = hello;
 > `schematics <relative-path-to-collection.json>:<schematic-name> [...options]`
 * `D:\notes\test200123>schematics .\hello\src\collection.json:hello --name=test --debug=false`
 * `D:\notes\test200122>schematics ..\test200123\hello\src\collection.json:hello --name=test --debug=false`
-It seems to me the relation path should starts with either .\ or ..\, and starting with folder name sometimes does not work.
+
+It seems to me the relative path should start with either .\ or ..\, and starting with folder name sometimes does not work.
 
 3c) We can create a symlink in global node modules folder to this schematics package
 * `npm link`
+
 then we can use it in any folder
 > `schematics <package-name>:<schematic-name> [...options]`
 * `schematics hello:hello --name=test`
+
+Notice the package name may not be same as the schematics project name, it is specified as the value of the name attribute in the package.json file.
 
 3d) We can publish our schematics package to npm, then anyone can install and use it. But before we do that, we better to give our schematics a unique package name:
 * change package.json to have
@@ -69,6 +73,7 @@ then we can use it in any folder
 ```
 * `npm login`
 * `npm publish`
+
 Now any one can install this package in any folder and use it there
 * `npm install txgz999-hello`
 * `schematics txgz999-hello:hello --name=test`
