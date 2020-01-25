@@ -1,4 +1,4 @@
-Schematics is a scaffolding tool. It is a backbone to the Angular CLI.
+Schematics is a scaffolding code generation tool. It is a backbone to the Angular CLI.
 
 * Tomas Trajan, [Total Guide To Custom Angular Schematics](https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4) (notice the need of using --debug=false in the schematics command)
 * https://brianflove.com/2018/12/15/ng-add-schematic/
@@ -116,6 +116,8 @@ Similarly `ng generate` considers @schematics/angular, normally installed in the
 * `ng generate @schematics/angular:component hello`
 
 I am not sure if the claims above are correct.
+
+Compare with the T4 template tool used in .NET, this tool can generate new file as we as modifying existing file, where ad T4 cannot modify existing file.
 
 # List Schematics in a Collection
 ```
