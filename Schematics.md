@@ -1,4 +1,4 @@
-Schematics is a scaffolding tool.
+Schematics is a scaffolding tool. It is a backbone to the Angular CLI.
 
 * Tomas Trajan, [Total Guide To Custom Angular Schematics](https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4) (notice the need of using --debug=false in the schematics command)
 * https://brianflove.com/2018/12/15/ng-add-schematic/
