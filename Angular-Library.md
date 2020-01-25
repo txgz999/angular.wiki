@@ -96,9 +96,9 @@ import { MyLibModule } from 'my-lib';
 *  then we can access the site via `http://localhost/my-test`
 
 ### Production Use
-Here production use means production use of the library, not production web site. We publish the library to npm, then anyone can install it to an angular application project, just like we install a third-party package.
+Here production use means production use of the library, not production web site. We publish the library to the npm repository, then anyone can install it to an angular application project, just like we install a third-party package.
 
-Basic Steps to Create an Angular Library and Consume it from npm
+Basic Steps to Create an Angular Library and Consume it from npm Repository
 
 1) create an angular library for shared components, from any parent folder
 * `ng new my-workspace --create-application=false`
