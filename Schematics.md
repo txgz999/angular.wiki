@@ -57,7 +57,7 @@ exports.hello = hello;
 3) consume the schematics
 
 3a) we can now use it from the project folder
-`schematics .:hello --name=test --debug=false // a new file test.html is created`
+* `schematics .:hello --name=test --debug=false // a new file test.html is created`
 
 3b) We can also use it in any folder in the same drive (I believe) using the relative path
 > `schematics <relative-path-to-collection.json>:<schematic-name> [...options]`
