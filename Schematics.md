@@ -59,14 +59,14 @@ exports.hello = hello;
 3a) we can now use it from the project folder
 * `schematics .:hello --name=test --debug=false // a new file test.html is created`
 
-3b) We can also use it in any folder in the same drive (I believe) using the relative path
+3b) we can also use it in any folder in the same drive (I believe) using the relative path
 > `schematics <relative-path-to-collection.json>:<schematic-name> [...options]`
 * `D:\notes\test200123>schematics .\hello\src\collection.json:hello --name=test --debug=false`
 * `D:\notes\test200122>schematics ..\test200123\hello\src\collection.json:hello --name=test --debug=false`
 
 It seems to me the relative path should start with either `.\` or `..\`, and starting with folder name sometimes does not work.
 
-3c) We can create a symlink in global node modules folder to this schematics package
+3c) we can create a symlink in global node modules folder to this schematics package
 * `npm link`
 
 then we can use it in any folder
@@ -75,7 +75,7 @@ then we can use it in any folder
 
 Notice the package name may not be same as the schematics project name, it is specified as the value of the name attribute in the package.json file.
 
-3d) We can publish our schematics package to npm, then anyone can install and use it. But before we do that, we better to give our schematics a unique package name:
+3d) we can publish our schematics package to npm, then anyone can install and use it. But before we do that, we better to give our schematics a unique package name:
 * change package.json to have
 ```
 "name": "txgz999-hello",
@@ -97,10 +97,14 @@ In the last two approaches, `--debug=false` is not needed.
 * `ng generate txgz999-hello:hello --name=test2`
 
 Notice now `schematics` and `ng generate` behave the same, which means
-> `ng generate schematics-package-name:schematic-name [...options]` is the same as `schematics schematics-package-name:schematic-name [...options]`
+```ng generate schematics-package-name:schematic-name [...options]``` 
+is the same as 
+```schematics schematics-package-name:schematic-name [...options]```
 
 Similarly
-> `ng add schematics-package-name [...options]` is the same as `schematics schematics-package-name:ng-add [...options]`
+```ng add schematics-package-name [...options]``` 
+is the same as 
+```schematics schematics-package-name:ng-add [...options]```
 where ng-add needs to be a schematic in this package.
 
 `schematics` command considers @schematics/schematics, installed in the global node modules folder, as the default schematics package and can be omitted. Thus the following two are equivalent:
