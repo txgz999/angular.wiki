@@ -64,7 +64,7 @@ exports.hello = hello;
 * `D:\notes\test200123>schematics .\hello\src\collection.json:hello --name=test --debug=false`
 * `D:\notes\test200122>schematics ..\test200123\hello\src\collection.json:hello --name=test --debug=false`
 
-It seems to me the relative path should start with either .\ or ..\, and starting with folder name sometimes does not work.
+It seems to me the relative path should start with either `./` or `..\`, and starting with folder name sometimes does not work.
 
 3c) We can create a symlink in global node modules folder to this schematics package
 * `npm link`
