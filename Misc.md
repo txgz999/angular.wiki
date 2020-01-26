@@ -42,6 +42,8 @@ But if we create a sub-folder node_modules, and move my-module.js there, then th
 ##### index.js
 We can also create a sub-folder my-module under node_modules, can move my-module.js there and then rename it index.js, then we can run the my-test.js as well.
 
+Notice that the my-module.js file is a Node module, the node_modules/my-module folder which contains index.js is also called a Node module.
+
 ##### npm package vs Node module
 
 https://docs.npmjs.com/about-packages-and-modules
