@@ -51,6 +51,17 @@ A Node module contains functions exported through the `exports` object. This mod
 The module we have created can be easily used by scripts and other modules we create, but how can we make it available to other people? npm provides a very convenient way called npm package. Let the folder my-module that contains an index.js file. Create a package.json file that contains a json object definition. We can create this file via running one of the following commands in cmd. The first one allows you to specify the json object values interactively. The second one provides default values:
 * `npm init`
 * `npm init -y`
+Once we have this package.json file, this folder becomes a npm package, and can be published to the npm repository, a web site that hosts shared npm packages.
+
+The json object defined in package.json contains the following attributes:
+* name: that is the package name, need not be the same as the folder name, but have to be unique in the whole npm repository. There are some restriction to the name to be able to publish to the npm repository, include 1) all lower case letters, 2) cannot contains the word 'module'
+* version: e.g. 1.0.0
+* main: e.g. 'index.js'. Once we use npm package, we do not need to have the export function definition in index.js, it can be in any js file, just specify that in the main attribute
+
+Once we have this repository ready, we can run `npm login` to login to the npm repository, then `npm publish` to publish the package to repository. Then other people can install the package like the following
+* npm install txgz999-testmd1
+* npm install txgz9990testmd1@1.0.0
+Our package goes to the node_modules/txgz999-testmd1 sub-folder, and can be used via the `require` call.
 
 ##### npm package vs Node module
 
