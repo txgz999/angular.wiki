@@ -1,11 +1,11 @@
 ##### Node Script
 Create a Node script:
-```
+```javascript
 -- test.js
 console.log('Hello World');
 ```
 then we can run this script in Node from cmd:
-```
+```cmd
 node test.js
 ```
 
@@ -14,20 +14,20 @@ node test.js
 Node module is similar to Javascript library.
 
 Create a Node module:
-``` 
+``` javascript
 -- my-module.js
 exports.printMsg = function() {
     console.log('Hello World from a Node module');
 }
 ```
 Then a Node script can call the functions defined in this module as follows:
-```
+```javascript
 -- my-test.js (in the same folder as my-module.js
 var m = require('.\my-module.js');
 m.printMsg();
 ```
 then run from cmd:
-```
+```cmd
 node my-test.js
 ```
 
