@@ -31,11 +31,16 @@ then run from cmd:
 node my-test.js
 ```
 
+##### node_modules
+
 Notice although my-test.js and my-module.js are in the same folder, we cannot use the latter as follows:
 ```javascript
 var m = require('my-module.js');
 ```
 But if we create a sub-folder node_modules, and move my-module.js there, then the code above would work. Therefore node_modules is a magic place to hold node modules.
+
+##### index.js
+We can also create a sub-folder my-module under node_modules, can move my-module.js there and then rename it index.js, then we can run the my-test.js as well.
 
 ##### npm package vs Node module
 
