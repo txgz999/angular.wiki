@@ -44,7 +44,13 @@ We can also create a sub-folder my-module under node_modules, can move my-module
 
 Notice that the my-module.js file is a Node module, the node_modules/my-module folder which contains index.js is also called a Node module.
 
-A Node mode contains functions exported through the `exports` object. This module can be imported in a script file through the `require` call and all the exported functions in the module then can be used in this script.
+A Node module contains functions exported through the `exports` object. This module can be imported in a script file through the `require` call and all the exported functions in the module then can be used in this script.
+
+##### npm Package
+
+The module we have created can be easily used by scripts and other modules we create, but how can we make it available to other people? npm provides a very convenient way called npm package. Let the folder my-module that contains an index.js file. Create a package.json file that contains a json object definition. We can create this file via running one of the following commands in cmd. The first one allows you to specify the json object values interactively. The second one provides default values:
+``` npm init```
+```npm init -y```
 
 ##### npm package vs Node module
 
