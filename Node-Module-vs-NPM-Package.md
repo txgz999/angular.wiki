@@ -44,6 +44,8 @@ We can also create a sub-folder my-module under node_modules, can move my-module
 
 Notice that the my-module.js file is a Node module, the node_modules/my-module folder which contains index.js is also called a Node module.
 
+A Node mode contains functions exported through the `exports` object. This module can be imported in a script file through the `require` call and all the exported functions in the module then can be used in this script.
+
 ##### npm package vs Node module
 
 https://docs.npmjs.com/about-packages-and-modules
