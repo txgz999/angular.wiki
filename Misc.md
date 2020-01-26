@@ -20,9 +20,9 @@ exports.printMsg = function() {
     console.log('Hello World from a Node module');
 }
 ```
-Then a Node script can call the functions defined in this module as follows:
+Then a Node script can call the functions defined in this module as follows: create a javascript file in the same folder as my-module.js:
 ```javascript
--- my-test.js (in the same folder as my-module.js
+-- my-test.js
 var m = require('.\my-module.js');
 m.printMsg();
 ```
@@ -31,7 +31,7 @@ then run from cmd:
 node my-test.js
 ```
 
-### npm package vs Node module
+##### npm package vs Node module
 
 https://docs.npmjs.com/about-packages-and-modules
 
