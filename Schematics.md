@@ -1,21 +1,21 @@
 Schematics is a scaffolding code generation tool. It is a backbone to the Angular CLI.
 
+* Matt Raible, [Create Your First Angular Schematics](https://dzone.com/articles/create-your-first-angular-schematics) (for the my-component example, need to run `npm i -D @schematics/angular` first)
 * Tomas Trajan, [Total Guide To Custom Angular Schematics](https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4) (notice the need of using --debug=false in the schematics command)
-* https://brianflove.com/2018/12/11/angular-schematics-tutorial/
-* https://brianflove.com/2018/12/15/ng-add-schematic/
-* https://medium.com/@tomastrajan/%EF%B8%8F-how-to-create-your-first-custom-angular-schematics-with-ease-%EF%B8%8F-bca859f3055d
-* https://www.softwarearchitekt.at/aktuelles/generating-custom-code-with-the-angular-cli-and-schematics/
+* Tomas Trajan, [How To Create Your First Custom Angular Schematics With Ease](https://medium.com/@tomastrajan/%EF%B8%8F-how-to-create-your-first-custom-angular-schematics-with-ease-%EF%B8%8F-bca859f3055d)
+* Brian F Love, [Angular Schematics Tutorial](https://brianflove.com/2018/12/11/angular-schematics-tutorial/)
+* Brian F Love, [NG Add Schematic](https://brianflove.com/2018/12/15/ng-add-schematic/)
+* [Generating Custom Code With The Angular CLI And Schematics](https://www.softwarearchitekt.at/aktuelles/generating-custom-code-with-the-angular-cli-and-schematics/)
 * https://www.npmjs.com/package/@angular-devkit/schematics
-* https://developer.okta.com/blog/2019/02/13/angular-schematics (lists many useful resources)
-* https://www.telerik.com/blogs/the-what-and-how-of-angular-schematics-the-super-simple-version
-* Matt Raible, [Create Your First Angular Schematics](https://dzone.com/articles/create-your-first-angular-schematics) (for the my-component example, need to run `npm i -D @schematics/angular`)
+* Matt Raible, [Use Angular Schematics to Simplify Your Life](https://developer.okta.com/blog/2019/02/13/angular-schematics) (lists many useful resources)
+* Alyssa Nicoll, [The What and How of Angular Schematics: The Super Simple Version](https://www.telerik.com/blogs/the-what-and-how-of-angular-schematics-the-super-simple-version)
 
 ### Steps
 
-1) install schematics cli tool
+1) install schematics cli tool globally
 * `npm install -g @angular-devkit/schematics-cli`
 
-2) create schematics project (notice this is just a npm project, not an Angular project)
+2) create a schematics project (notice this is just a npm project, not an Angular project)
 * `schematics blank hello`
 * `cd hello`
 * (optional) `code .` to observe files generated: a schematic collection file is created in src/collection.json, which contains one schematic named `hello`:
@@ -46,13 +46,13 @@ export function hello(_options: any): Rule {
 ```
 * make the build-in dummy schematic `hello` a little interesting: modify src/hello/index.ts to add the following line, which create a file, with name specified by user:
 ```
-tree.create(`${_options.name}.html`, `<h1>Hello ${_options.name}</h1>`);
+tree.create(`hello.txt`, `Hello ${_options.name}!`);
 ```
 * `npm run build`, now the hello/index.js is generated
 ```javascript
 function hello(_options) {
     return (tree, _context) => {
-        tree.create(`${_options.name}.html`, `<h1>Hello ${_options.name}</h1>`);
+        tree.create(`hello.txt`, `Hello ${_options.name}!`);
         return tree;
     };
 }
