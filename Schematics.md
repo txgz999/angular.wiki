@@ -80,7 +80,7 @@ then we can use it in any folder
 
 Notice the package name may not be same as the schematics project name, it is specified as the value of the name attribute in the package.json file.
 
-3d) we can publish our schematics package to npm, then anyone can install and use it. But before we do that, we better to give our schematics a unique package name:
+3d) we can publish our schematics package to the npm repository, then anyone can install and use it. But before we do that, we better give our schematics a unique package name:
 * change package.json to have
 ```json
 "name": "txgz999-hello",
@@ -98,16 +98,16 @@ npm publish --access=public
 
 Now any one can install this package in any folder and use it there
 * `npm install txgz999-hello -D`
-* `schematics txgz999-hello:hello --name=test`
+* `schematics txgz999-hello:hello --name=Test`
 
 In the last two approaches, `--debug=false` is not needed.
 
 4) use in an Angular project, from a parent folder
 * `ng new hellotest`
 * `cd hellotest`
-* `npm install txgz999-hello` (assuming the schematics package has been published to npm). If a symlink is created in global node modules folder, then this step is not needed
-* `schematics txgz999-hello:hello --name=test1`
-* `ng generate txgz999-hello:hello --name=test2`
+* `npm install txgz999-hello` or `npm link txgz999-hello`, depends on if the package is in the npm reposiroty or a symlink is created in the global node modules folder
+* `schematics txgz999-hello:hello --name=Test`
+* `ng generate txgz999-hello:hello --name=Test`
 
 Notice now `schematics` and `ng generate` behave the same, which means
 ```ng generate schematics-package-name:schematic-name [...options]``` 
@@ -120,17 +120,15 @@ is the same as
 ```schematics schematics-package-name:ng-add [...options]```
 where ng-add needs to be a schematic in this package.
 
-`schematics` command considers @schematics/schematics, installed in the global node modules folder, as the default schematics package and can be omitted. Thus the following two are equivalent:
+`schematics` command considers @schematics/schematics, installed in the global node modules folder, as the default schematics collection package and its name can be omitted when using it. Thus the following two are equivalent:
 * `schematics blank hello`
 * `schematics @schematics/schematics:blank hello`
 
-Similarly `ng generate` considers @schematics/angular, normally installed in the node modules folder of each Angular workspace, as the default schematics package, Thus the following two are equivalent:
+Similarly `ng generate` considers @schematics/angular, normally installed in the node modules folder of each Angular workspace, as the default schematics collection package, Thus the following two are equivalent:
 * `ng generate component hello`
 * `ng generate @schematics/angular:component hello`
 
-I am not sure if the claims above are correct.
-
-Compare with the T4 template tool used in .NET, this tool can generate new file as we as modifying existing file, where ad T4 cannot modify existing file.
+Compare with the T4 template tool used in .NET, this tool can generate new files as we as modifying existing files, where as T4 cannot modify existing files.
 
 # List Schematics in a Collection
 ```
