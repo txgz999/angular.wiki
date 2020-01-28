@@ -62,12 +62,12 @@ exports.hello = hello;
 3) consume the schematics
 
 3a) we can now use it from the project folder
-* `schematics .:hello --name=test --debug=false // a new file test.html is created`
+* `schematics .:hello --name=Test --debug=false // a new file hello.txt is created`
 
 3b) we can also use it in any folder in the same drive (I believe) using the relative path
 > `schematics <relative-path-to-collection.json>:<schematic-name> [...options]`
-* `D:\notes\test200123>schematics .\hello\src\collection.json:hello --name=test --debug=false`
-* `D:\notes\test200122>schematics ..\test200123\hello\src\collection.json:hello --name=test --debug=false`
+* `D:\notes\test200123>schematics .\hello\src\collection.json:hello --name=Test --debug=false`
+* `D:\notes\test200122>schematics ..\test200123\hello\src\collection.json:hello --name=Test --debug=false`
 
 It seems to me the relative path should start with either `.\` or `..\`, and starting with folder name sometimes does not work.
 
@@ -76,7 +76,7 @@ It seems to me the relative path should start with either `.\` or `..\`, and sta
 
 then we can use it in any folder
 > `schematics <package-name>:<schematic-name> [...options]`
-* `schematics hello:hello --name=test`
+* `schematics hello:hello --name=Test`
 
 Notice the package name may not be same as the schematics project name, it is specified as the value of the name attribute in the package.json file.
 
