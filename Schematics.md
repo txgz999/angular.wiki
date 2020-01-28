@@ -77,11 +77,19 @@ Notice the package name may not be same as the schematics project name, it is sp
 
 3d) we can publish our schematics package to npm, then anyone can install and use it. But before we do that, we better to give our schematics a unique package name:
 * change package.json to have
-```
+```json
 "name": "txgz999-hello",
 ```
 * `npm login`
 * `npm publish`
+
+Or we can make our package as a scoped package:
+```json
+"name": "@txgz999/hello-schematics",
+```
+```cmd
+npm publish --access=public
+```
 
 Now any one can install this package in any folder and use it there
 * `npm install txgz999-hello`
