@@ -94,7 +94,7 @@ npm publish --access=public
 ```
 
 Now any one can install this package in any folder and use it there
-* `npm install txgz999-hello`
+* `npm install txgz999-hello -D`
 * `schematics txgz999-hello:hello --name=test`
 
 In the last two approaches, `--debug=false` is not needed.
