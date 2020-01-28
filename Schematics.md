@@ -7,6 +7,7 @@ Schematics is a scaffolding code generation tool. It is a backbone to the Angula
 * https://www.softwarearchitekt.at/aktuelles/generating-custom-code-with-the-angular-cli-and-schematics/
 * https://www.npmjs.com/package/@angular-devkit/schematics
 * https://developer.okta.com/blog/2019/02/13/angular-schematics (lists many useful resources)
+* https://www.telerik.com/blogs/the-what-and-how-of-angular-schematics-the-super-simple-version
 
 ### Steps
 
