@@ -130,7 +130,38 @@ Similarly `ng generate` considers @schematics/angular, normally installed in the
 
 Compare with the T4 template tool used in .NET, this tool can generate new files as we as modifying existing files, where as T4 cannot modify existing files.
 
-# List Schematics in a Collection
+##### Add a schema to the schematic
+Add the following file, schema.json, in the hello schematic folder
+```json
+{
+  "$schema": "http://json-schema.org/schema",
+  "id": "SchematicsHelloSchematic",
+  "title": "My Hello Schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Your Name",
+      "x-prompt": "What is your name?"
+    }
+  },
+  "required": ["name"]
+}
+and modify the collection.json to add a schema attribute:
+
+```json
+    "hello": {
+      "description": "A blank schematic.",
+      "factory": "./hello/index#hello",
+      "schema": "./hello/schema.json"
+    }
+```
+Now the `hello` schematic can only take the `name` option. Moreover due to `x-prompt` setting, a prompt of "What is your name?" would appear when we run
+``` cmd
+schematics txgz999-hello:hello
+```
+
+##### List Schematics in a Collection
 ```
 --list-schematics   List all schematics from the collection, by name. A collection name
                         should be suffixed by a colon. Example: '@schematics/schematics:'.
@@ -158,3 +189,4 @@ serviceWorker
 universal
 webWorker
 ```
+
