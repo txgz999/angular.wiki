@@ -8,7 +8,7 @@ Schematics is a scaffolding code generation tool. It is a backbone to the Angula
 * https://www.npmjs.com/package/@angular-devkit/schematics
 * https://developer.okta.com/blog/2019/02/13/angular-schematics (lists many useful resources)
 * https://www.telerik.com/blogs/the-what-and-how-of-angular-schematics-the-super-simple-version
-* Matt Raible, [Create Your First Angular Schematics](https://dzone.com/articles/create-your-first-angular-schematics) (for the my-component example, need to install @schematics/angular)
+* Matt Raible, [Create Your First Angular Schematics](https://dzone.com/articles/create-your-first-angular-schematics) (for the my-component example, need to run `npm i -D @schematics/angular`)
 
 ### Steps
 
