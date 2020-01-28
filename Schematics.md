@@ -1,6 +1,7 @@
 Schematics is a scaffolding code generation tool. It is a backbone to the Angular CLI.
 
 * Tomas Trajan, [Total Guide To Custom Angular Schematics](https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4) (notice the need of using --debug=false in the schematics command)
+* https://brianflove.com/2018/12/11/angular-schematics-tutorial/
 * https://brianflove.com/2018/12/15/ng-add-schematic/
 * https://www.npmjs.com/package/@angular-devkit/schematics
 * https://developer.okta.com/blog/2019/02/13/angular-schematics (lists many useful resources)
