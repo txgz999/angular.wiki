@@ -114,6 +114,8 @@ Notice now `schematics` and `ng generate` behave the same, which means
 is the same as 
 ```schematics schematics-package-name:schematic-name [...options]```
 
+It took me a few days to verify the statement above. `ng generate` does not work as expected at home, then I checked it works in my office. The difference is the Angular CLI at home is version 8.0.6, and the one in office is version 8.3.23. Once I update it at home, even just the local version, the problem is resolved.
+
 Similarly
 ```ng add schematics-package-name [...options]``` 
 is the same as 
@@ -128,7 +130,7 @@ Similarly `ng generate` considers @schematics/angular, normally installed in the
 * `ng generate component hello`
 * `ng generate @schematics/angular:component hello`
 
-Compare with the T4 template tool used in .NET, this tool can generate new files as we as modifying existing files, where as T4 cannot modify existing files.
+Compare with the T4 template tool used in .NET, T4 is based on template, and the template decides the output file. It can only generate new file, cannot modify exiting file, and one template generate one output file. This tool is schematic driven, each schematic can use multiple templates to generate multiple files. It can also modify existing files.
 
 ### Add a schema to the schematic
 Add the following file, schema.json, in the hello schematic folder
