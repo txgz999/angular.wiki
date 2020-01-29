@@ -149,6 +149,7 @@ Add the following file, schema.json, in the hello schematic folder
   },
   "required": ["name"]
 }
+```
 and modify the collection.json to add a schema attribute:
 
 ```json
