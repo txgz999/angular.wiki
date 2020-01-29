@@ -5,7 +5,7 @@
 * Nitay Neeman, [Making an Addable Angular Package Using Schematics](https://nitayneeman.com/posts/making-an-addable-angular-package-using-schematics/) (Notice it bundles schematics-utilities inside the schematics package)
 * `t***9**/F***2020#S*******`
 
-### Basic Steps to Create an Angular Library and Test it from an Application in the Same Workspace
+##### Create an Angular Library and Test it from an Application in the Same Workspace
 
 1) create a workspace with one library project and one application project, from any parent folder
 * `ng new my-workspace --create-application=false`
@@ -57,7 +57,7 @@ angular.json is the workspace definition file, it lists a list of angular projec
 * projects/my-app/architect/build/builder: @angular-devkit/build-angular:browser
 Notice the setting for build is quite different for these two projects, that is the reason when we build a library, we get a npm package.
 
-### Basic Steps to Create an Angular Library and Consume it via symlink
+##### Create an Angular Library and Consume it via symlink
 
 This approach creates a symlink on the global node modules folder to the library's build destination folder, so any application on the same machine to consume it via a symlink from the local node modules folder to the global node modules folder.
 
@@ -95,7 +95,7 @@ import { MyLibModule } from 'my-lib';
 *  add url rewrite rule
 *  then we can access the site via `http://localhost/my-test`
 
-### Production Use
+##### Production Use
 Here production use means production use of the library, not production web site. We publish the library to the npm repository, then anyone can install it to an angular application project, just like we install a third-party package.
 
 Basic Steps to Create an Angular Library and Consume it from npm Repository
@@ -140,4 +140,67 @@ import { MyLibModule } from 'txgz999-my-lib';
 ```html
 <lib-my-lib></lib-my-lib>
 ```
-* `ng serve -o` 
+* `ng serve -o`
+
+##### Add Schematics Support to Library
+
+1) create library
+* `ng new my-workspace --create-application=false`
+* `cd my-workspace`
+* `ng generate library my-lib`
+
+2) create schematics project
+* `schematics blank schematics`
+* `cd schematics`
+* `schematics blank hello`
+* `schematics blank ng-add`
+
+3) edit in VS Code
+* `code ../`
+* delete the schematics/schematics folder
+* in schematics/collection.json, delete the schematics entry
+* modify schematics/hello/index.ts to add
+```typescript
+tree.create('hello.txt', `Hello ${_options.name}`);
+```
+* modify schematics/ng-add/index.ts 
+```typescript
+import { NodePackageInstallTask } from '@angular-devkit/schematics/tasks';
+```
+```typescript
+_context.addTask(new NodePackageInstallTask());
+```
+* modify schematics/tsconfig.json to add outDir
+```json
+    "outDir": "../dist/my-lib/schematics",
+```
+* modify schematics/package.json to add postbuild task
+```json
+"postbuild": "copy src\\collection.json ..\\dist\\my-lib\\schematics\\collection.json"
+```
+* modify projects/my-lib/package.json to change name to @txgz999/my-lib
+```json
+  "name": "@txgz999/my-lib",
+```
+* modify projects/my-lib/package.json to add schematics attribute
+```json
+  "schematics": "./schematics/collection.json",
+```
+
+4) build
+* `ng build`
+* `cd schematics`
+* `npm run build`
+
+5) public
+* `cd ../dist/my-lib`
+* `npm login`
+* `npm publish --access=public`
+
+6) install in an Angular application
+* `cd ../../../`
+* `ng new my-app`
+* `cd my-app`
+* `ng add @txgz999/my-lib`
+* `ng g @txgz999/my-lib:hello --name=Test`
+
