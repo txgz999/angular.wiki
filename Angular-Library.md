@@ -144,7 +144,7 @@ import { MyLibModule } from 'txgz999-my-lib';
 
 ##### Add Schematics Support to Library
 
-1) create library
+1) create library project
 * `ng new my-workspace --create-application=false`
 * `cd my-workspace`
 * `ng generate library my-lib`
@@ -188,16 +188,16 @@ _context.addTask(new NodePackageInstallTask());
 ```
 
 4) build
-* `ng build`
+* build the library `ng build`
 * `cd schematics`
-* `npm run build`
+* build the schematics `npm run build`
 
-5) public
+5) publish
 * `cd ../dist/my-lib`
 * `npm login`
 * `npm publish --access=public`
 
-6) install in an Angular application
+6) install library in an Angular application
 * `cd ../../../`
 * `ng new my-app`
 * `cd my-app`
