@@ -2,7 +2,7 @@
 * Will Taylor, [A complete guide to Angular libraries](https://willtaylor.blog/complete-guide-to-angular-libraries/)
 * https://angular.io/guide/schematics-for-libraries#schematics-for-libraries
 * Brian F Love, [NG Add Schematic](https://brianflove.com/2018/12/15/ng-add-schematic/)
-* Nitay Neeman, [Making an Addable Angular Package Using Schematics](https://nitayneeman.com/posts/making-an-addable-angular-package-using-schematics/)
+* Nitay Neeman, [Making an Addable Angular Package Using Schematics](https://nitayneeman.com/posts/making-an-addable-angular-package-using-schematics/) (Notice it bundles schematics-utilities inside the schematics package)
 * `t***9**/F***2020#S*******`
 
 ### Basic Steps to Create an Angular Library and Test it from an Application in the Same Workspace
