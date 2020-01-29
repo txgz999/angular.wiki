@@ -115,6 +115,12 @@ Basic Steps to Create an Angular Library and Consume it from npm Repository
 * `npm login`
 * `npm publish`
 
+Notice we can also make the package as a scoped package, then the publish command is a little different:
+```xml
+  "name": "@txgz999/my-lib",
+```
+* `npm publish --access=public`
+
 3) create test application and install the library, from any parent folder
 * `ng new my-test`
 * `cd my-test`
