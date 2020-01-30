@@ -31,17 +31,17 @@ From E:\demo
    1. check angular.json to verify there are 2 projects now, and my-lib is still the defaultProject
 1. modify my-test-app to use the component defined in my-lib
    1. modify projects/my-test-app/src/app/app.module.ts to add
-```typescript
-import { MyLibModule } from 'my-lib';
-```
-```typescript
-  imports: [
-    BrowserModule,
-    MyLibModule
-  ],
-```
+       ```typescript
+       import { MyLibModule } from 'my-lib';
+       ```
+       ```typescript
+       imports: [
+         BrowserModule,
+         MyLibModule
+       ],
+       ```
    1. modify projects/my-test-app/src/app/app.component.html, remove all content then add
-```html
-<lib-my-lib></lib-my-lib>
-```
-1. now server the test web application `ng server -o --application=my-test-app`
+       ```html
+       <lib-my-lib></lib-my-lib>
+       ```
+1. now server the test web application `ng server -o --project=my-test-app`
