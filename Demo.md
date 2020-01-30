@@ -8,7 +8,7 @@ Just like
 ng add ng-zorro-antd
 ng g ng-zorro-antd:form-normal-login login
 ```
-I am going to show how to create our own versions of library and schematics to be used like
+I am going to show how to create our own libraries and schematics to be used like
 ```cmd
 ng add my-lib
 ng g my-lib:my-schematic [options]
