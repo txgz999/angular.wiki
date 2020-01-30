@@ -115,6 +115,9 @@ From E:/demo
 
 ### 2. Schematics
 
+1. install schematics cli tool globally
+`npm install -g @angular-devkit/schematics-cli`
+
 ##### 2.1 Create schematics project and local use
 
 From E:/demo
