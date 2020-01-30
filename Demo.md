@@ -46,9 +46,9 @@ From E:\demo
        ```html
        <lib-my-lib></lib-my-lib>
        ```
-1. now server the test web application `ng server -o --project=my-test-app`
+1. now serve the test application `ng serve -o --project=my-test-app`
 
-##### consume by application on the same machine via symlink
+##### Consume by application on the same machine via symlink
 
 1. `npm link dist/my-lib`
    1. a symlink is created in the global node modules folder to point to my-lib destination folder:
@@ -77,9 +77,9 @@ From E:\demo
        ```html
        <lib-my-lib></lib-my-lib>
        ```
-1. now server the web application `ng server -o`
+1. now serve the application `ng serve -o`
 
-##### consume by application anywhere via the npm repository
+##### Consume by application anywhere via the npm repository
 
 1. before we publish my-lib to the npm repository, we need to give the package a unique name, here I will use a scoped name: go back to the VS Code for E:/demo/my-workspace, edit projects/my-lib/package.json and change name to
    ```json
@@ -109,4 +109,4 @@ From E:\demo
        ```html
        <lib-my-lib></lib-my-lib>
        ```
-1. now server the web application `ng server -o`
+1. now serve the application `ng serve -o`
