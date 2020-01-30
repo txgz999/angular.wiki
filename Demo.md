@@ -53,7 +53,7 @@ From E:\demo
 1. `npm link dist/my-lib`
    1. a symlink is created in the global node modules folder to point to my-lib destination folder:
       > C:\Users\Qiming\AppData\Roaming\npm\node_modules\my-lib -> E:\demo\my-workspace\dist\my-lib
-1. create a separate application from E:\Demo
+1. create a separate application from E:\demo
    ```cmd
    ng new my-app1 --defaults=true
    cd my-app1
@@ -63,6 +63,38 @@ From E:\demo
    1. a symlink from sub-folder named my-lib in the local node modules folder to my-lib sub-folder of the global node modules folder
       > E:\demo\my-app1\node_modules\my-lib -> C:\Users\Qiming\AppData\Roaming\npm\node_modules\my-lib -> E:\demo\my-workspace\dist\my-lib
 1. modify my-app1 to use the component defined in my-lib
+   1. modify src/app/app.module.ts to add
+       ```typescript
+       import { MyLibModule } from 'my-lib';
+       ```
+       ```typescript
+       imports: [
+         BrowserModule,
+         MyLibModule
+       ],
+       ```
+   1. modify src/app/app.component.html, remove all content then add
+       ```html
+       <lib-my-lib></lib-my-lib>
+       ```
+1. now server the web application `ng server -o`
+
+##### consume by application anywhere via the npm repository
+
+1. before we publish my-lib to the npm repository, we need to give the package a unique name, here I will use a scoped name: go back to the VS Code for E:/demo/my-workspace, edit projects/my-lib/package.json and change name to
+   ```json
+   "name": "@txgz999/my-lib",
+   ```
+1. `npm login`
+1. `npm publish --access=public`
+1. create a separate application from E:\demo
+   ```cmd
+   ng new my-app2 --defaults=true
+   cd my-app2
+   code .
+   ```
+1. `npm install my-lib`
+1. modify my-app2 to use the component defined in my-lib
    1. modify src/app/app.module.ts to add
        ```typescript
        import { MyLibModule } from 'my-lib';
