@@ -1,4 +1,4 @@
-### Create Angular Library with Schematics Support
+# Create Angular Library with Schematics Support
 1. Angular library project
 1. Schematics
 1. Add schematics to library
@@ -14,7 +14,9 @@ ng add my-lib
 ng g my-lib:my-schematic [options]
 ```
 
-##### Angular library project
+### Angular library project
+
+##### Create library and consume by application in the same workspace
 
 From E:\demo
 1. create a workspace with no projects: `ng new my-workspace --create-application=false`
@@ -45,3 +47,18 @@ From E:\demo
        <lib-my-lib></lib-my-lib>
        ```
 1. now server the test web application `ng server -o --project=my-test-app`
+
+##### consume by application on the same machine via symlink
+
+1. `npm link dist/my-lib`
+   1. a symlink is created in the global node modules folder to point to my-lib destination folder:
+      > C:\Users\Qiming\AppData\Roaming\npm\node_modules\my-lib -> E:\demo\my-workspace\dist\my-lib
+1. create a separate application from E:\Demo
+   ```cmd
+   ng new my-app1
+   cd my-app1
+   code .
+   ```
+1. `npm link my-lib`
+   1. a symlink from sub-folder named my-lib in the local node modules folder to my-lib sub-folder of the global node modules folder
+      > 
