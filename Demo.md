@@ -81,9 +81,10 @@ From E:\demo
 
 ##### Consume by application anywhere via the npm repository
 
-1. before we publish my-lib to the npm repository, we need to give the package a unique name, here I will use a scoped name: go back to the VS Code for E:/demo/my-workspace, edit projects/my-lib/package.json and change name to
+1. before we publish my-lib to the npm repository, we need to give the package a unique name, here I will use a scoped name: go back to the VS Code for E:/demo/my-workspace, edit projects/my-lib/package.json and change name and increase version number:
    ```json
    "name": "@txgz999/my-lib",   
+   "version": "2.0.0",
    ```
 1. rebuild from E:/demo/my-workspace: `ng build`
 1. `cd dist/my-lib`, `npm login`
