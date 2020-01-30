@@ -155,5 +155,9 @@ Go back to E:\demo\my-app1
 Go back to E:\demo\my-app2
 1. `npm install @txgz999/my-schematics -D`
 1. `schematics @txgz999/my-schematics:hello --name=Test`
+1. check hello.txt then delete it
+1. `ng g @txgz999/my-schematics:hello --name=Test`
+1. check again hello.txt
 
 ### 3. Add schematics to library
+
