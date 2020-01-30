@@ -138,6 +138,7 @@ From E:\demo
 ##### 2.2 Consume schematics via symlink
 
 1. `npm link`
+   > C:\Users\Qiming\AppData\Roaming\npm\node_modules\my-schematics -> E:\demo\my-schematics
 
 Go back to E:\demo\my-app1
 1. `schematics my-schematics:hello --name=Test`
@@ -152,6 +153,7 @@ Go back to E:\demo\my-app1
 1. `npm publish --access=public`
 
 Go back to E:\demo\my-app2
+1. `npm install @txgz999/my-schematics -D`
 1. `schematics @txgz999/my-schematics:hello --name=Test`
 
 ### 3. Add schematics to library
