@@ -83,7 +83,8 @@ From E:\demo
 
 1. before we publish my-lib to the npm repository, we need to give the package a unique name, here I will use a scoped name: go back to the VS Code for E:/demo/my-workspace, edit projects/my-lib/package.json and change name to
    ```json
-   "name": "@txgz999/my-lib",   ```
+   "name": "@txgz999/my-lib",   
+   ```
 1. rebuild from E:/demo/my-workspace: `ng build`
 1. `cd dist/my-lib`, `npm login`
 1. `npm publish --access=public`
