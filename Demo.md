@@ -85,8 +85,8 @@ From E:\demo
    ```json
    "name": "@txgz999/my-lib",
    ```
-1. rebuild `ng build`
-1. from E:/demo/my-workspace/dist/my-lib, `npm login`
+1. rebuild from E:/demo/my-workspace: `ng build`
+1. `cd dist/my-lib`, `npm login`
 1. `npm publish --access=public`
 1. create a separate application from E:\demo
    ```cmd
