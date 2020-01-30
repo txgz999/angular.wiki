@@ -180,6 +180,6 @@ The schematics collection in my-schematics will be added to the my-lib package f
    1. `npm publish --access=public`
 
 To consume it, from E:\demo
-* `ng new my-app3 --defaults=true`
-* `ng add @txgz999/my-lib`
-* `ng g @txgz999/my-lib:hello --name=Test`
+1. `ng new my-app3 --defaults=true`
+1. `ng add @txgz999/my-lib`
+1. `ng g @txgz999/my-lib:hello --name=Test`
