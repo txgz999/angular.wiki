@@ -18,7 +18,7 @@ ng g my-lib:my-schematic [options]
 
 ##### Create library and consume by application in the same workspace
 
-From E:\demo
+From E:/demo
 1. create a workspace with no projects: `ng new my-workspace --create-application=false`
 1. `cd my-workspace`
 1. `code .` 
@@ -112,3 +112,43 @@ From E:\demo
        <lib-my-lib></lib-my-lib>
        ```
 1. now serve the application `ng serve -o`
+
+### Schematics
+
+##### Create schematics project and local use
+
+From E:/demo
+1. `schematics blank my-schematics`
+1. `cd my-schematics`
+1. `code .`
+   1. in VS Code, observe collection.json, delete my-schematics from the schematics list, and delete the src/my-schematics folder
+1. `schematics blank hello`
+1. `schematics blank ng-add`
+1. in VS Code, observe again collection.json, and the src folder content
+1. modify src/hello/index.ts to add
+   ```typescript
+   tree.create('hello.txt', `Hello ${_options.name}`);
+   ```
+1. `npm run build`
+1. `schematics .:hello --name=Test`
+
+##### Consume schematics via symlink
+
+1. `npm link`
+
+Go back to E:/demo/my-app1
+1. `schematics my-schematics:hello --name=Test`
+
+##### Consume schematics via the npm repository
+
+1. In VS Code, modify E:/demo/my-schematics/package.json, to change package name
+   ```json
+   "name": "@txgz999/my-schematics",   
+   "version": "2.0.0",
+   ```
+1. `npm publish --access=public`
+
+Go back to E:/demo/my-app2
+1. `schematics @txgz999/my-schematics:hello --name=Test`
+
+### Add schematics to library
