@@ -14,9 +14,9 @@ ng add my-lib
 ng g my-lib:my-schematic [options]
 ```
 
-### Angular library project
+### 1. Angular library project
 
-##### Create library and consume by application in the same workspace
+##### 1.1 Create library and consume by application in the same workspace
 
 From E:/demo
 1. create a workspace with no projects: `ng new my-workspace --create-application=false`
@@ -48,7 +48,7 @@ From E:/demo
        ```
 1. now serve the test application `ng serve -o --project=my-test-app`
 
-##### Consume by application on the same machine via symlink
+##### 1.2 Consume by application on the same machine via symlink
 
 1. `npm link dist/my-lib`
    1. a symlink is created in the global node modules folder to point to my-lib destination folder:
@@ -79,7 +79,7 @@ From E:/demo
        ```
 1. now serve the application `ng serve -o`
 
-##### Consume by application anywhere via the npm repository
+##### 1.3 Consume by application anywhere via the npm repository
 
 1. before we publish my-lib to the npm repository, we need to give the package a unique name, here I will use a scoped name: go back to the VS Code for E:/demo/my-workspace, edit projects/my-lib/package.json and change name and increase version number:
    ```json
@@ -113,9 +113,9 @@ From E:/demo
        ```
 1. now serve the application `ng serve -o`
 
-### Schematics
+### 2. Schematics
 
-##### Create schematics project and local use
+##### 2.1 Create schematics project and local use
 
 From E:/demo
 1. `schematics blank my-schematics`
@@ -132,14 +132,14 @@ From E:/demo
 1. `npm run build`
 1. `schematics .:hello --name=Test`
 
-##### Consume schematics via symlink
+##### 2.2 Consume schematics via symlink
 
 1. `npm link`
 
 Go back to E:/demo/my-app1
 1. `schematics my-schematics:hello --name=Test`
 
-##### Consume schematics via the npm repository
+##### 2.3 Consume schematics via the npm repository
 
 1. In VS Code, modify E:/demo/my-schematics/package.json, to change package name
    ```json
@@ -151,4 +151,4 @@ Go back to E:/demo/my-app1
 Go back to E:/demo/my-app2
 1. `schematics @txgz999/my-schematics:hello --name=Test`
 
-### Add schematics to library
+### 3. Add schematics to library
