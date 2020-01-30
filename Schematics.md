@@ -120,7 +120,8 @@ But
 ```ng add schematics-package-name [...options]``` 
 is not the equivalent to 
 ```schematics schematics-package-name:ng-add [...options]```
-`ng add` will always runs and install the schematics package even if the `ng-add` schematic does not exist in this schematics. `ng-add` serves like an event handler, which is called to do additional work during the installation.
+`ng add` will always runs and install the schematics package even if the `ng-add` schematic does not exist in this schematics. `ng-add` serves like an event handler, which is called to do additional work during the installation. If it does not exist, an error would appear (assuming the name of the schematics package is my-schematics)
+> An unhandled exception occurred: Schematic "ng-add" not found in collection "my-schematics"
 
 `schematics` command considers @schematics/schematics, installed in the global node modules folder, as the default schematics collection package and its name can be omitted when using it. Thus the following two are equivalent:
 * `schematics blank hello`
