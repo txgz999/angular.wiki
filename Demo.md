@@ -99,7 +99,7 @@ From E:\demo
 1. modify my-app2 to use the component defined in my-lib
    1. modify src/app/app.module.ts to add
        ```typescript
-       import { MyLibModule } from 'my-lib';
+       import { MyLibModule } from '@txgz999/my-lib';
        ```
        ```typescript
        imports: [
