@@ -55,10 +55,26 @@ From E:\demo
       > C:\Users\Qiming\AppData\Roaming\npm\node_modules\my-lib -> E:\demo\my-workspace\dist\my-lib
 1. create a separate application from E:\Demo
    ```cmd
-   ng new my-app1
+   ng new my-app1 --defaults=true
    cd my-app1
    code .
    ```
 1. `npm link my-lib`
    1. a symlink from sub-folder named my-lib in the local node modules folder to my-lib sub-folder of the global node modules folder
-      > 
+      > E:\demo\my-app1\node_modules\my-lib -> C:\Users\Qiming\AppData\Roaming\npm\node_modules\my-lib -> E:\demo\my-workspace\dist\my-lib
+1. modify my-app1 to use the component defined in my-lib
+   1. modify src/app/app.module.ts to add
+       ```typescript
+       import { MyLibModule } from 'my-lib';
+       ```
+       ```typescript
+       imports: [
+         BrowserModule,
+         MyLibModule
+       ],
+       ```
+   1. modify src/app/app.component.html, remove all content then add
+       ```html
+       <lib-my-lib></lib-my-lib>
+       ```
+1. now server the web application `ng server -o`
