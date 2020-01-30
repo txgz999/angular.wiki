@@ -132,6 +132,10 @@ From E:\demo
    ```typescript
    tree.create('hello.txt', `Hello ${_options.name}`);
    ```
+1. modify src\ng-add\index.ts to add
+   ```typescript
+   console.log('ng-add is called');
+   ```
 1. `npm run build`
 1. `schematics .:hello --name=Test --debug=false`
 
@@ -161,3 +165,21 @@ Go back to E:\demo\my-app2
 
 ### 3. Add schematics to library
 
+The schematics collection in my-schematics will be added to the my-lib package folder in the schematics sub-folder.
+
+1. Modify E:\demo\my-workspace\projects\my-lib in VS Code
+   1. modify package.json to add schematics attribute: `"schematics": "./schematics/collection.json"`
+   1. modify package.json to increase version number: `   "version": "2.0.1",`
+   1. `ng build`  
+1. Modify E:\demo\my-schematics in VS Code
+   1. modify tsconfig.json to have `"outDir": "../my-workspace/dist/my-lib/schematics",`
+   1. modify package.json to have `"postbuild": "copy src/collection.json ../my-workspace/dist/my-lib/schematics/collection.json"
+`
+   1. `npm run build`
+1. Publish: from E:\demo\my-lib
+   1. `npm publish --access=public`
+
+To consume it, from E:\demo
+* `ng new my-app3 --defaults=true`
+* `ng add @txgz999/my-lib`
+* `ng g @txgz999/my-lib:hello --name=Test`
