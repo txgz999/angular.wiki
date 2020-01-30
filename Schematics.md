@@ -116,11 +116,11 @@ is the same as
 
 It took me a few days to verify the statement above. `ng generate` does not work as expected at home, then I checked it works in my office. The difference is the Angular CLI at home is version 8.0.6, and the one in office is version 8.3.23. Once I update it at home, even just the local version, the problem is resolved.
 
-Similarly
+But
 ```ng add schematics-package-name [...options]``` 
-is the same as 
+is not the equivalent to 
 ```schematics schematics-package-name:ng-add [...options]```
-where ng-add needs to be a schematic in this package.
+`ng add` will always runs and install the schematics package even if the `ng-add` schematic does not exist in this schematics. `ng-add` serves like an event handler, which is called to do additional work during the installation.
 
 `schematics` command considers @schematics/schematics, installed in the global node modules folder, as the default schematics collection package and its name can be omitted when using it. Thus the following two are equivalent:
 * `schematics blank hello`
