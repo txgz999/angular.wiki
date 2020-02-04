@@ -1,4 +1,4 @@
-### Attribute Directive
+### Attribute Directive Syntax
 ```html
 <p appHighlight="yellow"></p>
 <p [appHighlight]="'yellow'"></p>
