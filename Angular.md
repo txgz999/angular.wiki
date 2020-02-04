@@ -1,3 +1,35 @@
+### Attribute Directive
+```html
+<p appHighlight="yellow"></p>
+<p [appHighlight]="'yellow'"></p>
+```
+both are fine. We use the square bracket when the right side is an expression, and no square bracket is the right side is a string literal. If the second one looks a little bit unnatural, then think the following equivalent version:
+```typescript
+const highlight = 'yellow';
+```
+```html
+<p [appHeightlight]="highlight"></p>
+```
+Then what are the right side of the following two, value or expression?
+```html
+<p [appChecked]="true"></p>
+<p [appFontSize]="9"></p>
+```
+I guess we should consider them as expression, if we want to use boolean literal and integer literal, then use
+```html
+<p appChecked="true"></p>
+<p appFontSize="9"></p>
+```
+i.e. for attribute directives with boolean or integer values, the square bracket becomes optional when the right size is constants, since these values are not wrap in quotes, i.e. we can right the equivalent version as follows:
+```typescript
+const checked = true;
+const fontSize = 9;
+```
+```html
+<p [appChecked]="checked"></p>
+<p [appFontSize]="fontSize"></p>
+```
+
 ### How to resolve selector conflict
 Angular does not provide a way to the library user to choose the prefix for selectors introduced from an imported library, it is determined by the library author when creating the library with the {{-prefix}} parameter. Thus what happens when we import two libraries that contain the same selector? The suggestion in https://stackoverflow.com/questions/39533051/angular-2-change-component-selector is when such situation happens, wrap one of them in our own component with your own prefix.
 
