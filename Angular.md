@@ -1,3 +1,54 @@
+
+### host vs @HostBinding/@HostListener
+
+host attribute is a way to set attributes to the top DOM element this component creates, see https://stackoverflow.com/questions/41161088/angular2-component-host-property for an example. When I create the following in VS Code
+```typescript
+@Component({
+  selector: 'app-my-test',
+  templateUrl: './my-test.component.html',
+  styleUrls: ['./my-test.component.css'],
+  host: {
+    style: 'color: red'
+  }
+})
+export class MyTestComponent implements OnInit {
+```
+it runs well, but tslint gives the following warning:
+> Use @HostBinding or
+> @HostListener rather than the `host` metadata property (https://angular.io/styleguide#style-06-03)
+>   (no-host-metadata-property)tslint(1)
+
+It seems that host property should not be used anymore, use @HostBinding and @HostListener instead, see explanation see https://stackoverflow.com/questions/45172565/use-hostbindings-instead-host-in-angular-4.
+
+Now the code looks like
+```typescript
+@Component({
+  selector: 'app-my-test',
+  templateUrl: './my-test.component.html',
+  styleUrls: ['./my-test.component.css']
+})
+export class MyTestComponent implements OnInit {
+  @HostBinding('style.color') color = 'red';
+```
+
+Notice neither of the following would work:
+```typescript
+@HostBinding('style') style = 'color: red';
+```
+```typescript
+@HostBinding('style') style = { color: 'red' };
+```
+
+If we really want to apply @HostBinding to style itself, see https://stackblitz.com/edit/angular-4-hostbinding-bind-to-style-prop.
+```typescript
+import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
+```
+```typescript
+@HostBinding('style') style: SafeStyle = this.sanitizer.bypassSecurityTrustStyle('color: red');
+
+constructor(private sanitizer: DomSanitizer) { }
+```
+
 ### Attribute Directive Syntax
 ```html
 <p appHighlight="yellow"></p>
