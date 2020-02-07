@@ -63,6 +63,41 @@ Once we have this repository ready, we can run `npm login` to login to the npm r
 * npm install txgz9990testmd1@1.0.0
 Our package goes to the node_modules/txgz999-testmd1 sub-folder, and can be used via the `require` call.
 
+##### the node_modules/.bin folder
+
+We have seen 
+* node script files that can be executed in the command line as `node`
+* node module files that can be invoked by node script/module files using `require`, and such files can be put in npm repository and used by other users
+
+But how can we distribute script files to other users to use from the command line? Say, we have test.js as part of the package txgz999-testmd1, and a user has installed it, then that user has test.js in the node_modules/txgz999-testmd1/ folder, and he can run from command line
+```cmd
+node node_modules/txgz999-testmd1/test.js
+```
+
+But the package owner can do some thing to make the user's life ealier. If we, as the package owner, add the following content in the package.json of the package:
+```json
+"bin": {
+    
+    "say-hello": "./test.js"
+  
+},
+```
+then once a user installs the package, there will be 3 files in the node_modules/.bin/ folder:
+* say-hello
+* say-hello.cmd
+* say-hello.ps1
+that user can add in the package.json of his project something like the following:
+```json
+  "scripts": {
+    "my-test": "say-hello"
+  },
+```
+then he can run from the command line:
+```cmd
+npm run my-test
+```
+That is the way we use scripts provided by dev dependencies.
+
 ##### npm package vs Node module
 
 https://docs.npmjs.com/about-packages-and-modules
