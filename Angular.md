@@ -44,7 +44,8 @@ If we really want to apply @HostBinding to style itself, see https://stackblitz.
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
 ```
 ```typescript
-@HostBinding('style') style: SafeStyle = this.sanitizer.bypassSecurityTrustStyle('color: red');
+@HostBinding('style') style: SafeStyle 
+    = this.sanitizer.bypassSecurityTrustStyle('color: red');
 
 constructor(private sanitizer: DomSanitizer) { }
 ```
