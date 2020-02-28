@@ -11,7 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
   imports: [
     MatButtonModule,
     ...
-  <nowiki>]</nowiki>,
+  ],
 ```
 ```html
 <button mat-button>Basic</button>
