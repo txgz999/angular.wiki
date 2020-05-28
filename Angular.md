@@ -1,10 +1,11 @@
 ##### .spec.ts
-Whenever we create a new component or a service using `ng g`, a file with suffix .spec.ts is created with other files I need. Do we really need this file? No, this file is only used for unit testing purpose. We can avoid creating it at workspace level or at file level:
+Whenever we create a new component or a service using `ng g`, a file with suffix .spec.ts is created with other files I need. Do we really need this file? No, this file is only used for unit testing purpose. We can avoid creating it at project level or at file level:
 ```cmd
-ng new my-workspace-name —-skipTests
+ng new my-workspace-name —-skipTests // which applies to the default application project
+ng g application my-application-name —-skipTests
 ng g component —-specTests my-component-name
 ```
-For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for. When we use the that option at workspace level, a special setting is added to Angular.json at the schematics section at project level, see
+For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for. When we use the that option at project level, a special setting is added to Angular.json at the schematics section for that project
 ```cmd
 "@schematics/angular:service": {
   "skipTests": true
