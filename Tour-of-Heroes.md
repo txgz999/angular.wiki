@@ -32,7 +32,9 @@ When you provide the service at the root level, Angular creates a single, shared
 routerLink vs href
 ```html
 <a routerLink="/heroes">Heroes</a>
+```
 vs
+```html
 <a href="/heroes">Heroes</a>
 ```
 href is html anchor tag attribute to navigate to another page. Here a new page will be loaded. RouterLink is used to achieve the same functionality but angular 2 or above are single page applications, where the page should not reloaded. RouterLink navigates to new Url and the component is rendered in place of router-outlet without reloading the page. https://www.quora.com/What-is-the-difference-between-the-href-and-routerLink
