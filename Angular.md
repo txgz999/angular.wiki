@@ -4,7 +4,13 @@ Whenever we create a new component or a service using `ng g`, a file with suffix
 ng new my-workspace-name —-skipTests
 ng g component —-specTests my-component-name
 ```
-For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for and https://tutorialsforangular.com/2019/12/31/skipping-tests-in-angular-cli/.
+For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for. When we use the that option at workspace level, a special setting is added to Angular.json at project level, see
+```cmd
+"@schematics/angular:service": {
+  "skipTests": true
+}
+```
+and we can modify this option for an existing project there. For details, see https://tutorialsforangular.com/2019/12/31/skipping-tests-in-angular-cli/.
 
 ##### Angular Material
 Angular Material Design provides a set of UI components to use in the Angular applications. It is very easy to set up (see https://material.angular.io/guide/getting-started). Basically after creating an Angular project, run
