@@ -4,7 +4,7 @@ Whenever we create a new component or a service using `ng g`, a file with suffix
 ng new my-workspace-name —-skipTests
 ng g component —-specTests my-component-name
 ```
-For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for. When we use the that option at workspace level, a special setting is added to Angular.json at project level, see
+For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for. When we use the that option at workspace level, a special setting is added to Angular.json at the schematics section at project level, see
 ```cmd
 "@schematics/angular:service": {
   "skipTests": true
