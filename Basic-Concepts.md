@@ -26,7 +26,7 @@ An Angular module file, like the code above, contains both `import`and `imports`
 
 Therefore it is used by angular modules and applies to angular modules as well.
 
-### Elements in a Angular Module
+### Elements in an Angular Module
 Other critical concepts regarding Angular module are also explained well there:
 > declarations are to make directives (including components and pipes) from the current module available to other directives in the current module. Selectors of directives, components or pipes are only matched against the HTML if they are declared or imported.
 
