@@ -25,7 +25,7 @@ Use `Input` decorator to members whose values is passed from parent component
 <app-hero-detail [hero]="selectedHero"></app-hero-detail>
 ```
 
-Components should be lean and focused on supporting the view. Components shouldn't fetch or save data directly. They should focus on presenting data and delegate data access to a service.
+Components should be lean and focused on supporting the view. Components shouldn't fetch or save data directly. They should focus on presenting data and delegate data access work to a service.
 
 When you provide the service at the root level, Angular creates a single, shared instance of the service and injects into any class that asks for it.
 
