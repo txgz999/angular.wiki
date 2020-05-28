@@ -1,10 +1,10 @@
 ##### .spec.ts
 Whenever we create a new component or a service using `ng g`, a file with suffix .spec.ts is created with other files I need. Do we really need this file? No, this file is only used for unit testing purpose. We can avoid creating it at workspace level or at file level:
 ```cmd
-ng new my-workspace-name —-skip-tests
-ng g component —-spec=false my-component-name
+ng new my-workspace-name —-skipTests
+ng g component —-specTests my-component-name
 ```
-For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for.
+For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for and https://tutorialsforangular.com/2019/12/31/skipping-tests-in-angular-cli/.
 
 ##### Angular Material
 Angular Material Design provides a set of UI components to use in the Angular applications. It is very easy to set up (see https://material.angular.io/guide/getting-started). Basically after creating an Angular project, run
