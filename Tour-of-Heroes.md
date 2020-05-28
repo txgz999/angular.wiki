@@ -1,6 +1,6 @@
 * [Tour of Heroes app and tutorial](https://angular.io/tutorial)
-  * [Routing](https://angular.io/tutorial/toh-pt5) [(read more)](https://angular.io/guide/router)
-  * [Http Service](https://angular.io/tutorial/toh-pt6) [(read more)](https://angular.io/guide/http)
+  * [Routing](https://angular.io/tutorial/toh-pt5) ([read more](https://angular.io/guide/router))
+  * [Http Service](https://angular.io/tutorial/toh-pt6) ([read more](https://angular.io/guide/http))
 
 ### Basics
 
