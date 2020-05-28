@@ -1,3 +1,9 @@
+* [Tour of Heroes app and tutorial](https://angular.io/tutorial)
+  * [Routing](https://angular.io/tutorial/toh-pt5)
+  * [Http Service](https://angular.io/tutorial/toh-pt6)
+
+### Basics
+
 ```cmd
 npm install -g @angular/cli
 ```
