@@ -14,7 +14,7 @@ Not every http header in the response would be available to client-side code. On
   </customHeaders>
 </httpProtocol>
 ```
-
+For details, see https://stackoverflow.com/questions/45480738/with-angulars-new-httpclient-how-can-i-get-all-headers-when-subscribing-to-the/45482346#45482346.
 
 
 
