@@ -1,3 +1,6 @@
+##### App Config
+How can we have a config file, which may contain values for different servers, something like we.config in ASP.NET. See https://devblogs.microsoft.com/premier-developer/angular-how-to-editable-config-files/. The trick is the values in file needs to be available when application uses them. To achieve, we need to create a service class that provides `APP_INITIALIZER`, and we set that in the app.module.ts.
+
 ##### HttpClient
 
 I notice that when we call get method for HttpClient object, we get json data, instead of xml, back. The reason is this call sends a http request to server with the following header
