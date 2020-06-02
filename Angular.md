@@ -6,7 +6,8 @@ Accept: application/json, text/plain, */*
 ```
 So the server knows it should send response in json format. If we access the same url from browser’s location bar directly, we would get xml back because the browser sends
 ```
-Accept: text/html, application/xhtml+xml, application/xml;q=0.9, image/webpages, */*;q=0.8
+Accept: text/html, application/xhtml+xml, application/xml;q=0.9, 
+        image/webpages, */*;q=0.8
 ```
 
 ##### Workspace vs Project
