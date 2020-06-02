@@ -4,7 +4,10 @@ I notice that when we call get method for HttpClient object, we get json data, i
 ```
 Accept: application/json, text/plain, */*
 ```
-So the server knows it should send response in json format.
+So the server knows it should send response in json format. If we access the same url from browser’s location bar directly, we would get xml back because the browser sends
+```
+Accept: text/html, application/xhtml+xml, application/xml;q=0.9, image/webpages, */*;q=0.8
+```
 
 ##### Workspace vs Project
 When we run `ng new`, what get created are a Angular workspace, a default application project and a test project (in the e2e folder). Near 30,000 files are generated, most of them are node module files in the node_modules folder. We can add more projects in this workspace using `ng g application’ for application project and `ng g library` for library project. Those projects are stored in the projects folders. When we run the first command, an application project is crated in the projects/new-project-name folder and a test project is created in the projects/new-project-name-e2e folder. Then what is the root of the default folder? It is the same as the workspace root folder. One big advantage is all the projects in a workspace shares node modules, thus it is really light-weight to create a new project in an existing workspace that already contains projects. Only about 20 files are generated for a new project.
