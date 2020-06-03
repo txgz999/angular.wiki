@@ -26,6 +26,16 @@ Where `t` is a HtmlInputElement, and `s` is a HtmlSpanElement, which inherits fr
 </div>
 ```
 
+Template reference variable can be used inside the template only. If we need to use it in component, we need to use the `ViewChild` decorator:
+```typescript
+@ViewChild('t') tf: ElementRef;
+
+ngOnInit(): void {
+  this.tf.nativeElement.value = 'Hello';
+}
+```
+Notice that the variable `tf` is not a HtmlInputElement but n ElementRef.
+
 ##### App Config
 How can we have a config file, which may contain values for different servers, something like we.config in ASP.NET. See https://devblogs.microsoft.com/premier-developer/angular-how-to-editable-config-files/. The trick is the values in file needs to be available when application uses them. To achieve, we need to create a service class that provides `APP_INITIALIZER`, and we set that in the app.module.ts.
 
