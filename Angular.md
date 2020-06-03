@@ -13,7 +13,7 @@ https://angular.io/guide/template-syntax
 
 > It can also refer to a directive (which contains a component), an element, TemplateRef, or a web component.
 
-```
+```html
 <form #itemForm="ngForm" (ngSubmit)="onSubmit(itemForm)">
   <label for="name"
     >Name <input class="form-control" name="name" ngModel required />
