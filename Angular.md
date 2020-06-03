@@ -1,3 +1,31 @@
+##### Template Reference Variable
+https://angular.io/guide/template-syntax
+> A template reference variable is often a reference to a **DOM element** within a template. 
+
+```html
+<input #phone placeholder="phone number" />
+
+<!-- lots of other elements -->
+
+<!-- phone refers to the input element; pass its `value` to an event handler -->
+<button (click)="callPhone(phone.value)">Call</button>
+```
+
+> It can also refer to a directive (which contains a component), an element, TemplateRef, or a web component.
+
+```
+<form #itemForm="ngForm" (ngSubmit)="onSubmit(itemForm)">
+  <label for="name"
+    >Name <input class="form-control" name="name" ngModel required />
+  </label>
+  <button type="submit">Submit</button>
+</form>
+
+<div [hidden]="!itemForm.form.valid">
+  <p>{{ submitMessage }}</p>
+</div>
+```
+
 ##### App Config
 How can we have a config file, which may contain values for different servers, something like we.config in ASP.NET. See https://devblogs.microsoft.com/premier-developer/angular-how-to-editable-config-files/. The trick is the values in file needs to be available when application uses them. To achieve, we need to create a service class that provides `APP_INITIALIZER`, and we set that in the app.module.ts.
 
