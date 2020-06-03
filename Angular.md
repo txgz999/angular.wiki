@@ -6,9 +6,10 @@ https://angular.io/guide/template-syntax
 > A template reference variable is often a reference to a **DOM element** within a template. 
 
 ```html
-<input type="text" #t />
-<button (click)="t.value='';">Clear</button>
+<input type="text" #t /><span #s></span><br>
+<button (click)="s.innerText='Done'; t.value='';">Clear</button>
 ```
+Where `t` is a HtmlInputElement, and `s` is a HtmlSpanElement, which inherits from HtmlElement.
 
 > It can also refer to a directive (which contains a component), an element, TemplateRef, or a web component.
 
