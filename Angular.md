@@ -34,7 +34,9 @@ ngOnInit(): void {
   this.tf.nativeElement.value = 'Hello';
 }
 ```
-Notice that the variable `tf` is not a HtmlInputElement but n ElementRef.
+Notice that the variable `tf` is not a HtmlInputElement but an ElementRef.
+
+There are features introduced in Angular 5. Before that, we can only do similar things through data binding.
 
 ##### App Config
 How can we have a config file, which may contain values for different servers, something like we.config in ASP.NET. See https://devblogs.microsoft.com/premier-developer/angular-how-to-editable-config-files/. The trick is the values in file needs to be available when application uses them. To achieve, we need to create a service class that provides `APP_INITIALIZER`, and we set that in the app.module.ts.
