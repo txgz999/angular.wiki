@@ -1,6 +1,13 @@
 ##### Reactive Form
 https://angular.io/guide/reactive-forms
 
+```typescript
+name = new FormControl('John Smith’);
+```
+```html
+<input type="text" [formControl]="name">
+```
+
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
 > A template reference variable is often a reference to a **DOM element** within a template. 
