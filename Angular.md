@@ -1,14 +1,13 @@
+##### Reactive Form
+https://angular.io/guide/reactive-forms
+
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
 > A template reference variable is often a reference to a **DOM element** within a template. 
 
 ```html
-<input #phone placeholder="phone number" />
-
-<!-- lots of other elements -->
-
-<!-- phone refers to the input element; pass its `value` to an event handler -->
-<button (click)="callPhone(phone.value)">Call</button>
+<input type="text" #t />
+<button (click)="t.value='';">Clear</button>
 ```
 
 > It can also refer to a directive (which contains a component), an element, TemplateRef, or a web component.
