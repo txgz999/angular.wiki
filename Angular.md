@@ -1,6 +1,7 @@
 ##### Reactive Form
 https://angular.io/guide/reactive-forms
 
+###### form control
 ```typescript
 name = new FormControl('John Smith’);
 ```
