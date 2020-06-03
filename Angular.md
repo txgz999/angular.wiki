@@ -1,4 +1,4 @@
-##### Template Reference Variable
+##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
 > A template reference variable is often a reference to a **DOM element** within a template. 
 
