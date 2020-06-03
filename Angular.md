@@ -35,6 +35,15 @@ onSubmit() {
 ```
 
 ###### form builder service
+It simplifies the form group object creation
+```typescript 
+constructor(private fb: FormBuilder) {}
+
+nameForm = this.fb.group({
+  lastName: [''],
+  firstName: ['']
+});
+```
 
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
