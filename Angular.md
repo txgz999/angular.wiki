@@ -24,7 +24,7 @@ nameForm = new FormGroup({
 </form>
 ```
 
-From Group brings a `ngSubmit` event:
+Form Group brings a `ngSubmit` event:
 ```html
 <form [formGroup]="nameForm" (ngSubmit)="onSubmit">
 ```
