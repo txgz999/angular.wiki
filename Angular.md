@@ -40,8 +40,8 @@ It simplifies the form group object creation
 constructor(private fb: FormBuilder) {}
 
 nameForm = this.fb.group({
-  lastName: [''],
-  firstName: ['']
+  lastName: ['Smith'],
+  firstName: ['John']
 });
 ```
 
