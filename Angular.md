@@ -27,7 +27,7 @@ nameForm = new FormGroup({
 Form Group brings a `ngSubmit` event:
 ```html
 <form [formGroup]="nameForm" (ngSubmit)="onSubmit">
-``
+```
 ```typescript
 onSubmit() {
   console.log(this.nameForm.value.lastName);
