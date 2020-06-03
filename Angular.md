@@ -53,12 +53,13 @@ nameForm = this.fb.group({
 });
 ```
 
-We can check if a form group or a form control is valid using the string value of `status` property or boolean value of the `valid` property.
+We can check if a form group or a form control is valid using the string value of `status` property or boolean value of the `valid` property. The `hasError` property can further tell which validation is failed.
 ```html
 <div>{{ nameForm.status }}</div>
 <div>{{ nameForm.controls['lastName'].status }}</div>
+<div>{{ nameForm.controls['lastName'].hasError('required') }}</div>
+<div>{{ nameForm.controls['lastName'].hasError('minlength') }}</div>
 ```
-
 
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
