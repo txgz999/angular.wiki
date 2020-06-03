@@ -35,7 +35,7 @@ onSubmit() {
 ```
 
 ###### form builder service
-It simplifies the form group object creation
+The form builder service simplies the form group object creation
 ```typescript 
 constructor(private fb: FormBuilder) {}
 
@@ -44,6 +44,21 @@ nameForm = this.fb.group({
   firstName: ['John']
 });
 ```
+
+###### form validation
+```typescript
+nameForm = this.fb.group({
+  lastName: ['Smith', [Validators.required, Validators.minLength(4)] ],
+  firstName: ['John']
+});
+```
+
+We can check if a form group or a form control is valid using the string value of `status` property or boolean value of the `valid` property.
+```html
+<div>{{ nameForm.status }}</div>
+<div>{{ nameForm.controls['lastName'].status }}</div>
+```
+
 
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
