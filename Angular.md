@@ -9,6 +9,20 @@ name = new FormControl('John Smith’);
 <input type="text" [formControl]="name">
 ```
 
+###### form group
+```typescript
+nameForm = new FormGroup({
+  lastName: new FormControl('Smith'),
+  firstName: new FormControl('John')
+});
+```
+```html
+<form [formGroup]="nameForm">
+  <input type="text" formControlName="lastName">
+  <input type="text" formControlName="firstName">
+</form>
+```
+
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
 > A template reference variable is often a reference to a **DOM element** within a template. 
