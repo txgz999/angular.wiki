@@ -20,6 +20,7 @@ nameForm = new FormGroup({
 <form [formGroup]="nameForm">
   <input type="text" formControlName="lastName">
   <input type="text" formControlName="firstName">
+  <button type="submit">Submit</button>
 </form>
 ```
 
@@ -28,7 +29,9 @@ From Group brings a `ngSubmit` event:
 <form [formGroup]="nameForm" (ngSubmit)="onSubmit">
 ```
 ```typescript
-onSubmit() {}
+onSubmit() {
+  console.log(this.nameForm.value.lastName);
+}
 ```
 
 ##### Hashtag (Template Reference Variable)
