@@ -15,8 +15,8 @@ https://angular.io/guide/template-syntax
 
 ```html
 <form #itemForm="ngForm" (ngSubmit)="onSubmit(itemForm)">
-  <label for="name"
-    >Name <input class="form-control" name="name" ngModel required />
+  <label for="name">Name 
+      <input class="form-control" name="name" ngModel required />
   </label>
   <button type="submit">Submit</button>
 </form>
