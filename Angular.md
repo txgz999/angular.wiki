@@ -23,6 +23,14 @@ nameForm = new FormGroup({
 </form>
 ```
 
+From Group brings a `ngSubmit` event:
+```html
+<form [formGroup]="nameForm" (ngSubmit)="onSubmit">
+```
+```typescript
+onSubmit() {}
+```
+
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
 > A template reference variable is often a reference to a **DOM element** within a template. 
