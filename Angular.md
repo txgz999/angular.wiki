@@ -73,6 +73,8 @@ Based on these information, we can add visual error indication like the followin
 </form>
 ```
 
+We can also utilize the Bootstrap class to indicate invalid fields, see https://stackoverflow.com/questions/44119219/angular-form-validation-and-bootstrap-styles.
+
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
 > A template reference variable is often a reference to a **DOM element** within a template. 
