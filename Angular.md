@@ -65,7 +65,7 @@ Based on these information, we can add visual error indication like the followin
 ```html
 <form [formGroup]="nameForm">
   <input type="text" formControlName="lastName">
-  <span style="color: red;" *ngIf="">Last name is required</span>
+  <span style="color: red;" *ngIf="nameForm.controls['lastName'].hasError('required')">Last name is required</span>
   <br>
   <input type="text" formControlName="firstName">
   <button type="submit">Submit</button>
