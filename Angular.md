@@ -61,6 +61,17 @@ We can check if a form group or a form control is valid using the string value o
 <div>{{ nameForm.controls['lastName'].hasError('minlength') }}</div>
 ```
 
+Based on these information, we can add visual error indication like the following:
+```html
+<form [formGroup]="nameForm">
+  <input type="text" formControlName="lastName">
+  <span style="color: red;" *ngIf="">Last name is required</span>
+  <br>
+  <input type="text" formControlName="firstName">
+  <button type="submit">Submit</button>
+</form>
+```
+
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
 > A template reference variable is often a reference to a **DOM element** within a template. 
