@@ -1,4 +1,7 @@
 ##### Entry Components
+https://codinglatte.com/posts/angular/entry-components-angular/
+> an entry component in Angular is any component that is loaded by its class, not selector.
+
 https://stackoverflow.com/questions/39756192/what-is-entrycomponents-in-angular-ngmodule
 > An entry component is any component that Angular loads imperatively by type.
 >
