@@ -24,6 +24,7 @@ https://stackoverflow.com/questions/39756192/what-is-entrycomponents-in-angular-
     overlayRef.attach(new ComponentPortal(LoaderComponent));
   }
 ```
+Notice that the way to use `LoaderComponent` determines that it needs to be added to the `entryComponents`.
 
 ##### Reactive Form
 https://angular.io/guide/reactive-forms
