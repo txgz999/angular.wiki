@@ -1,5 +1,5 @@
 ##### Entry Components
-Not every component listed in the Declaration section would be included in the final app bundle.
+Not every component listed in the `declarations` section would be included in the final app bundle.
 
 https://codinglatte.com/posts/angular/entry-components-angular/
 > an entry component in Angular is any component that is loaded by its class, not selector.
