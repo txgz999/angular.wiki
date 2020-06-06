@@ -128,7 +128,7 @@ Where `t` is a HtmlInputElement, and `s` is a HtmlSpanElement, which inherits fr
 </div>
 ```
 
-Template reference variable can be used inside the template only. If we need to use it in component, we need to use the `ViewChild` decorator:
+Template reference variable can be used inside the template only. If we need to use it in component, we either pass this variable to a method call, or need to use the `ViewChild` decorator to refer to it:
 ```typescript
 @ViewChild('t') tf: ElementRef;
 
