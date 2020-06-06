@@ -13,6 +13,17 @@ https://stackoverflow.com/questions/39756192/what-is-entrycomponents-in-angular-
 
 * https://www.c-sharpcorner.com/article/learn-about-dynamic-entrycomponent-in-angular/
 * https://itnext.io/a-loader-for-your-components-with-angular-cdk-overlay-ebf5a4962e4d
+```typescript
+  constructor(private overlay: Overlay) { }
+
+  showOverlay() {
+    const overlayRef = this.overlay.create({
+      positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
+      hasBackdrop: true
+    });
+    overlayRef.attach(new ComponentPortal(LoaderComponent));
+  }
+```
 
 ##### Reactive Form
 https://angular.io/guide/reactive-forms
