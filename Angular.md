@@ -11,6 +11,8 @@ https://stackoverflow.com/questions/39756192/what-is-entrycomponents-in-angular-
 >
 > AppComponent and components in route definitions are entry components, but there is no need to list them in the `entryComponents` of the app module.
 
+* https://www.c-sharpcorner.com/article/learn-about-dynamic-entrycomponent-in-angular/
+
 ##### Reactive Form
 https://angular.io/guide/reactive-forms
 
