@@ -1,3 +1,11 @@
+##### Entry Components
+https://stackoverflow.com/questions/39756192/what-is-entrycomponents-in-angular-ngmodule
+> An entry component is any component that Angular loads imperatively by type.
+>
+> A component loaded declaratively via its selector is not an entry component.
+>
+> AppComponent and components in route definitions are entry components, but there is no need to list them in the `entryComponents` of the app module.
+
 ##### Reactive Form
 https://angular.io/guide/reactive-forms
 
