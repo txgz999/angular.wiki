@@ -1,4 +1,8 @@
+##### Provider
+https://angular.io/guide/providers
+
 ##### Entry Components
+
 Not every component listed in the `declarations` section would be included in the final app bundle.
 
 https://codinglatte.com/posts/angular/entry-components-angular/
