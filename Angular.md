@@ -1,4 +1,4 @@
-##### Provider
+##### Dependency Provider
 https://angular.io/guide/providers
 
 ##### Entry Components
