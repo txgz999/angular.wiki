@@ -105,7 +105,9 @@ Based on these information, we can add visual error indication like the followin
 </form>
 ```
 
-We can also utilize the Bootstrap class to indicate invalid fields, see https://stackoverflow.com/questions/44119219/angular-form-validation-and-bootstrap-styles.
+We can also utilize the Bootstrap class to indicate invalid fields, see
+* Tomasz Kula, [Attribute Directives ❤ Angular Forms](https://netbasal.com/attribute-directives-angular-forms-b40503643089)
+* https://stackoverflow.com/questions/44119219/angular-form-validation-and-bootstrap-styles.
 
 ##### Hashtag (Template Reference Variable)
 https://angular.io/guide/template-syntax
