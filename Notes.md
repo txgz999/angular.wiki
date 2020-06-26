@@ -7,6 +7,7 @@ ng g application app200625
 ng g component comp1 —-project=app200625
 ng serve -o app200625
 ```
+All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json.
 
 * Visual Studio: One solution contains multiple projects
 * Angular CLI: One workspace contains multiple projects (application projects and library projects)
