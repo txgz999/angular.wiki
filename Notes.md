@@ -1,5 +1,5 @@
-##### Workspace with multiple applications
-When we use `ng new` to create an Angular workspace with a default project, about 30,000 files are created. Most of them are modules in the node_modules sub folder. It takes too space if we create many test applications this way. A better approach is to create one workspace to hold multiple test application projects:
+##### Workspace with multiple projects
+When we use `ng new` to create an Angular workspace with a default application project, about 30,000 files are created. Most of them are modules in the node_modules sub folder. It takes too much space if we create many test applications this way. A better approach is to create one workspace to hold multiple test application projects:
 ```cmd
 ng new ngTest —-create-application false
 cd ngTest
