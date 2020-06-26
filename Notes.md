@@ -4,6 +4,7 @@ When we use `ng new` to create an Angular workspace with a default project, abou
 ng new ngTest —-create-application false
 cd ngTest
 ng g application app200625
+ng serve -o app200625
 ```
 
 
