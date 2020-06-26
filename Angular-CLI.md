@@ -1,5 +1,7 @@
 ##### Workspace with multiple projects
-When we use `ng new` to create an Angular workspace with a default application project, about 30,000 files are created. Most of them are node modules in the node_modules sub folder. It takes too much space if we create many test applications this way. A better approach is to create one workspace to hold multiple test application projects, in this way all these projects share the same set of node modules:
+When we run `ng new` with no options, what get created are an Angular workspace, a default application project and a test project (in the e2e folder). About 30,000 files are generated, most of them are node module files in the node_modules folder. We can add more projects in this workspace using `ng g application` for application project and `ng g library` for library project. Those projects are stored in the projects folders. When we run the first command, an application project is crated in the projects/new-project-name folder and a test project is created in the projects/new-project-name-e2e folder. Then what is the root of the default folder? It is the same as the workspace root folder. One big advantage of having multiple projects in a workspace is they all share the same set of node modules, thus it is really light-weight to create a new project in an existing workspace that already contains projects. Only about 20 files are generated for a new project. 
+
+We can also create an Angular workspace without adding any project, then add projects afterwards:
 ```cmd
 ng new ngTest —-create-application=false
 cd ngTest
@@ -8,13 +10,28 @@ ng g component comp1 —-project=app200625
 ng serve -o app200625
 ```
 
-Notice that when we create project this way, there is no prompt asking if we want the new project to supporting routing, so we better use the option `—-routing=true`. Another thing to notice is normally when we try to create a project, actually two projects are created and the second one, with the -e2eas suffix to the project name, is for testing the first project. We can avoid the creation of the second project using the option `—-minimal=true`. The option `—-skip-tests=true` avoid the creation of those .spec.ts files.
+Notice that when we create project this way, there is no prompt asking if we want the new project to support routing, so we better use the option `—-routing=true`. Another thing to notice is normally when we try to create a project, actually two projects are created and the second one, with the -e2e suffix to the project name, is for testing the first project. We can avoid the creation of the second project using the option `—-minimal=true`. The option `—-skip-tests=true` avoid the creation of those .spec.ts files.
 
-All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json. I expect we should switch the default project setting when we start working on one particular project, so we don’t need to specify project name in various ng cli commands.
+All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json. I expect we should switch the default project setting when we start working on one particular project, so there is not need to specify project name in various ng cli commands.
 
 * Visual Studio: One solution contains multiple projects
 * Angular CLI: One workspace contains multiple projects (application projects and library projects)
 * Android Studio: One project contains multiple modules
+
+##### .spec.ts
+Whenever we create a new component or a service using `ng g`, a file with suffix .spec.ts is created with other files we need. Do we really need this file? No, this file is only used for unit testing purpose. We can avoid creating it at project level or at file level:
+```cmd
+ng new my-workspace-name —-skipTests // which applies to the default application project
+ng g application my-application-name —-skipTests
+ng g component —-specTests my-component-name
+```
+For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for. When we use the that option at project level, a special setting is added to Angular.json at the schematics section for that project
+```cmd
+"@schematics/angular:service": {
+  "skipTests": true
+}
+```
+and we can modify this option for an existing project there. For details, see https://tutorialsforangular.com/2019/12/31/skipping-tests-in-angular-cli/.
 
 ### Create First CLI Project
 
