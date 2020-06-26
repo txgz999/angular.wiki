@@ -3,12 +3,12 @@ When we use `ng new` to create an Angular workspace with a default application p
 ```cmd
 ng new ngTest —-create-application=false
 cd ngTest
-ng g application app200625 —-routing=true —-minimal=true
+ng g application app200625 —-routing=true —-minimal=true —-skip-tests=true
 ng g component comp1 —-project=app200625
 ng serve -o app200625
 ```
 
-Notice that when we create project this way, there is no prompt asking if we want the new project to supporting routing, so we better use the option `—-routing=true`. Another thing to notice is normally when we try to create a project, actually two projects are created and the second one, with the -e2eas suffix to the project name, is for testing the first project. We can avoid the creation of the second project using the option `—-minimal=true`.
+Notice that when we create project this way, there is no prompt asking if we want the new project to supporting routing, so we better use the option `—-routing=true`. Another thing to notice is normally when we try to create a project, actually two projects are created and the second one, with the -e2eas suffix to the project name, is for testing the first project. We can avoid the creation of the second project using the option `—-minimal=true`. The option `—-skip-tests=true` avoid the creation of those .spec.ts files.
 
 All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json. I expect we should switch the default project setting when we start working on one particular project, so we don’t need to specify project name in various ng cli commands.
 
