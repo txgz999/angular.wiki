@@ -1,5 +1,10 @@
 ##### Workspace with multiple projects
-When we run `ng new` with no options, what get created are an Angular workspace, a default application project and a test project (in the e2e folder). About 30,000 files are generated, most of them are node module files in the node_modules folder. We can add more projects in this workspace using `ng g application` for application project and `ng g library` for library project. Those projects are stored in the projects folders. When we run the first command, an application project is crated in the projects/new-project-name folder and a test project is created in the projects/new-project-name-e2e folder. Then what is the root of that default folder? It is the same as the workspace root folder. One big advantage of having multiple projects in a workspace is they all share the same set of node modules, thus it is really light-weight to create a new project in an existing workspace that already contains projects. Only about 20 files are generated for a new project. 
+When we run `ng new` with no options, what get created are an Angular workspace, a default application project and a test project (in the e2e folder). About 30,000 files are generated, most of them are node module files in the node_modules folder. We can add more projects in this workspace using `ng g application` for application project and `ng g library` for library project. Those projects are stored in the projects folders. When we run the first command, an application project is crated in the projects/new-project-name folder and a test project is created in the projects/new-project-name-e2e folder. Then what is the root of that default folder? It is the same as the workspace root folder. One big advantage of having multiple projects in a workspace is they all share the same set of node modules, thus it is really light-weight to create a new project in an existing workspace that already contains projects. Only about 20 files are generated for a new project.
+
+Conceptually such two-level structure also exist in other places:
+* Angular CLI: One workspace contains multiple projects
+* Android Studio: One project contains multiple modules
+* Visual Studio: One solution contains multiple projects
 
 We can also create an Angular workspace without adding any project, then add projects afterwards:
 ```cmd
@@ -12,11 +17,7 @@ ng serve -o app200625
 
 Notice that when we create project this way, there is no prompt asking if we want the new project to support routing, so we better use the option `—-routing=true`. Another thing to notice is normally when we try to create a project, actually two projects are created and the second one, with the -e2e suffix to the project name, is for testing the first project. We can avoid the creation of the second project using the option `—-minimal=true`. The option `—-skip-tests=true` avoid the creation of those .spec.ts files.
 
-All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json. I expect we should switch the default project setting when we start working on one particular project, so there is not need to specify project name in various ng cli commands.
-
-* Visual Studio: One solution contains multiple projects
-* Angular CLI: One workspace contains multiple projects (application projects and library projects)
-* Android Studio: One project contains multiple modules
+All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json. I expect we should switch the default project setting when we start working on one particular project, so there is no need to specify project name in various ng cli commands.
 
 ##### .spec.ts
 Whenever we create a new component or a service using `ng g`, a file with suffix .spec.ts is created with other files we need. Do we really need this file? No, this file is only used for unit testing purpose. We can avoid creating it at project level or at file level:
@@ -159,4 +160,3 @@ Therefore the object `console` defined in node_modules/@types/node/index.d.ts ca
 ```tsx
 declare var console: Console;
 ```
-
