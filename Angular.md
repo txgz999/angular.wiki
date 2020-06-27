@@ -10,6 +10,10 @@ The latter is called entry components, which include
 * routed components
 * dynamic loaded components
 
+All entry components, except bootstrapped components and routed components, need to be added to the EntryComponents list at module level or at the place that uses it.
+
+In the following we discuss how to dynamically load components, following https://medium.com/@kevinwkds/angular-views-and-references-element-template-viewcontainer-5cdcf6b21bdb
+
 ##### Directives
 * https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/
 
