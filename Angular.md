@@ -10,7 +10,7 @@ The latter is called entry components, which include
 * routed components
 * dynamic loaded components
 
-All entry components, except bootstrapped components and routed components, need to be added to the EntryComponents list at module level or at the place that uses it.
+All entry components, except bootstrapped components and routed components, need to be added to the EntryComponents list at module level or at the place that uses it, until Angular 9, see https://stackoverflow.com/questions/61541876/why-entrycomponents-is-not-necessary-anymore-in-angular-9-ivy-compiler.
 
 In the following we discuss how to dynamically load components, following https://medium.com/@kevinwkds/angular-views-and-references-element-template-viewcontainer-5cdcf6b21bdb
 
