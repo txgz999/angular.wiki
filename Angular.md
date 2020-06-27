@@ -1,3 +1,14 @@
+##### Entry Component
+https://angular.io/guide/entry-components
+
+There are two types of Angular components, depends on its usage:
+* components referenced by its selector
+* components referenced by its class
+The latter is called entry components, which includes
+* bootstrapped components
+* routed components
+* dynamic loaded components
+
 ##### Directives
 * https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/
 
