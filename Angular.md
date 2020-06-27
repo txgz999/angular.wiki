@@ -14,6 +14,30 @@ All entry components, except bootstrapped components and routed components, need
 
 In the following we discuss how to dynamically load components, following https://medium.com/@kevinwkds/angular-views-and-references-element-template-viewcontainer-5cdcf6b21bdb
 
+```cmd
+@Component({
+  selector: 'app-example',
+  template: `
+    <p>
+      example works!
+    </p>
+    <ng-container #container></ng-container>
+  `,
+  entryComponents: [AnotherComponent]
+})
+export class ExampleComponent implements AfterViewInit {
+  @ViewChild("container", { read: ViewContainerRef})
+  ctr: ViewContainerRef;
+
+  constructor(private resolver: ComponentFactoryResolver) { }
+
+  ngAfterViewInit(): void {
+    const factory = this.resolver.resolveComponentFactory(AnotherComponent);
+    this.ctr.createComponent(factory);
+  }
+}
+```
+
 ##### Directives
 * https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/
 
