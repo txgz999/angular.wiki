@@ -14,7 +14,7 @@ All entry components, except bootstrapped components and routed components, need
 
 In the following we discuss how to dynamically load components, following https://medium.com/@kevinwkds/angular-views-and-references-element-template-viewcontainer-5cdcf6b21bdb
 
-```cmd
+```typescript
 @Component({
   selector: 'app-example',
   template: `
