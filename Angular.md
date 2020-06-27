@@ -26,7 +26,7 @@ In the following we discuss how to dynamically load components, following https:
   entryComponents: [AnotherComponent]
 })
 export class ExampleComponent implements AfterViewInit {
-  @ViewChild("container", { read: ViewContainerRef})
+  @ViewChild("container", { read: ViewContainerRef })
   ctr: ViewContainerRef;
 
   constructor(private resolver: ComponentFactoryResolver) { }
@@ -37,6 +37,8 @@ export class ExampleComponent implements AfterViewInit {
   }
 }
 ```
+
+* [What is the read parameter in @ViewChild for](https://stackoverflow.com/questions/37450805/what-is-the-read-parameter-in-viewchild-for)
 
 ##### Directives
 * https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/
