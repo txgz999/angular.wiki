@@ -79,7 +79,7 @@ export class RedDirective {
 }
 ```
 
-The following examples comes from https://helpezee.wordpress.com/2019/11/02/using-viewchild-in-angular-to-access-a-child-component-directive-or-dom-element/
+The following example comes from https://helpezee.wordpress.com/2019/11/02/using-viewchild-in-angular-to-access-a-child-component-directive-or-dom-element/
 ```typescript
 @Directive({
   selector: '[appBacon]'
