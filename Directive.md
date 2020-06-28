@@ -133,7 +133,7 @@ export class BaconDirective {
 ```
 
 ##### Terminology
-We call the following an element, where `t` is called a tag,  and `a` is called an attribut.
+We call the following an element, where `t` is called a tag,  and `a` is called an attribute.
 ```html
 <t a='1' />
 ```
