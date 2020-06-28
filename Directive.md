@@ -1,0 +1,48 @@
+##### Directives
+* https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/
+
+There are three types of Angular Directives
+* Attribute Directives
+* Structural Directives
+* Components
+
+Structural directive’s name always starts with an asterisk prefix, e.g. *ngIf.
+
+An attribute directive changes the appearance and behavior of the element it applies to:
+```typescript
+@Directive({
+  selector: 'span'
+})
+export class RedDirective {
+  constructor(el: ElementRef) { 
+    el.nativeElement.style.color = 'red';
+  }
+}
+``` 
+Notice that the selector does not need to be unique and does not need to be an attribute that applies to an element. It can be a selector of DOM element tag.
+
+The directive above can be implemented using Renderer2 class as well, see https://www.digitalocean.com/community/tutorials/angular-using-renderer2
+> The Renderer2 class is an abstraction provided by Angular in the form of a service that allows to manipulate elements of your app without having to touch the DOM directly. This is the recommended approach because it then makes it easier to develop apps that can be rendered in environments that don’t have DOM access, like on the server, in a web worker or on native mobile.
+```typescript
+@Directive({
+  selector: 'span'
+})
+export class RedDirective {
+  constructor(el: ElementRef, renderer: Renderer2) { 
+    renderer.setStyle(el.nativeElement, 'color', 'red');
+  }
+}
+```
+
+The following example comes from https://helpezee.wordpress.com/2019/11/02/using-viewchild-in-angular-to-access-a-child-component-directive-or-dom-element/
+```typescript
+@Directive({
+  selector: '[appBacon]'
+})
+export class BaconDirective {
+  constructor(el: ElementRef, renderer: Renderer2) { 
+    const bacon = renderer.createText('🥓🥓🥓 ');
+    renderer.appendChild(el.nativeElement, bacon);
+  }
+}
+```
