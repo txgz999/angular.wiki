@@ -41,7 +41,7 @@ In such situation, there is no need to alter template for applying this directiv
 <p>Hello World</p>
 ```
 
-For example, the `NgForm` directive applies to every form element, except those that has a attribute since it’s 
+For example, the `NgForm` directive applies to every form element, except those that has a `ngNoForm` attribute since it’s 
 selector is
 ```typescript
 @Directive({
