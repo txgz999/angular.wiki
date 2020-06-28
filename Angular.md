@@ -77,7 +77,20 @@ export class RedDirective {
     renderer.setStyle(el.nativeElement, 'color', 'red');
   }
 }
-``` 
+```
+
+The following examples comes from https://helpezee.wordpress.com/2019/11/02/using-viewchild-in-angular-to-access-a-child-component-directive-or-dom-element/
+```typescript
+@Directive({
+  selector: '[appBacon]'
+})
+export class BaconDirective {
+  constructor(el: ElementRef, renderer: Renderer2) { 
+    const bacon = renderer.createText('🥓🥓🥓 ');
+    renderer.appendChild(el.nativeElement, bacon);
+  }
+}
+```
 
 ##### Dependency Provider
 https://angular.io/guide/providers
