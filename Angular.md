@@ -60,7 +60,7 @@ An attribute directive changes the appearance and behavior of the element it app
 })
 export class RedDirective {
   constructor(ef: ElementRef) { 
-    ef.nativeElement.style.color = "red";
+    ef.nativeElement.style.color = 'red';
   }
 }
 ``` 
