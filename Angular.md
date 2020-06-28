@@ -1,5 +1,6 @@
 ##### View Child
-[Using ViewChild in Angular to Access a Child Component, Directive or DOM Element](https://helpezee.wordpress.com/2019/11/02/using-viewchild-in-angular-to-access-a-child-component-directive-or-dom-element/)
+* [Using ViewChild in Angular to Access a Child Component, Directive or DOM Element](https://helpezee.wordpress.com/2019/11/02/using-viewchild-in-angular-to-access-a-child-component-directive-or-dom-element/)
+* [Get reference to a directive used in a component](https://stackoverflow.com/questions/36345618/get-reference-to-a-directive-used-in-a-component)
 
 ##### Entry Component
 https://angular.io/guide/entry-components
