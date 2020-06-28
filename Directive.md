@@ -48,7 +48,7 @@ Selector can contains more than one item, and an item can contain both element t
 Then this directive would be applied to the following elements
 ```html
 <h3 appRed>Hello</h3>
-<h4>Would</h4>
+<h4>World</h4>
 ```
 but not to
 ```html
