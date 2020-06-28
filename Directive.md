@@ -50,7 +50,7 @@ selector is
 ```
 as soon as we import `NgFormModule` in the app module.
 
-Selector can contains more than one item, and an item can contain both element tag and attribute, e.g.
+Selector can contain more than one items, and each item can contain both element tag and attribute, e.g.
 ```typescript
   selector: 'h3[appRed], h4'
 ```
