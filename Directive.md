@@ -25,7 +25,7 @@ This directive would be applied to elements like the following:
 <p appRed>Hello World</p>
 ```
 
-Notice that the selector does not need to be unique. Moreover it does not need to be an attribute that applies to an element. It can be an element tag. 
+Notice that the selector does not need to be unique. Moreover it does not need to be an attribute name. It can als be a html element tag name. 
 ```typescript
 @Directive({
   selector: 'p'
@@ -63,6 +63,7 @@ but not to
 ```html
 <h3>Hello</h3>
 ```
+For more details, see https://netbasal.com/angular-directive-selectors-can-do-more-than-you-think-7aefa4e6f30.
 
 An attribute directive can possibly accept a value:
 ```typescript
