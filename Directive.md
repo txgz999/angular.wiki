@@ -10,6 +10,22 @@ Structural directive’s name always starts with an asterisk prefix, e.g. *ngIf.
 An attribute directive changes the appearance and behavior of the element it applies to:
 ```typescript
 @Directive({
+  selector: '[appRed]'
+})
+export class RedDirective {
+  constructor(el: ElementRef) { 
+    el.nativeElement.style.color = 'red';
+  }
+}
+``` 
+This directive would be applied to elements like the following:
+```html
+<p appRed>Hello World</p>
+```
+
+Notice that the selector does not need to be unique. Moreover it does not need to be an attribute that applies to an element. It can be an element tag. 
+```typescript
+@Directive({
   selector: 'span'
 })
 export class RedDirective {
@@ -18,7 +34,10 @@ export class RedDirective {
   }
 }
 ``` 
-Notice that the selector does not need to be unique and does not need to be an attribute that applies to an element. It can be an element tag.
+In such situation, there is no need to alter template for applying this directive. 
+```html
+<p>Hello World</p>
+```
 
 ##### Renderer2
 The directive above can be implemented using Renderer2 class as well, see https://www.digitalocean.com/community/tutorials/angular-using-renderer2
