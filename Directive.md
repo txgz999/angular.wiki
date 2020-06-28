@@ -18,8 +18,9 @@ export class RedDirective {
   }
 }
 ``` 
-Notice that the selector does not need to be unique and does not need to be an attribute that applies to an element. It can be a selector of DOM element tag.
+Notice that the selector does not need to be unique and does not need to be an attribute that applies to an element. It can be an element tag.
 
+##### Renderer2
 The directive above can be implemented using Renderer2 class as well, see https://www.digitalocean.com/community/tutorials/angular-using-renderer2
 > The Renderer2 class is an abstraction provided by Angular in the form of a service that allows to manipulate elements of your app without having to touch the DOM directly. This is the recommended approach because it then makes it easier to develop apps that can be rendered in environments that don’t have DOM access, like on the server, in a web worker or on native mobile.
 ```typescript
