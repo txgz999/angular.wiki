@@ -47,11 +47,24 @@ export class ExampleComponent implements AfterViewInit {
 * https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/
 
 There are three types of Angular Directives
-* Attribute Directive
-* Structural Directive
-* Component
+* Attribute Directives
+* Structural Directives
+* Components
 
 Structural directive’s name always starts with an asterisk prefix, e.g. *ngIf.
+
+An attribute directive changes the appearance and behavior of the element it applies to:
+```typescript
+@Directive({
+  selector: 'span'
+})
+export class RedDirective {
+  constructor(ef: ElementRef) { 
+    ef.nativeElement.style.color = "red";
+  }
+}
+``` 
+Notice that the selector does not need to be unique and does not need to be an attribute that applies to an element. It can be a selector of DOM element tag.
 
 ##### Dependency Provider
 https://angular.io/guide/providers
