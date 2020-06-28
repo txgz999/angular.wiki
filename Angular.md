@@ -1,3 +1,6 @@
+##### View Child
+[Using ViewChild in Angular to Access a Child Component, Directive or DOM Element](https://helpezee.wordpress.com/2019/11/02/using-viewchild-in-angular-to-access-a-child-component-directive-or-dom-element/)
+
 ##### Entry Component
 https://angular.io/guide/entry-components
 
