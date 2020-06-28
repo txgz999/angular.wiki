@@ -25,7 +25,7 @@ This directive would be applied to elements like the following:
 ```html
 <p appRed>Hello World</p>
 ```
-We call the element that the directive applies to the **host** to the directive.
+We call the element that the directive applies to the **host** of the directive.
 
 Notice that the selector does not need to be unique, there are can be multiple directives that applies to the same element. Moreover the selector does not need to be an attribute name. It can also be a html element tag name. 
 ```typescript
