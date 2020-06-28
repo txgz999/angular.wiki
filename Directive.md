@@ -24,6 +24,7 @@ This directive would be applied to elements like the following:
 ```html
 <p appRed>Hello World</p>
 ```
+We call the element that the directive applies to the host to the directive.
 
 Notice that the selector does not need to be unique, there are can be multiple directives that applies to the same element. Moreover the selector does not need to be an attribute name. It can also be a html element tag name. 
 ```typescript
@@ -84,7 +85,7 @@ export class ColorDirective implements OnInit {
 <p appColor='Green'>Hello World</p>
 ```
 
-The `Input` decorator maps element's attribute value to directive's property value. These two don't need to be the same. We can map the name as follows:
+The `Input` decorator maps host's attribute value to directive's property value. These two names don't need to be the same. We can map them as follows:
 ```typescript
 @Directive({
   selector: '[appColor]'
@@ -111,7 +112,6 @@ export class ColorDirective implements OnInit {
   @Input()
   set appColor(value: string) {
     this.color = value;
-    console.log(value);
   }
 
   constructor(private el: ElementRef) {}
