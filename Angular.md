@@ -228,6 +228,9 @@ Where `t` is a HtmlInputElement, and `s` is a HtmlSpanElement, which inherits fr
 </div>
 ```
 
+https://angular.io/api/forms/NgForm#description:
+> As soon as you import the FormsModule, NgForm directive becomes active by default on all <form> tags. You don't need to add a special selector. You optionally export the directive into a local template variable using ngForm as the key (ex: #myForm="ngForm"). 
+
 Template reference variable can be used inside the template only. If we need to use it in component, we either pass this variable to a method call, or need to use the `ViewChild` decorator to refer to it:
 ```typescript
 @ViewChild('t') tf: ElementRef;
