@@ -41,6 +41,15 @@ In such situation, there is no need to alter template for applying this directiv
 <p>Hello World</p>
 ```
 
+For example, the `NgForm` directive applies to every form element, except those that has a attribute since it’s 
+selector is
+```typescript
+@Directive({
+  selector: 'form:not([ngNoForm]):not([formGroup]),ngForm,ng-form,[ngForm]',
+})
+```
+as soon as we import `NgFormModule` in the app module.
+
 Selector can contains more than one item, and an item can contain both element tag and attribute, e.g.
 ```typescript
   selector: 'h3[appRed], h4'
