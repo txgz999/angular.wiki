@@ -26,7 +26,7 @@ This directive would be applied to elements like the following:
 Notice that the selector does not need to be unique. Moreover it does not need to be an attribute that applies to an element. It can be an element tag. 
 ```typescript
 @Directive({
-  selector: 'span'
+  selector: 'p'
 })
 export class RedDirective {
   constructor(el: ElementRef) { 
@@ -37,6 +37,25 @@ export class RedDirective {
 In such situation, there is no need to alter template for applying this directive. 
 ```html
 <p>Hello World</p>
+```
+
+We can supply a value to the attribute directive:
+```typescript
+@Directive({
+  selector: '[appColor]'
+})
+export class ColorDirective implements OnInit {
+  @Input() appColor;
+
+  constructor(private el: ElementRef) {}
+
+  ngOnInit(): void {
+     this.el.nativeElement.style.color = this.appColor;
+  }
+}
+```
+```html
+<p appColor='Green'>Hello World</p>
 ```
 
 ##### Renderer2
