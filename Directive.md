@@ -25,7 +25,7 @@ This directive would be applied to elements like the following:
 <p appRed>Hello World</p>
 ```
 
-Notice that the selector does not need to be unique. Moreover it does not need to be an attribute name. It can als be a html element tag name. 
+Notice that the selector does not need to be unique, there are can be multiple directives that applies to the same element. Moreover the selector does not need to be an attribute name. It can also be a html element tag name. 
 ```typescript
 @Directive({
   selector: 'p'
@@ -82,6 +82,27 @@ export class ColorDirective implements OnInit {
 ```
 ```html
 <p appColor='Green'>Hello World</p>
+```
+The `Input` decorator can also be applied to a property:
+```typescript
+@Directive({
+  selector: '[appColor]'
+})
+export class ColorDirective implements OnInit {
+  color: string;
+
+  @Input()
+  set appColor(value: string) {
+    this.color = value;
+    console.log(value);
+  }
+
+  constructor(private el: ElementRef) {}
+
+  ngOnInit(): void {
+     this.el.nativeElement.style.color = this.color;
+  }
+}
 ```
 
 ##### Renderer2
