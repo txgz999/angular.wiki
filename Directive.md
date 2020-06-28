@@ -83,6 +83,23 @@ export class ColorDirective implements OnInit {
 ```html
 <p appColor='Green'>Hello World</p>
 ```
+
+The `Input` decorator maps element's attribute value to directive's property value. These two don't need to be the same. We can map the name as follows:
+```typescript
+@Directive({
+  selector: '[appColor]'
+})
+export class ColorDirective implements OnInit {
+  @Input('appColor') color;
+
+  constructor(private el: ElementRef) {}
+
+  ngOnInit(): void {
+     this.el.nativeElement.style.color = this.color;
+  }
+}
+```
+ 
 The `Input` decorator can also be applied to a property:
 ```typescript
 @Directive({
