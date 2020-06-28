@@ -2,7 +2,7 @@
 * angular.io, [Creating Libraries](https://angular.io/guide/creating-libraries)
 * Sanjiv Kumar, [Complete beginner guide to publish an Angular library to npm](https://medium.com/@esanjiv/complete-beginner-guide-to-publish-an-angular-library-to-npm-d42343801660)
 * Alexis Hevia, [The magic behind npm link](https://medium.com/@alexishevia/the-magic-behind-npm-link-d94dcb3a81af) (use `npm root -g` to find your global node_modules directory) (Library support is added in Angular 6)
-* [https://www.techrepublic.com/article/how-to-take-advantage-of-symbolic-links-in-window-10/|How to take advantage of symbolic links in Windows 10] (run `mklink /D "target folder" "source folder"` in cmd in the admin mode)
+* [How to take advantage of symbolic links in Windows 10](https://www.techrepublic.com/article/how-to-take-advantage-of-symbolic-links-in-window-10/) (run `mklink /D "target folder" "source folder"` in cmd in the admin mode)
 
 * Tomas Trajan, [The Best Way To Unsubscribe RxJS Observables In The Angular Applications!](https://blog.angularindepth.com/the-best-way-to-unsubscribe-rxjs-observable-in-the-angular-applications-d8f9aa42f6a0)
 
