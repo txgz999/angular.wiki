@@ -41,7 +41,21 @@ In such situation, there is no need to alter template for applying this directiv
 <p>Hello World</p>
 ```
 
-We can supply a value to the attribute directive:
+Selector can contains more than one item, and an item can contain both element tag and attribute, e.g.
+```typescript
+  selector: 'h3[appRed], h4'
+```
+Then this directive would be applied to the following elements
+```html
+<h3 appRed>Hello</h3>
+<h4>Would</h4>
+```
+but not to
+```html
+<h3>Hello</h3>
+```
+
+An attribute directive can possibly accept a value:
 ```typescript
 @Directive({
   selector: '[appColor]'
