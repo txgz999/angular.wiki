@@ -45,7 +45,7 @@ For example, the `NgForm` directive applies to every form element, except those 
 selector is
 ```typescript
 @Directive({
-  selector: 'form:not([ngNoForm]):not([formGroup]),ngForm,ng-form,[ngForm]',
+  aselector: 'form:not([ngNoForm]):not([formGroup]),ngForm,ng-form,[ngForm]',
 })
 ```
 as soon as we import `NgFormModule` in the app module.
@@ -130,4 +130,10 @@ export class BaconDirective {
     renderer.appendChild(el.nativeElement, bacon);
   }
 }
+```
+
+##### Terminology
+We call the following an element, where `t` is called a tag,  and `a` is called an attribut.
+```html
+<t a='1' />
 ```
