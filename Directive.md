@@ -143,6 +143,19 @@ export class ColorDirective implements OnInit {
 }
 ```
 
+There is a `HostBinding` decorator which is like the opposite of the `Input` decorator. It maps the directive property value to host attribute value. For example, the following directive makes every hyperlink to be opened in new window:
+```typescript
+@Directive({
+  selector: 'a'
+})
+export class TargetDirective {
+  constructor() { }
+
+  @HostBinding()
+  target = '_blank';
+}
+```
+
 ##### Renderer2
 The directive above can be implemented using Renderer2 class as well, see https://www.digitalocean.com/community/tutorials/angular-using-renderer2
 > The Renderer2 class is an abstraction provided by Angular in the form of a service that allows to manipulate elements of your app without having to touch the DOM directly. This is the recommended approach because it then makes it easier to develop apps that can be rendered in environments that don’t have DOM access, like on the server, in a web worker or on native mobile.
