@@ -112,12 +112,12 @@ The `Input` decorator maps host's attribute value to directive's property value.
   selector: '[appColor]'
 })
 export class ColorDirective implements OnInit {
-  @Input('appColor') color;
+  @Input('color') color2;
 
   constructor(private el: ElementRef) {}
 
   ngOnInit(): void {
-     this.el.nativeElement.style.color = this.color;
+     this.el.nativeElement.style.color = this.color2;
   }
 }
 ```
@@ -128,11 +128,11 @@ The `Input` decorator can also be applied to a property:
   selector: '[appColor]'
 })
 export class ColorDirective implements OnInit {
-  color: string;
+  color2: string;
 
   @Input()
-  set appColor(value: string) {
-    this.color = value;
+  set color(value: string) {
+    this.color2 = value;
   }
 
   constructor(private el: ElementRef) {}
