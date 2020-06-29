@@ -43,7 +43,6 @@ We can also set this preference in angular.json, see https://dev.to/sumitkharche
 ```json
 "schematics": {
   "@schematics/angular:component": {
-    ...
     "inlineTemplate": true,
     "inlineStyle": true
   }
