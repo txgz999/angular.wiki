@@ -183,7 +183,29 @@ export class BaconDirective {
 ```
 
 ##### Structual Directive
-https://medium.com/12-developer-labors/why-we-cant-inject-teplaterref-into-a-directive-b4c50e2bb0a4
+The following example provides something similar to `ngIf`:
+```typescript
+@Directive({
+  selector: '[appShow]'
+})
+export class ShowDirective {
+  constructor(private vc: ViewContainerRef, private te: TemplateRef<any>) { }
+
+  @Input() set appShow(condition: boolean) {
+    if (condition) {
+      this.vc.createEmbeddedView(this.te);
+    }
+    else {
+      this.vc.clear();
+    }
+  }
+}
+```
+```html
+<p *appShow="false">Test My If</p>
+```
+
+The asterisk (*) is mandatory, otherwise got an error "No provider for TemplateRef". Found some explanation in https://medium.com/12-developer-labors/why-we-cant-inject-teplaterref-into-a-directive-b4c50e2bb0a4.
 
 ##### Terminology
 We call the following an element, where `t` is called a tag,  and `a` is called an attribute.
