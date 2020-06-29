@@ -208,7 +208,7 @@ export class ShowDirective {
 The asterisk (*) is mandatory, otherwise got an error "No provider for TemplateRef". Found some explanation in https://medium.com/12-developer-labors/why-we-cant-inject-teplaterref-into-a-directive-b4c50e2bb0a4.
 
 ##### Terminology
-We call the following an element, where `t` is called a tag,  and `a` is called an attribute.
+We call the following a html element, where `t` is called a tag,  and `a` is called an attribute.
 ```html
 <t a='1' />
 ```
