@@ -68,7 +68,26 @@ but not to
 ```
 For more details, see https://netbasal.com/angular-directive-selectors-can-do-more-than-you-think-7aefa4e6f30. According to https://angular.io/api/core/Directive, the selector supports CSS selector, although it seems to me it does not support some CSS selectors, e.g. `div span[appColor]`.
 
-An attribute directive can possibly accept a value:
+An attribute directive can access host attribute values:
+```typescript
+@Directive({
+  selector: '[appColor]'
+})
+export class ColorDirective implements OnInit {
+  @Input() color;
+
+  constructor(private el: ElementRef) { }
+
+  ngOnInit(): void {
+    this.el.nativeElement.style.color = this.color;
+  }  
+}
+```
+```html
+<p appColor color='Green'>Hello World</p>
+```
+
+We can also supply a value to the attribute specified in the directive selector:
 ```typescript
 @Directive({
   selector: '[appColor]'
