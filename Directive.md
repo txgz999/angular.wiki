@@ -66,7 +66,7 @@ but not to
 ```html
 <h3>Hello</h3>
 ```
-For more details, see https://netbasal.com/angular-directive-selectors-can-do-more-than-you-think-7aefa4e6f30.
+For more details, see https://netbasal.com/angular-directive-selectors-can-do-more-than-you-think-7aefa4e6f30. According to https://angular.io/api/core/Directive, the selector supports CSS selector, although it seems to me it does not support some CSS selectors, e.g. `div span[appColor]`.
 
 An attribute directive can possibly accept a value:
 ```typescript
