@@ -34,12 +34,21 @@ For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-
 ```
 and we can modify this option for an existing project there. For details, see https://tutorialsforangular.com/2019/12/31/skipping-tests-in-angular-cli/.
 
-##### Component with inline template and inline style
+##### Component in single file
 Normally when we create a component using `ng g component`, three or four files are created, depends if we skip the unit testing file. But I often see sample components contain inline template and inline style, probably for simplicity purpose. We can do that in ng cli:
 ```cmd
 ng g component my-comp1 —-inline-template=true —-inline-style=true
 ```
 We can also set this preference in angular.json, see https://dev.to/sumitkharche/generate-component-with-inline-template-and-style-using-angular-cli-4ck2.
+```json
+"schematics": {
+  "@schematics/angular:component": {
+    ...
+    "inlineTemplate": true,
+    "inlineStyle": true
+  }
+},
+```
 
 ### Create First CLI Project
 
