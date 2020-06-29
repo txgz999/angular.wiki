@@ -8,23 +8,35 @@ Conceptually such two-level structure also exist in other places:
 
 We can also create an Angular workspace without adding any project, then add projects afterwards:
 ```cmd
-ng new ngTest —-create-application=false
+ng new ngTest --create-application=false
 cd ngTest
-ng g application app200625 —-routing=true —-minimal=true —-skip-tests=true
-ng g component comp1 —-project=app200625
+ng g application app200625 --minimal=true
+ng g component comp1 --project=app200625
 ng serve -o app200625
 ```
+Normally when we try to create a project using `ng new` or `ng g application`, actually two projects are created. The second one, with the -e2e suffix to the project name, is created for testing the first project. The option `--minimal=true` avoids the creation of the second project. It also avoid create those unit testing files (whose names have suffix .spec.ts) and it also embed template and style inside component class file, because it add the following to the angular.json file for that project:
+```json
+"@schematics/angular:component": {
+  "inlineTemplate": true,
+  "inlineStyle": true,
+  "skipTests": true
+},
+```
 
-Notice that when we create project this way, there is no prompt asking if we want the new project to support routing, so we better use the option `—-routing=true`. Another thing to notice is normally when we try to create a project, actually two projects are created and the second one, with the -e2e suffix to the project name, is for testing the first project. We can avoid the creation of the second project using the option `—-minimal=true`. The option `—-skip-tests=true` avoid the creation of those .spec.ts files.
+When we create project this way in CLI 7, there is no prompt asking if we want the new project to support routing, so we better use add the option `--routing=true`. It is not needed anymore in CLI 10.
 
-All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json. I expect we should switch the default project setting when we start working on one particular project, so there is no need to specify project name in various ng cli commands.
+All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json. 
+```json
+  "defaultProject": "app200625"
+```
+I expect we should switch the default project setting when we start working on one particular project, so there is no need to specify project name in various ng cli commands.
 
 ##### .spec.ts
 Whenever we create a new component or a service using `ng g`, a file with suffix .spec.ts is created with other files we need. Do we really need this file? No, this file is only used for unit testing purpose. We can avoid creating it at project level or at file level:
 ```cmd
-ng new my-workspace-name —-skipTests // which applies to the default application project
-ng g application my-application-name —-skipTests
-ng g component —-specTests my-component-name
+ng new my-workspace-name --skipTests // which applies to the default application project
+ng g application my-application-name --skipTests
+ng g component --specTests my-component-name
 ```
 For details, see https://stackoverflow.com/questions/37502809/what-are-the-spec-ts-files-generated-by-angular-cli-for. When we use the that option at project level, a special setting is added to Angular.json at the schematics section for that project
 ```cmd
@@ -37,7 +49,7 @@ and we can modify this option for an existing project there. For details, see ht
 ##### Component in single file
 Normally when we create a component using `ng g component`, three or four files are created, depends if we skip the unit testing file. But I often see sample components contain inline template and inline style, probably for simplicity purpose. We can do that in ng cli:
 ```cmd
-ng g component my-comp1 —-inline-template=true —-inline-style=true
+ng g component my-comp1 --inline-template=true --inline-style=true
 ```
 We can also set this preference in angular.json, see https://dev.to/sumitkharche/generate-component-with-inline-template-and-style-using-angular-cli-4ck2.
 ```json
