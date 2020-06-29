@@ -138,7 +138,7 @@ export class ColorDirective implements OnInit {
   constructor(private el: ElementRef) {}
 
   ngOnInit(): void {
-     this.el.nativeElement.style.color = this.color;
+     this.el.nativeElement.style.color = this.color2;
   }
 }
 ```
