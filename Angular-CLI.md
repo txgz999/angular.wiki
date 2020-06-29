@@ -14,7 +14,7 @@ ng g application app200625 --minimal=true
 ng g component comp1 --project=app200625
 ng serve -o app200625
 ```
-Normally when we try to create a project using `ng new` or `ng g application`, actually two projects are created. The second one, with the -e2e suffix to the project name, is created for testing the first project. The option `--minimal=true` avoids the creation of the second project. It also avoid create those unit testing files (whose names have suffix .spec.ts) and it also embed template and style inside component class file, because it add the following to the angular.json file for that project:
+Normally when we try to create a project using `ng new` or `ng g application`, actually two projects are created. The second one, with the -e2e suffix to the project name, is created for testing the first project. The option `--minimal=true` avoids the creation of the second project. In CLI 10, this option also avoids to create unit testing files (those having .spec.ts suffix in name) and it also embeds template and style inside component class file, because it adds the following to the angular.json file for that project:
 ```json
 "@schematics/angular:component": {
   "inlineTemplate": true,
@@ -22,8 +22,7 @@ Normally when we try to create a project using `ng new` or `ng g application`, a
   "skipTests": true
 },
 ```
-
-When we create project this way in CLI 7, there is no prompt asking if we want the new project to support routing, so we better use add the option `--routing=true`. It is not needed anymore in CLI 10.
+In CLI 7, we need to add them manually if we need them. Also When we create project this way in CLI 7, there is no prompt asking if we want the new project to support routing, so we better use add the option `--routing=true`. It is not needed anymore in CLI 10.
 
 All the projects created this way are inside the projects sub folder, and the first project created becomes the default project, set in angular.json. 
 ```json
