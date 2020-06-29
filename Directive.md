@@ -189,11 +189,11 @@ The following example provides something similar to `ngIf`:
   selector: '[appShow]'
 })
 export class ShowDirective {
-  constructor(private vc: ViewContainerRef, private te: TemplateRef<any>) { }
+  constructor(private vc: ViewContainerRef, private tr: TemplateRef<any>) { }
 
   @Input() set appShow(condition: boolean) {
     if (condition) {
-      this.vc.createEmbeddedView(this.te);
+      this.vc.createEmbeddedView(this.tr);
     }
     else {
       this.vc.clear();
