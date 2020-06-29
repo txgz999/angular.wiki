@@ -1,6 +1,5 @@
 * https://angular.io/api/core/Directive
 * https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/
-* https://www.beyondjava.net/angular-components-non-standard-selectors
 
 There are three types of Angular Directives
 * Attribute Directives
