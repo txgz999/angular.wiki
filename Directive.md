@@ -6,8 +6,6 @@ There are three types of Angular Directives
 * Structural Directives
 * Components
 
-Structural directive’s name always starts with an asterisk prefix, e.g. *ngIf.
-
 ##### Attribute Directive
 
 An attribute directive changes the appearance and behavior of the element it applies to:
@@ -182,7 +180,9 @@ export class BaconDirective {
 }
 ```
 
-##### Structual Directive
+##### Structural Directive
+Structural directive’s name always starts with an asterisk prefix, e.g. *ngIf.
+
 The following example provides something similar to `ngIf`:
 ```typescript
 @Directive({
