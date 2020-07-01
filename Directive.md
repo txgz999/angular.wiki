@@ -219,7 +219,7 @@ export class NoChangeDirective implements OnInit {
 }
 ```
 
-The following shows how to create a structural directive that mimics *ngForOf, from Adrian Fâciu, [Creating structural directives in Angular](https://medium.com/@adrianfaciu/creating-structural-directives-in-angular-ff17211c7b28):
+The following shows how to create a structural directive that mimics [*ngForOf](https://angular.io/api/common/NgForOf), from Adrian Fâciu, [Creating structural directives in Angular](https://medium.com/@adrianfaciu/creating-structural-directives-in-angular-ff17211c7b28):
 ```typescript
 @Directive({
   selector: '[appLoop]'
