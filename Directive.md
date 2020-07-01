@@ -180,7 +180,7 @@ export class BaconDirective {
 ```
 
 ##### Structural Directive
-Structural directive’s name always starts with an asterisk prefix, e.g. *ngIf.
+Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
 
 The following example provides something similar to `ngIf`:
 ```typescript
