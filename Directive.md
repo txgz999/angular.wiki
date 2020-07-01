@@ -180,6 +180,8 @@ export class BaconDirective {
 ```
 
 ##### Structural Directive
+* Adrian Fâciu, [Creating structural directives in Angular](https://medium.com/@adrianfaciu/creating-structural-directives-in-angular-ff17211c7b28)
+
 Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
 
 The following example provides something similar to `ngIf`:
