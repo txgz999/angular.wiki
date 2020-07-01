@@ -241,7 +241,7 @@ export class LoopDirective implements OnChanges {
 }
 ```
 ```html
-<div *appLoop="let n of [1,2,3,1,2]; index as i">Test {{n}} - {{i}}</div>
+<div *appLoop="let n of [1,2,3,1,2]; let i=index">Test {{n}} - {{i}}</div>
 ```
 
 ##### Terminology
