@@ -249,3 +249,6 @@ We call the following a html element, where `t` is called a tag,  and `a` is cal
 ```html
 <t a='1' />
 ```
+
+##### Resources
+* Prateek Mishra, [Everything you need to know about ng-template, ng-content, ng-container, and *ngTemplateOutlet in Angular](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691)
