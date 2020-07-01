@@ -1,5 +1,4 @@
 * https://angular.io/api/core/Directive
-* https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/
 
 There are three types of Angular Directives
 * Attribute Directives
@@ -180,11 +179,9 @@ export class BaconDirective {
 ```
 
 ##### Structural Directive
-* Adrian Fâciu, [Creating structural directives in Angular](https://medium.com/@adrianfaciu/creating-structural-directives-in-angular-ff17211c7b28) explains how to create something like *ngForOf
-
 Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
 
-The following example provides something similar to `ngIf`:
+The following example provides something similar to `ngIf`, found in https://www.freecodecamp.org/news/angular-directives-learn-how-to-use-or-create-custom-directives-in-angular-c9b133c24442/:
 ```typescript
 @Directive({
   selector: '[appShow]'
@@ -206,7 +203,46 @@ export class ShowDirective {
 <p *appShow="false">Test My If</p>
 ```
 
-The asterisk (*) is mandatory, otherwise we would get an error "No provider for TemplateRef". Found some explanation in https://medium.com/12-developer-labors/why-we-cant-inject-teplaterref-into-a-directive-b4c50e2bb0a4.
+The asterisk makes the directive an structural directive. If we create an empty attribute directive and apply it to an element, that element is rendered as if the directive does not exists. But it we create an empty structural directive and apply it to an element, that element would not render anything. The reason is the element becomes a template when the structural directive applies to it, so the directive decides who to render it. The asterisk is mandatory, if we use the example above without the asterisk, we would get an error "No provider for TemplateRef".
+
+The following vanilla structural directive would render the element as if the directive does not exist.
+```typescript
+@Directive({
+  selector: '[appNoChange]'
+})
+export class NoChangeDirective implements OnInit {
+  constructor(private vc: ViewContainerRef, private tr: TemplateRef<any>) { }
+
+  ngOnInit() {
+    this.vc.createEmbeddedView(this.tr);
+  }
+}
+```
+
+The following shows how to create a structural directive that mimics *ngForOf, from Adrian Fâciu, [Creating structural directives in Angular](https://medium.com/@adrianfaciu/creating-structural-directives-in-angular-ff17211c7b28):
+```typescript
+@Directive({
+  selector: '[appLoop]'
+})
+export class LoopDirective implements OnChanges {
+  constructor(private vc: ViewContainerRef, private tr: TemplateRef<any>) { }
+  
+  @Input() appLoopOf: Array<any>;
+
+  ngOnChanges() {
+    this.vc.clear();
+    this.appLoopOf.forEach((value, index)  => {
+      this.vc.createEmbeddedView(this.tr, { 
+        $implicit: value,
+        index: index
+      });
+    });
+  }
+}
+```
+```html
+<div *appLoop="let n of [1,2,3,1,2]; index as i">Test {{n}} - {{i}}</div>
+```
 
 ##### Terminology
 We call the following a html element, where `t` is called a tag,  and `a` is called an attribute.
