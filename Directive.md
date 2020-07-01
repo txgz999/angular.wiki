@@ -252,4 +252,5 @@ We call the following a html element, where `t` is called a tag,  and `a` is cal
 Sometimes we might call that `a` a directive, which is wrong. It is just an attribute. It changes the rendering of the element only if there is a directive whose selector matches this attribute. We cannot tell the name of the directive from the element markup, and we cannot even tell if a directive exists from that. The directive is just a function defined separately, it is applied to elements based in its selector.
 
 ##### Resources
+* Christian Janker, [Having fun with Structural Directives in Angular](https://medium.com/angular-in-depth/having-fun-with-structural-directives-in-angular-69b4d229ad93)
 * Prateek Mishra, [Everything you need to know about ng-template, ng-content, ng-container, and *ngTemplateOutlet in Angular](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691)
