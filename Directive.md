@@ -177,6 +177,7 @@ export class BaconDirective {
   }
 }
 ```
+Consider if the selector is a custom name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore this directive is just like a component, except a component knows how to convert a template string to DOM element creation calls using `Renderer2` like code in this example.
 
 ##### Structural Directive
 Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
