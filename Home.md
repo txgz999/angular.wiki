@@ -1,3 +1,4 @@
+* Max Koretskyi, [Exploring Angular DOM manipulation techniques using ViewContainerRef](https://indepth.dev/exploring-angular-dom-manipulation-techniques-using-viewcontainerref/)
 * Chris Hoffman, [The Complete Guide to Creating Symbolic Links (aka Symlinks) on Windows](https://www.howtogeek.com/howto/16226/complete-guide-to-symbolic-links-symlinks-on-windows-or-linux/)
 * angular.io, [Creating Libraries](https://angular.io/guide/creating-libraries)
 * Sanjiv Kumar, [Complete beginner guide to publish an Angular library to npm](https://medium.com/@esanjiv/complete-beginner-guide-to-publish-an-angular-library-to-npm-d42343801660)
