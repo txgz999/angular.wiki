@@ -177,6 +177,25 @@ export class BaconDirective {
   }
 }
 ```
+```html
+<span>Bacon Test</span>
+```
+Notice that the 'bacon' text is added before the element original text. The reason is 'bacon' is added at constructor and at that time the element has no child. If we want the 'bacon' after the child sub-node (Bacon Test), call the same code in ngOnInit:
+```typescript
+@Directive({
+  selector: '[appBacon]'
+})
+export class BaconDirective {
+  constructor(private el: ElementRef, private renderer: Renderer2) {}
+
+  ngOnInit(): void { 
+    const bacon = this.renderer.createText('🥓🥓🥓 ');
+    this.renderer.appendChild(this.el.nativeElement, bacon);
+  }
+}
+```
+For more explanation, see https://stackoverflow.com/questions/56957907/how-to-append-after-last-child-element-with-angular-renderer2.
+
 Consider if the selector is a custom name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore this directive is just like a component, except a component knows how to convert a template string to DOM element creation calls using `Renderer2` like code in this example.
 
 ##### Structural Directive
