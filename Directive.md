@@ -213,7 +213,7 @@ export class BaconDirective implements OnInit {
 ```
 For more explanation, see https://stackoverflow.com/questions/56957907/how-to-append-after-last-child-element-with-angular-renderer2.
 
-Consider if the selector is a custom name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore this directive is just like a component, except a component knows how to convert a template string to DOM element creation calls using `Renderer2` like code in this example.
+Consider if the selector is a custom name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore this directive is just like a component, except a component knows how to convert a template string to DOM element creation calls using `Renderer2` like code in this example. I will elaborate this comparison later.
 
 ##### Structural Directive
 Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
