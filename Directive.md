@@ -137,7 +137,7 @@ export class ColorDirective implements OnInit {
 }
 ```
 
-The `Input` decorator passes data from host to directive. There is also a `HostBinding` decorator which is like the opposite of the `Input` decorator. It maps the directive property value to host attribute value. For example, the following directive makes every hyperlink to be opened in new window:
+The `Input` decorator passes data from host to directive. There is also a `HostBinding` decorator which is like the opposite of the `Input` decorator. It passes data from directive to host, i.e. it maps the directive property value to host attribute value. For example, the following directive makes every hyperlink to be opened in new window:
 ```typescript
 @Directive({
   selector: 'a'
@@ -147,6 +147,22 @@ export class TargetDirective {
 
   @HostBinding()
   target = '_blank';
+}
+```
+
+Just like `HostBinding` which provides attribute value to the host from directive, there is also a `HosterListener` decorator which provides event handler to host from directive. The following example comes from https://itnext.io/using-renderer2-in-angular-8f80da6756f8:
+```typescript
+@Directive({
+  selector: '[appAnimate]'
+})
+export class AnimateDirective {
+  constructor(private el: ElementRef) { }
+
+  @HostListener('click')
+  ChangeColor() {
+      let randomColor = "#"+((1<<24)*Math.random()|0).toString(16);
+      this.el.nativeElement.style.color = randomColor;
+  }
 }
 ```
 
