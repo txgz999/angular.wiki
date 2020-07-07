@@ -289,4 +289,5 @@ Sometimes we might call that `a` a directive, which is wrong. It is just an attr
 
 ##### Resources
 * Christian Janker, [Having fun with Structural Directives in Angular](https://medium.com/angular-in-depth/having-fun-with-structural-directives-in-angular-69b4d229ad93)
+* Max Koretskyi, [Exploring Angular DOM manipulation techniques using ViewContainerRef](https://indepth.dev/exploring-angular-dom-manipulation-techniques-using-viewcontainerref/)
 * Prateek Mishra, [Everything you need to know about ng-template, ng-content, ng-container, and *ngTemplateOutlet in Angular](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691)
