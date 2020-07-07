@@ -202,7 +202,7 @@ Notice that the 'bacon' text is added before the element original text. The reas
 @Directive({
   selector: '[appBacon]'
 })
-export class BaconDirective {
+export class BaconDirective implements OnInit {
   constructor(private el: ElementRef, private renderer: Renderer2) {}
 
   ngOnInit(): void { 
@@ -279,6 +279,34 @@ export class LoopDirective implements OnChanges {
 ```
 ```html
 <div *appLoop="let n of [1,2,3,1,2]; let i=index">Test {{n}} - {{i}}</div>
+```
+
+##### Component
+Let's continue our discussion about regarding the similarity between directive and component. Let's create a 'bacon' directive:
+```typescript
+@Directive({
+  selector: 'app-bacon'
+})
+export class BaconDirective {
+  constructor(private el: ElementRef, private renderer: Renderer2) { 
+    const div = this.renderer.createElement('div');
+    this.renderer.appendChild(this.el.nativeElement, div);
+    const bacon = this.renderer.createText('🥓🥓🥓');
+    this.renderer.appendChild(div, bacon);
+  }
+}
+```
+```html
+<app-bacon></app-bacon>
+```
+
+Next we create a component that does basically the same thing:
+```typescript
+@Component({
+  selector: 'app-bacon',
+  template: '<div>🥓🥓🥓</div>'
+})
+export class BaconComponent {}
 ```
 
 ##### Terminology
