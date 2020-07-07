@@ -80,6 +80,7 @@ export class ColorDirective implements OnInit {
 ```html
 <p appColor color='Green'>Hello World</p>
 ```
+Notice the value of the property decorated by `Input` would not be available when the constructor is called, and therefore we access it in the `ngOnInit`.
 
 We can also supply a value to the attribute specified in the directive selector:
 ```typescript
