@@ -22,9 +22,9 @@ This directive would be applied to elements like the following:
 ```html
 <p appRed>Hello World</p>
 ```
-We call the element that the directive applies to the **host** of the directive.
+and make its text to appear on red. We call the element that the directive applies to the **host** of the directive.
 
-Notice that the selector does not need to be unique, there can be multiple directives that apply to the same element. Moreover the selector does not need to be an attribute name. It can also be a element tag name. 
+Notice that the selector does not need to be unique, there can be multiple directives that apply to the same element. Most often, the selector of a directive is an attribute name. But it can instead be an element tag name. 
 ```typescript
 @Directive({
   selector: 'p'
@@ -48,11 +48,11 @@ For example, the `NgForm` directive applies to every form element, except those 
 ```
 as long as we import `NgFormModule` in the app module.
 
-Selector can contain more than one items, and each item can contain both element tag and attribute name, e.g.
+Selector can contain more than one items, and each item can contain both element tag and attribute name, for example
 ```typescript
   selector: 'h3[appRed], h4'
 ```
-Then this directive would be applied to the following elements
+This directive would be applied to the following elements
 ```html
 <h3 appRed>Hello</h3>
 <h4>World</h4>
@@ -61,7 +61,7 @@ but not to
 ```html
 <h3>Hello</h3>
 ```
-For more details, see https://netbasal.com/angular-directive-selectors-can-do-more-than-you-think-7aefa4e6f30. According to https://angular.io/api/core/Directive, the selector supports CSS selector, although it seems to me it does not support some CSS selectors, e.g. `div span[appColor]`.
+For more details, see https://netbasal.com/angular-directive-selectors-can-do-more-than-you-think-7aefa4e6f30. According to https://angular.io/api/core/Directive, the selector supports CSS selector, although it seems to me it does not support CSS selectors like `div span[appColor]`.
 
 An attribute directive can access host attribute values:
 ```typescript
