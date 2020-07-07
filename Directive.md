@@ -165,6 +165,7 @@ export class AnimateDirective {
   }
 }
 ```
+Notice the name of the method that `HostListener` applies to is not referred anywhere, the important thing is this method is called when the host event happens.
 
 ##### Renderer2
 The example above can be implemented using Renderer2 class as well, and is the recommended approach, see https://www.digitalocean.com/community/tutorials/angular-using-renderer2
