@@ -309,11 +309,68 @@ Next we create a component that does basically the same thing:
 export class BaconComponent {}
 ```
 
+It is possible that there are multiple components and directives match with one DOM node via their selectors. Angular requires each DOM node can be matched by one component. For example, if the selector of first component is `app-comp1` and the one of the second component is `[test]`. Then the following node is not allowed
+```html
+<app-comp1 test></app-comp1>
+```
+Otherwise we would get an runtime error: `Multiple components match node with tagname app-comp1`.
+
+It is possible a DOM node matches with one component and several directives. Within one component/directive, we are able to find other component/directives that match with the same node via DI, see https://stackoverflow.com/questions/46014761/how-to-access-host-component-from-directive. For example, we can have the following two directives 
+```typescript
+@Directive({
+  selector: 'app-comp1'
+})
+export class D1Directive {
+  constructor(cc: Comp1Component, d2: D2Directive, el: ElementRef, renderer: Renderer2) { 
+    cc.sayHello('D1');
+    d1.sayHello('D1');
+  }
+
+  sayHello(s) {
+    console.log('D1 say hello to ' + s);
+  }
+}
+```
+```typescript
+@Directive({
+  selector: 'app-comp1'
+})
+export class D2Directive {
+  constructor(el: ElementRef, renderer: Renderer2) { 
+    renderer.setStyle(el.nativeElement, 'border', '1px solid red');
+  }
+
+  sayHello(s) {
+    console.log('D2 say hello to ' + s);
+  }
+}
+```
+and a component
+```typescript
+@Component({
+  selector: 'app-comp1',
+  templateUrl: './comp1.component.html',
+  styleUrls: ['./comp1.component.css']
+})
+export class Comp1Component {
+  constructor(d2: D2Directive) { 
+    d2.sayHello('C');
+  }
+
+  sayHello(s) {
+    console.log('C say hello to ' + s);
+  }
+}
+```
+But we cannot have circular reference, since there is already a reference to `Comp1Component` in `D1Directive`, there cannot be a reference to `D1Directive` in `Comp1Component`, otherwise we would get an error: `Circular dep for Comp1Component`. That is understandable since reference requires import of the referenced class. If there is a circular reference then the import would become endless.
+
 ##### Terminology
-We call the following a html element, where `t` is called a tag,  and `a` is called an attribute.
+We call the following a DOM element, where `t` is called a tag,  and `a` is called an attribute.
 ```html
 <t a='1' />
 ```
+If the tag `t` is a native html tag (e.g. div), then we call this DOM element a html element.
+
 Sometimes we might call that `a` a directive, which is wrong. It is just an attribute. It changes the rendering of the element only if there is a directive whose selector matches this attribute. We cannot tell the name of the directive from the element markup, and we cannot even tell if a directive exists from that. The directive is just a function defined separately, it is applied to elements based in its selector.
 
 ##### Resources
