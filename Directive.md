@@ -364,7 +364,7 @@ export class Comp1Component {
 ```
 But we cannot have circular reference, since there is already a reference to `Comp1Component` in `D1Directive`, there cannot be a reference to `D1Directive` in `Comp1Component`, otherwise we would get an error: `Circular dep for Comp1Component`. That is understandable since reference requires import of the referenced class. If there is a circular reference then the import would become endless.
 
-The example in https://angular.io/api/core/HostBinding shows to create a custom directive that references Angular’s [`NgModel`](https://angular.io/api/forms/NgModel) directive. It adds some css class to the host element based on properties of `NgModel`. In a way it behaves like an extension to `NgModel`.
+The example in https://angular.io/api/core/HostBinding shows how to create a custom directive that references Angular’s [`NgModel`](https://angular.io/api/forms/NgModel) directive. It adds some css class to the host element based on properties of `NgModel`. In a way it behaves like an extension to `NgModel`.
 
 ##### Terminology
 We call the following a DOM element, where `t` is called a tag,  and `a` is called an attribute.
