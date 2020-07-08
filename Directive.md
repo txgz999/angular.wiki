@@ -373,7 +373,7 @@ We call the following a DOM element, where `t` is called a tag,  and `a` is call
 ```
 If the tag `t` is a native html tag (e.g. div), then we call this DOM element a html element.
 
-Sometimes we might call that `a` a directive, which is wrong. It is just an attribute. It changes the rendering of the element only if there is a directive whose selector matches this attribute. We cannot tell the name of the directive from the element markup, and we cannot even tell if a directive exists from that. The directive is just a function defined separately, it is applied to elements based in its selector.
+Sometimes we might call that `a` a directive, which is wrong. It is just an attribute. It changes the rendering of the element only if there is a directive whose selector matches this attribute. We cannot tell the name of the directive from the element markup, and we cannot even tell if a directive exists from that. The directive is a function defined else where, it is applied to selected elements based on the criteria set in its selector.
 
 ##### Resources
 * Christian Janker, [Having fun with Structural Directives in Angular](https://medium.com/angular-in-depth/having-fun-with-structural-directives-in-angular-69b4d229ad93)
