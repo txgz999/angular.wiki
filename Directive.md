@@ -281,7 +281,7 @@ export class LoopDirective implements OnChanges {
 <div *appLoop="let n of [1,2,3,1,2]; let i=index">Test {{n}} - {{i}}</div>
 ```
 
-##### Component
+##### Component vs Directive
 Let's continue our discussion about regarding the similarity between directive and component. Let's create a 'bacon' directive:
 ```typescript
 @Directive({
