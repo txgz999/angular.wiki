@@ -1,5 +1,6 @@
 ##### View
 * Max Koretskyi, [Exploring Angular DOM manipulation techniques using ViewContainerRef](https://indepth.dev/exploring-angular-dom-manipulation-techniques-using-viewcontainerref/)
+* Lokesh Sardana, [Understanding DOM manipulation in Angular](https://medium.com/@sardanalokesh/understanding-dom-manipulation-in-angular-2b0016a4ee5d)
 
 ##### View Child
 * [Using ViewChild in Angular to Access a Child Component, Directive or DOM Element](https://helpezee.wordpress.com/2019/11/02/using-viewchild-in-angular-to-access-a-child-component-directive-or-dom-element/)
