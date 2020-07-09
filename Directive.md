@@ -309,13 +309,13 @@ Next we create a component that does basically the same thing:
 export class BaconComponent {}
 ```
 
-It is possible that there are multiple components and directives match with one DOM node via their selectors. Angular requires each DOM node can be matched by one component. For example, if the selector of first component is `app-comp1` and the one of the second component is `[test]`. Then the following node is not allowed
+It is possible that there are multiple components and directives match one DOM node via their selectors. Angular requires each DOM node can be matched by one component. For example, if the selector of first component is `app-comp1` and the one of the second component is `[test]`. Then the following node is not allowed
 ```html
 <app-comp1 test></app-comp1>
 ```
 Otherwise we would get an runtime error: `Multiple components match node with tagname app-comp1`.
 
-It is possible a DOM node matches with one component and several directives. Within one component/directive, we are able to find other component/directives that match with the same node via DI, see https://stackoverflow.com/questions/46014761/how-to-access-host-component-from-directive. For example, we can have the following two directives 
+It is possible a DOM node matches with one component and several directives. Within one component/directive, we are able to find other component/directives that match the same node via DI, see https://stackoverflow.com/questions/46014761/how-to-access-host-component-from-directive. For example, we can have the following two directives 
 ```typescript
 @Directive({
   selector: 'app-comp1'
@@ -364,7 +364,9 @@ export class Comp1Component {
 ```
 But we cannot have circular reference, since there is already a reference to `Comp1Component` in `D1Directive`, there cannot be a reference to `D1Directive` in `Comp1Component`, otherwise we would get an error: `Circular dep for Comp1Component`. That is understandable since reference requires import of the referenced class. If there is a circular reference then the import would become endless.
 
-The example in https://angular.io/api/core/HostBinding shows how to create a custom directive that references Angular’s [`NgModel`](https://angular.io/api/forms/NgModel) directive. It adds some css class to the host element based on properties of `NgModel`. In a way it behaves like an extension to `NgModel`.
+Most often, components match tag name and directives match attribute name, and also often each component has its dedicated tag name. But these are just conventions. It is possible components match attribute name and directive match tag name. When we consider node matching is based on selector of component/directive, it is easy to understand components and directives are in the same position when applying to a DOM tag.
+
+The example in https://angular.io/api/core/HostBinding shows how to create a custom directive that references Angular’s [`NgModel`](https://angular.io/api/forms/NgModel) directive. It adds some CSS class to the host element based on properties of `NgModel`. In a way it behaves like an extension to `NgModel`.
 
 ##### Terminology
 We call the following a DOM element, where `t` is called a tag,  and `a` is called an attribute.
