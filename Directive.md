@@ -333,7 +333,8 @@ export class D1Directive implements AfterViewInit{
     this.renderer.appendChild(this.vcRef.element.nativeElement, comp2a.location.nativeElement);
   }  
 }
-``` 
+// Notice that we need to add Comp2Component to the entryComponents list for CLI before 10
+```
 
 It is possible that there are multiple components and directives match one DOM node via their selectors. Angular requires each DOM node can be matched by one component. For example, if the selector of first component is `app-comp1` and the one of the second component is `[test]`. Then the following node is not allowed
 ```html
