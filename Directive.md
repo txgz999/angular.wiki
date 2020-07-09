@@ -309,7 +309,31 @@ Next we create a component that does basically the same thing:
 export class BaconComponent {}
 ```
 
-One big difference between this two approaches is `Renderer2` does not initiate components and directives that apply to elements it creates. So if we create a custom element say with `app-comp1` tag this way, it just render nothing even when there is a component applies to this tag name. Similarly if we create a html element this way, those directives that suppose to apply to this element, say set font color, would do nothing. For details, see https://stackoverflow.com/questions/54453661/angular-6-renderer-2-rendering-custom-components-using-renderer2-is-not-work.
+One big difference between this two approaches is `Renderer2` does not initiate components and directives that apply to elements it creates. So if we create a custom element say with `app-comp1` tag this way, it just render nothing even when there is a component applies to this tag name. Similarly if we create a html element this way, those directives that suppose to apply to this element, say set font color, would do nothing. For details, see https://stackoverflow.com/questions/54453661/angular-6-renderer-2-rendering-custom-components-using-renderer2-is-not-work. That being that, we can create component in directive and them it it to the DOM tree, as explained in https://stackoverflow.com/questions/38093727/angular2-insert-a-dynamic-component-as-child-of-a-container-in-the-dom:
+```typescript
+// Assume there is a component Comp2Component with selector app-comp2
+@Directive({
+  selector: 'app-comp1'
+})
+export class D1Directive implements AfterViewInit{
+  constructor(private elementRef: ElementRef, private renderer: Renderer2,
+    private vcRef: ViewContainerRef, private cfResolver: ComponentFactoryResolver) { }
+   
+  ngAfterViewInit(): void {
+    // wrong way
+    const child = this.renderer.createElement("app-comp2");
+    this.renderer.appendChild(this.elementRef.nativeElement, child);
+
+    // right way
+    const factory = this.cfResolver.resolveComponentFactory(Comp2Component);
+    const comp2 = this.vcRef.createComponent(factory);
+    this.renderer.appendChild(this.elementRef.nativeElement, comp2.location.nativeElement);
+    // or 
+    const comp2a = this.vcRef.createComponent(factory);
+    this.renderer.appendChild(this.vcRef.element.nativeElement, comp2a.location.nativeElement);
+  }  
+}
+``` 
 
 It is possible that there are multiple components and directives match one DOM node via their selectors. Angular requires each DOM node can be matched by one component. For example, if the selector of first component is `app-comp1` and the one of the second component is `[test]`. Then the following node is not allowed
 ```html
