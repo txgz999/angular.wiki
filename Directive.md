@@ -197,7 +197,7 @@ export class BaconDirective {
 ```html
 <span>Bacon Test</span>
 ```
-Notice that the 'bacon' text is added before the element original text. The reason is 'bacon' is added at constructor and at that time the element has no child. If we want the 'bacon' after the child sub-node (Bacon Test), call the same code in ngOnInit:
+Notice that the 'bacon' text is added before the element original text. The reason is 'bacon' is added at constructor and at that time the element has no child. If we want the 'bacon' to appear after the child sub-node (Bacon Test), call the same code in ngOnInit:
 ```typescript
 @Directive({
   selector: '[appBacon]'
@@ -213,7 +213,7 @@ export class BaconDirective implements OnInit {
 ```
 For more explanation, see https://stackoverflow.com/questions/56957907/how-to-append-after-last-child-element-with-angular-renderer2.
 
-Consider if the selector is a custom name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore this directive is just like a component, except a component knows how to convert a template string to DOM element creation calls using `Renderer2` like code in this example. I will elaborate this comparison later.
+Consider if the selector is a custom name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore this directive is kind like a component, except a component knows how to convert a template string to DOM element creation calls using `Renderer2` like code in this example. I will elaborate this comparison later.
 
 ##### Structural Directive
 Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
@@ -308,6 +308,8 @@ Next we create a component that does basically the same thing:
 })
 export class BaconComponent {}
 ```
+
+One big difference between this two approaches is `Renderer2` does not initiate components and directives that apply to elements it creates. So if we create a custom element say with `app-comp1` tag this way, it just render nothing even when there is a component applies to this tag name. Similarly if we create a html element this way, those directives that suppose to apply to this element, say set font color, would do nothing. For details, see https://stackoverflow.com/questions/54453661/angular-6-renderer-2-rendering-custom-components-using-renderer2-is-not-work.
 
 It is possible that there are multiple components and directives match one DOM node via their selectors. Angular requires each DOM node can be matched by one component. For example, if the selector of first component is `app-comp1` and the one of the second component is `[test]`. Then the following node is not allowed
 ```html
