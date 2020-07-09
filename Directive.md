@@ -364,9 +364,55 @@ export class Comp1Component {
 ```
 But we cannot have circular reference, since there is already a reference to `Comp1Component` in `D1Directive`, there cannot be a reference to `D1Directive` in `Comp1Component`, otherwise we would get an error: `Circular dep for Comp1Component`. That is understandable since reference requires import of the referenced class. If there is a circular reference then the import would become endless.
 
-Most often, components match tag name and directives match attribute name, and also often each component has its dedicated tag name. But these are just conventions. It is possible components match attribute name and directive match tag name. When we consider node matching is based on selector of component/directive, it is easy to understand components and directives are in the same position when applying to a DOM tag.
-
 The example in https://angular.io/api/core/HostBinding shows how to create a custom directive that references Angular’s [`NgModel`](https://angular.io/api/forms/NgModel) directive. It adds some CSS class to the host element based on properties of `NgModel`. In a way it behaves like an extension to `NgModel`.
+
+Most often, components match tag name and directives match attribute name, and also often each component has its dedicated tag name. But these are just conventions. It is possible components match attribute name and directive match tag name. Since node matching is based on selector of components/directives, it is easy to understand components and directives are in the same position when applying to a DOM tag. We saw the use of `HostBinding` and `HostListener` for directives before, these decorators can also be used for components, since the node that components/directives apply to is the host to both the components and the directives. 
+
+`HostBinding` and `HostListener` can be used for custom attributes and events. In the following, I create a component that emit an custom event when user enter a number (not every time, only when the text first becomes a number each time)
+```typescript
+@Component({
+  selector: 'app-comp1',
+  template: `
+    Enter a number:
+    <input type="text" [(ngModel)]="value" (keyup)="check()" />
+    {{message}}
+  `
+})
+export class Comp1Component {
+  constructor() { }
+
+  @Output() 
+  Yes = new EventEmitter();
+
+  value = '';
+  message = '';
+
+  check() {
+    let message = this.isNumber(this.value)?"Yes":"No";    
+    if (this.message != message) {
+        if (message=="Yes") this.Yes.emit();
+        this.message = message;
+    }
+  }
+
+  isNumber(mystring:string): boolean { 
+    var matches = mystring.match(/^\d+$/g)
+    return (matches != null);
+  } 
+}
+``` 
+Then I have a directive that applies to the same host, and listens to this custom event:
+```typescript
+@Directive({
+  selector: 'app-comp1'
+})
+export class D1Directive {
+  constructor() { }
+
+  @HostListener('Yes')
+  Yes() { console.log ('Check Passed'); }
+}
+```
 
 ##### Terminology
 We call the following a DOM element, where `t` is called a tag,  and `a` is called an attribute.
