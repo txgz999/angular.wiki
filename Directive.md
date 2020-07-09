@@ -328,7 +328,7 @@ export class D1Directive implements AfterViewInit{
     const factory = this.cfResolver.resolveComponentFactory(Comp2Component);
     const comp2 = this.vcRef.createComponent(factory);
     this.renderer.appendChild(this.elementRef.nativeElement, comp2.location.nativeElement);
-    // or 
+    // or (elementRef.nativeElement and vcRef.element.nativeElement are the same object)
     const comp2a = this.vcRef.createComponent(factory);
     this.renderer.appendChild(this.vcRef.element.nativeElement, comp2a.location.nativeElement);
   }  
