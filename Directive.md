@@ -62,113 +62,6 @@ but not to
 ```
 For more details, see https://netbasal.com/angular-directive-selectors-can-do-more-than-you-think-7aefa4e6f30. According to https://angular.io/api/core/Directive, the selector supports CSS selector, although it seems to me it does not support CSS selectors like `div span[appColor]`.
 
-An attribute directive can access host attribute values:
-```typescript
-@Directive({
-  selector: '[appColor]'
-})
-export class ColorDirective implements OnInit {
-  @Input() color;
-
-  constructor(private el: ElementRef) { }
-
-  ngOnInit(): void {
-    this.el.nativeElement.style.color = this.color;
-  }  
-}
-```
-```html
-<p appColor color='Green'>Hello World</p>
-```
-Notice the value of the property decorated by `Input` would not be available when the constructor is called, and therefore we access it in the `ngOnInit`.
-
-We can also supply a value to the attribute specified in the directive selector:
-```typescript
-@Directive({
-  selector: '[appColor]'
-})
-export class ColorDirective implements OnInit {
-  @Input() appColor;
-
-  constructor(private el: ElementRef) {}
-
-  ngOnInit(): void {
-     this.el.nativeElement.style.color = this.appColor;
-  }
-}
-```
-```html
-<p appColor='Green'>Hello World</p>
-```
-
-The `Input` decorator maps host's attribute value to directive's property value. These two names don't need to be the same. We can map them as follows:
-```typescript
-@Directive({
-  selector: '[appColor]'
-})
-export class ColorDirective implements OnInit {
-  @Input('color') color2;
-
-  constructor(private el: ElementRef) {}
-
-  ngOnInit(): void {
-     this.el.nativeElement.style.color = this.color2;
-  }
-}
-```
- 
-The `Input` decorator can also be applied to a property:
-```typescript
-@Directive({
-  selector: '[appColor]'
-})
-export class ColorDirective implements OnInit {
-  color2: string;
-
-  @Input()
-  set color(value: string) {
-    this.color2 = value;
-  }
-
-  constructor(private el: ElementRef) {}
-
-  ngOnInit(): void {
-     this.el.nativeElement.style.color = this.color2;
-  }
-}
-```
-
-The `Input` decorator passes data from host to directive. There is also a `HostBinding` decorator which is like the opposite of the `Input` decorator. It passes data from directive to host, i.e. it maps the directive property value to host attribute value. For example, the following directive makes every hyperlink to be opened in new window:
-```typescript
-@Directive({
-  selector: 'a'
-})
-export class TargetDirective {
-  constructor() { }
-
-  @HostBinding()
-  target = '_blank';
-}
-```
-
-Just like `HostBinding` which provides attribute value to the host from directive, there is also a `HosterListener` decorator which provides event handler to host from directive. The following example comes from https://itnext.io/using-renderer2-in-angular-8f80da6756f8:
-```typescript
-@Directive({
-  selector: '[appAnimate]'
-})
-export class AnimateDirective {
-  constructor(private el: ElementRef) { }
-
-  @HostListener('click')
-  ChangeColor() {
-      let randomColor = "#"+((1<<24)*Math.random()|0).toString(16);
-      this.el.nativeElement.style.color = randomColor;
-  }
-}
-```
-Notice the name of the method that `HostListener` applies to is not referred anywhere, the important thing is this method is called when the host event happens.
-
-##### Renderer2
 The example above can be implemented using Renderer2 class as well, and is the recommended approach, see https://www.digitalocean.com/community/tutorials/angular-using-renderer2
 > The Renderer2 class is an abstraction provided by Angular in the form of a service that allows to manipulate elements of your app without having to touch the DOM directly. This is the recommended approach because it then makes it easier to develop apps that can be rendered in environments that don’t have DOM access, like on the server, in a web worker or on native mobile.
 ```typescript
@@ -215,6 +108,112 @@ For more explanation, see https://stackoverflow.com/questions/56957907/how-to-ap
 
 Consider if the selector is a custom name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore this directive is kind like a component, except a component knows how to convert a template string to DOM element creation calls using `Renderer2` like code in this example. I will elaborate this comparison later.
 
+An attribute directive can access host attribute values:
+```typescript
+@Directive({
+  selector: '[appColor]'
+})
+export class ColorDirective implements OnInit {
+  @Input() color;
+
+  constructor(private el: ElementRef, private renderer: Renderer2) { }
+
+  ngOnInit(): void {
+    this.renderer.setStyle(this.el.nativeElement, 'color', this.color);
+  }  
+}
+```
+```html
+<p appColor color='Green'>Hello World</p>
+```
+Notice the value of the property decorated by `Input` would not be available when the constructor is called, and therefore we access it in the `ngOnInit`.
+
+We can also supply a value to the attribute specified in the directive selector:
+```typescript
+@Directive({
+  selector: '[appColor]'
+})
+export class ColorDirective implements OnInit {
+  @Input() appColor;
+
+  constructor(private el: ElementRef, private renderer: Renderer2) {}
+
+  ngOnInit(): void {
+    this.renderer.setStyle(this.el.nativeElement, 'color', this.appColor);
+  }
+}
+```
+```html
+<p appColor='Green'>Hello World</p>
+```
+
+The `Input` decorator maps host's attribute value to directive's property value. These two names don't need to be the same. We can map them as follows:
+```typescript
+@Directive({
+  selector: '[appColor]'
+})
+export class ColorDirective implements OnInit {
+  @Input('color') color2;
+
+  constructor(private el: ElementRef, private renderer: Renderer2) {}
+
+  ngOnInit(): void {
+    this.renderer.setStyle(this.el.nativeElement, 'color', this.color2);
+  }
+}
+```
+ 
+The `Input` decorator can also be applied to a property:
+```typescript
+@Directive({
+  selector: '[appColor]'
+})
+export class ColorDirective implements OnInit {
+  color2: string;
+
+  @Input()
+  set color(value: string) {
+    this.color2 = value;
+  }
+
+  constructor(private el: ElementRef, private renderer: Renderer2) {}
+
+  ngOnInit(): void {
+    this.renderer.setStyle(this.el.nativeElement, 'color', this.color2);
+  }
+}
+```
+
+The `Input` decorator passes data from host to directive. There is also a `HostBinding` decorator which is like the opposite of the `Input` decorator. It passes data from directive to host, i.e. it maps the directive property value to host attribute value. For example, the following directive makes every hyperlink to be opened in new window:
+```typescript
+@Directive({
+  selector: 'a'
+})
+export class TargetDirective {
+  constructor() { }
+
+  @HostBinding()
+  target = '_blank';
+}
+```
+
+Just like `HostBinding` which provides attribute value to the host from directive, there is also a `HosterListener` decorator which provides event handler to host from directive. The following example comes from https://itnext.io/using-renderer2-in-angular-8f80da6756f8:
+```typescript
+@Directive({
+  selector: '[appAnimate]'
+})
+export class AnimateDirective {
+  constructor(private el: ElementRef, private renderer: Renderer2) { }
+
+  @HostListener('click')
+  ChangeColor() {
+    let randomColor = "#"+((1<<24)*Math.random()|0).toString(16);
+    this.renderer.setStyle(this.el.nativeElement, 'color', randomColor);
+  }
+}
+```
+Notice the name of the method that `HostListener` applies to is not referred anywhere, the important thing is this method is called when the host event happens.
+
 ##### Structural Directive
 Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
 
@@ -248,10 +247,10 @@ The following vanilla structural directive would render the element as if the di
   selector: '[appNoChange]'
 })
 export class NoChangeDirective implements OnInit {
-  constructor(private vc: ViewContainerRef, private tr: TemplateRef<any>) { }
+  constructor(private vcRef: ViewContainerRef, private tRef: TemplateRef<any>) { }
 
   ngOnInit() {
-    this.vc.createEmbeddedView(this.tr);
+    this.vcRef.createEmbeddedView(this.tRef);
   }
 }
 ```
