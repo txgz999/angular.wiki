@@ -182,7 +182,7 @@ and the tsconfig.json contains the following line
 ```json
 "typeRoots": [ "node_modules/@types" ],
 ```
-Therefore the object `console` defined in node_modules/@types/node/index.d.ts can be just used without the need of `import`.
+Therefore the object `console` defined in node_modules/@types/node/index.d.ts can be just used without the need of using `import`.
 ```tsx
 declare var console: Console;
 ```
