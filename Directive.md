@@ -392,6 +392,15 @@ export class Comp1Component {
 ```
 But we cannot have circular reference, since there is already a reference to `Comp1Component` in `D1Directive`, there cannot be a reference to `D1Directive` in `Comp1Component`, otherwise we would get an error: `Circular dep for Comp1Component`. That is understandable since reference requires import of the referenced class. If there is a circular reference then the import would become endless.
 
+Two things to notice: firstly the DI used in the constructor of a component/directive finds not only those component/directive instances  that apply to the host of this component/directive instance, but also those that apply to its parents in the component tree. If we want to limit to those that apply to the current host only, use the `Self` decorator:
+```typescript
+  constructor(@Self() d2: D2Directive) { 
+``` 
+Secondly, if the component/directive instance we ask DI to find does not exist, and error would occur at runtime. So in situations thaat we don't know if the component/directive instance exists, we better add a `Optional` decorator to it, then no error occurs and the value is null:
+```typescript
+  constructor(@Optional() d2: D2Directive) { 
+``` 
+
 The example in https://angular.io/api/core/HostBinding shows how to create a custom directive that references Angular’s [`NgModel`](https://angular.io/api/forms/NgModel) directive. It adds some CSS class to the host element based on properties of `NgModel`. In a way it behaves like an extension to `NgModel`.
 
 Most often, components match tag name and directives match attribute name, and also often each component has its dedicated tag name. But these are just conventions. It is possible components match attribute name and directive match tag name. Since node matching is based on selector of components/directives, it is easy to understand components and directives are in the same position when applying to a DOM tag. We saw the use of `HostBinding` and `HostListener` for directives before, these decorators can also be used for components, since the node that components/directives apply to is the host to both the components and the directives. 
