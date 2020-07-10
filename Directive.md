@@ -396,7 +396,7 @@ Two things to notice: firstly the DI used in the constructor of a component/dire
 ```typescript
   constructor(@Self() d2: D2Directive) { 
 ``` 
-Secondly, if the component/directive instance we ask DI to find does not exist, an error would occur at runtime. Therefore in the situation that we don't know if the component/directive instance exists, we better add a `Optional` decorator to it, then no error occurs and the parameter value would be null:
+Secondly, if the component/directive instance we ask DI to find does not exist, an error would occur at runtime. Therefore in the situation that we don't know if the component/directive instance exists, we better add an `Optional` decorator to it, then no error occurs and the parameter value would be null:
 ```typescript
   constructor(@Optional() d2: D2Directive) { 
 ``` 
