@@ -1,6 +1,8 @@
 ##### DI
 * https://angular.io/guide/dependency-injection
 > Injectors are inherited, which means that if a given injector can't resolve a dependency, it asks the parent injector to resolve it. A component can get services from its own injector, from the injectors of its component ancestors, from the injector of its parent NgModule, or from the root injector.
+>
+> Services are singletons within the scope of an injector. That is, there is at most one instance of a service in a given injector.
 
 ##### View
 * Max Koretskyi, [Exploring Angular DOM manipulation techniques using ViewContainerRef](https://indepth.dev/exploring-angular-dom-manipulation-techniques-using-viewcontainerref/)
