@@ -392,7 +392,7 @@ export class Comp1Component {
 ```
 But we cannot have circular reference, since there is already a reference to `Comp1Component` in `D1Directive`, there cannot be a reference to `D1Directive` in `Comp1Component`, otherwise we would get an error: `Circular dep for Comp1Component`. That is understandable since reference requires import of the referenced class. If there is a circular reference then the import would become endless.
 
-Two things to notice: firstly the DI used in the constructor of a component/directive finds not only those component/directive instances that apply to the host of this component/directive instance, but also those that apply to its parents in the component tree. If we want to find those that apply to the current host, add the `Self` decorator:
+Two things to notice: firstly the DI used in the constructor of a component/directive finds not only those component/directive instances that apply to the host of this component/directive instance, but also those that apply to its parents in the component tree. If we want to find only those that apply to the current host, add the `Self` decorator:
 ```typescript
   constructor(@Self() d2: D2Directive) { 
 ``` 
