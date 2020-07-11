@@ -221,7 +221,7 @@ Notice the name of the method that `HostListener` applies to is not referred any
 ```typescript
 val; // in the component definition
 ```
-The strange `[()]` notation is called banana in a box (see https://medium.com/@ofirrifo/custom-angular-component-using-two-way-data-binding-aka-banana-in-a-box-syntax-9eb06b8cfb09), and is a shortcut of
+The strange `[()]` syntax is called banana in a box (see https://medium.com/@ofirrifo/custom-angular-component-using-two-way-data-binding-aka-banana-in-a-box-syntax-9eb06b8cfb09), and is a shortcut of
 ```html
 <input type="text" [ngModel]="val" (ngModelChange)="val=$event" />
 ```
