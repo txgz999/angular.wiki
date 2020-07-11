@@ -214,6 +214,49 @@ export class AnimateDirective {
 ```
 Notice the name of the method that `HostListener` applies to is not referred anywhere, the important thing is this method is called when the host event happens.
 
+`ngModel` is the keyword used for two-way data binding:
+```html
+<input type="text" [(ngModel)]="val" />
+```
+```typescript
+val; // in the component definition
+```
+The strange `[()]` notation is called banana in a box (see https://medium.com/@ofirrifo/custom-angular-component-using-two-way-data-binding-aka-banana-in-a-box-syntax-9eb06b8cfb09), and is a shortcut of
+```html
+<input type="text" [ngModel]="val" (ngModelChange)="val=$event" />
+```
+Behind this syntax is a directive named [`ngModel`](https://angular.io/api/forms/NgModel). In the following, I create a mimic of this directive:
+```typescript
+@Directive({
+  selector: 'input[myModel]'
+})
+export class MyModelDirective { 
+  @Input()
+  set myModel(value: string) {
+    this.elementRef.nativeElement.value = value;
+  }
+
+  @Output()
+  myModelChange = new EventEmitter();
+
+  @HostListener('input')
+  input() {
+    this.myModelChange.emit(this.elementRef.nativeElement.value);
+  }
+
+  constructor(private elementRef: ElementRef) {} 
+}
+```
+```html
+<input type="text" [(myModel)]="test" /> {{test}}<br>
+<input type="text" [myModel]="test2" (myModelChange)="test2=$event" /> {{test2}}
+```
+```typescript
+// in the component definition
+test; 
+test2;
+```
+
 ##### Structural Directive
 Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
 
