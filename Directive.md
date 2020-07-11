@@ -1,9 +1,9 @@
 * https://angular.io/api/core/Directive
 
 There are three types of Angular Directives
-* Attribute Directives
-* Structural Directives
-* Components
+* Attribute Directives: change the appearance and behavior of the host element
+* Structural Directives: use host element as template to populate DOM tree
+* Components: fill host element with own template
 
 ##### Attribute Directive
 
