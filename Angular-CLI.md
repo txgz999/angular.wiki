@@ -1,3 +1,12 @@
+##### Multiple versions of CLI in the same machine
+Use npx, e.g.
+```cmd
+npx -p @angular/cli@6.0.0 ng new my-project
+// use npx prefix to every command that uses ng as follows
+// npx look for the ng command exists locally in ./node_modules/.bin/ directory and executes it
+```
+For details, see https://stackoverflow.com/questions/43018777/angular-cli-different-versions-in-the-same-computer.
+
 ##### Workspace with multiple projects
 When we run `ng new` with no options, what get created are an Angular workspace, a default application project and a test project (in the e2e folder). About 30,000 files are generated, most of them are node module files in the node_modules folder. We can add more projects in this workspace using `ng g application` for application project and `ng g library` for library project. Those projects are stored in the projects folders. When we run the first command, an application project is crated in the projects/new-project-name folder and a test project is created in the projects/new-project-name-e2e folder. Then what is the root of that default folder? It is the same as the workspace root folder. One big advantage of having multiple projects in a workspace is they all share the same set of node modules, thus it is really light-weight to create a new project in an existing workspace that already contains projects. Only about 20 files are generated for a new project.
 
