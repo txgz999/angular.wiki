@@ -7,7 +7,10 @@
 ##### View
 * Max Koretskyi, [Exploring Angular DOM manipulation techniques using ViewContainerRef](https://indepth.dev/exploring-angular-dom-manipulation-techniques-using-viewcontainerref/)
 * Lokesh Sardana, [Understanding DOM manipulation in Angular](https://medium.com/@sardanalokesh/understanding-dom-manipulation-in-angular-2b0016a4ee5d)
-* Netanel Basal, [Understanding ViewContainerRef in Angular 2](https://netbasal.com/angular-2-understanding-viewcontainerref-acc183f3b682)
+* Netanel Basal, 
+  * [Understanding ViewContainerRef in Angular 2](https://netbasal.com/angular-2-understanding-viewcontainerref-acc183f3b682)
+  * [Understanding ViewChildren, ContentChildren, and QueryList in Angular](https://netbasal.com/angular-2-understanding-viewcontainerref-acc183f3b682)
+> The QueryList is initialized only before the ngAfterContentInit lifecycle hook, therefore, is available only from this point
 * [Navigate the component tree with DI](https://angular.io/guide/dependency-injection-navtree)
 
 ##### View Child
