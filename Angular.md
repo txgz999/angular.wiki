@@ -5,7 +5,7 @@
 > Services are singletons within the scope of an injector. That is, there is at most one instance of a service in a given injector.
 
 ##### View
-* Max Koretskyi, [Exploring Angular DOM manipulation techniques using ViewContainerRef](https://indepth.dev/exploring-angular-dom-manipulation-techniques-using-viewcontainerref/)
+* Max Koretskyi, [Exploring Angular DOM manipulation techniques using ViewContainerRef](https://indepth.dev/exploring-angular-dom-manipulation-techniques-using-viewcontainerref/) Good article that explains how to create host view and embedded view and how to insert them into view container
 * Lokesh Sardana, [Understanding DOM manipulation in Angular](https://medium.com/@sardanalokesh/understanding-dom-manipulation-in-angular-2b0016a4ee5d)
 * Netanel Basal, 
   * [Understanding ViewContainerRef in Angular 2](https://netbasal.com/angular-2-understanding-viewcontainerref-acc183f3b682)
