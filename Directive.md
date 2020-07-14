@@ -22,7 +22,7 @@ This directive would be applied to elements like the following:
 ```html
 <p appRed>Hello World</p>
 ```
-and make its text to appear on red. We call the element that the directive applies to the **host** of the directive.
+and make its text to appear on red. We call the element that the directive applies to the **host** (or host DOM element) of the directive.
 
 Notice that the selector does not need to be unique, there can be multiple directives that apply to the same element. Most often, the selector of a directive is an attribute name. But it can instead be an element tag name. 
 ```typescript
