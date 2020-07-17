@@ -1,5 +1,15 @@
 Schematics is a scaffolding code generation tool. It is a backbone to the Angular CLI.
 
+##### Debug in VS Code
+Following https://medium.com/@angularlicious/how-to-debug-an-angular-schematic-using-visual-studio-3bbe4fde8fd8
+
+Remember
+* install @angular-devkit/schematics-cli as a dev dependency in our schematics project
+* set break point inside our schematic function code
+* from Run->Add Configuration, add a Node launch configuration file, need to set proper program and args values
+
+##### Resources
+
 * Matt Raible, [Create Your First Angular Schematics](https://dzone.com/articles/create-your-first-angular-schematics) (for the my-component example, need to run `npm i -D @schematics/angular` first)
 * Tomas Trajan, [Total Guide To Custom Angular Schematics](https://medium.com/@tomastrajan/total-guide-to-custom-angular-schematics-5c50cf90cdb4) (notice the need of using --debug=false in the schematics command)
 * Tomas Trajan, [How To Create Your First Custom Angular Schematics With Ease](https://medium.com/@tomastrajan/%EF%B8%8F-how-to-create-your-first-custom-angular-schematics-with-ease-%EF%B8%8F-bca859f3055d)
