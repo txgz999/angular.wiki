@@ -147,7 +147,7 @@ From D:\demo
    ```typescript
    tree.create('hello.txt', `Hello ${_options.name}`);
    ```
-   The `tree` is a virtual representation of every file in the workspace.
+   The `tree` is a virtual representation of file collection of the workspace.
 1. modify src\ng-add\index.ts to add
    ```typescript
    console.log('ng-add is called');
