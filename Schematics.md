@@ -9,14 +9,28 @@ Remember
 * set break point inside our schematic function code
 * from Run->Add Configuration, add a Node launch configuration file, need to set proper program and args values
 
-
-Say if our schematic name is my-component which takes a name option, I.e. you can run the schematics in cod as follows
+Say our schematic name is my-component which takes a name option, i.e. we can run the schematics in cmd as follows
 ```cmd
-schematics .:my-component —-name=hello
+schematics .:my-component --name=hello
 ```
 Then our launch.json should looks like
 ```json
-
+{
+    "version": "0.2.0",
+    "configurations": [        
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Launch Program",
+            "program": "${workspaceFolder}/node_modules/@angular-devkit/schematics-cli/bin/schematics.js",
+            "args": [
+                ".:my-component",
+                "--name=hello"
+            ],
+            "outFiles": []
+        }
+    ]
+}
 ```
 
 ##### Resources
