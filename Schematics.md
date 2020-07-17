@@ -45,6 +45,7 @@ Then our launch.json should looks like
 * Matt Raible, [Use Angular Schematics to Simplify Your Life](https://developer.okta.com/blog/2019/02/13/angular-schematics) (lists many useful resources)
 * Alyssa Nicoll, [The What and How of Angular Schematics: The Super Simple Version](https://www.telerik.com/blogs/the-what-and-how-of-angular-schematics-the-super-simple-version)
 * Hans, [Schematics — An Introduction](https://blog.angular.io/schematics-an-introduction-dc1dfbc2a2b2)
+* Matt Vaughn, [Add and Debug Schematic Projects in an Angular Workspace](https://medium.com/angularlicious/add-and-debug-schematic-projects-in-an-angular-workspace-c037fbe2930e)
 
 ### Steps
 
