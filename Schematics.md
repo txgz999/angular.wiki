@@ -4,9 +4,20 @@ Schematics is a scaffolding code generation tool. It is a backbone to the Angula
 Following https://medium.com/@angularlicious/how-to-debug-an-angular-schematic-using-visual-studio-3bbe4fde8fd8
 
 Remember
+* run `npm run build`
 * install @angular-devkit/schematics-cli as a dev dependency in our schematics project
 * set break point inside our schematic function code
 * from Run->Add Configuration, add a Node launch configuration file, need to set proper program and args values
+
+
+Say if our schematic name is my-component which takes a name option, I.e. you can run the schematics in cod as follows
+```cmd
+schematics .:my-component —-name=hello
+```
+Then our launch.json should looks like
+```json
+
+```
 
 ##### Resources
 
