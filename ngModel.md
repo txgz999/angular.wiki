@@ -2,7 +2,7 @@
 
 ##### Text Box
 ```html
-<input type="text" [(ngModel)]="inputValue" /> {{inputValue}}
+<input type="text" [(ngModel)]="inputValue" />{{inputValue}}
 ```
 can be bound to a string:
 ```typescript
@@ -32,8 +32,22 @@ checkboxValue = true;
 <span *ngFor="let option of ['Red', 'Green', 'Blue']">
   <input type="radio" name="rbs" [value]="option" [(ngModel)]="radioValue" />
 </span>
+{{radioValue}}
 ```
 can be bound to a string:
 ```typescript
 radioValue = 'Green';
+```
+
+##### DropDown List
+```html
+<select [(ngModel)]="selectValue">
+  <option *ngFor="let option of ['Red', 'Yellow', 'Green', 'Blue']"
+    [value]="option">{{option}}</option>
+</select> 
+{{selectValue}}
+```
+can be bound to a string:
+```typescript
+selectValue = 'Yellow';
 ```
