@@ -1,0 +1,39 @@
+`ngModel` is a directive that supports two-way data binding.
+
+##### Text Box
+```html
+<input type="text" [(ngModel)]="inputValue" /> {{inputValue}}
+```
+can be bound to a string:
+```typescript
+inputValue = 'Input Value';
+```
+
+##### Text Area
+```html
+<textarea [(ngModel)]="textValue"></textarea>{{textValue}}
+```
+can be bound to a string:
+```typescript
+textValue = 'This is a test';
+```
+
+##### Check Box
+```html
+<input type="checkbox" [(ngModel)]="checkboxValue" />{{checkboxValue}}
+```
+can be bound to a boolean or a string of true/false value:
+```typescript
+checkboxValue = true;
+```
+
+##### Radio Buttons
+```html
+<span *ngFor="let option of ['Red', 'Green', 'Blue']">
+  <input type="radio" name="rbs" [value]="option" [(ngModel)]="radioValue" />
+</span>
+```
+can be bound to a string:
+```typescript
+radioValue = 'Green';
+```
