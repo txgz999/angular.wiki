@@ -86,3 +86,23 @@ which can be bound to an array:
 ```typescript
 msValues = [ 'Yellow' ];
 ```
+
+For objects,
+```typescript
+mobjectOptions = [
+  { FirstName: 'Cindy', LastName: 'Johnson' },
+  { FirstName: 'John', LastName: 'Smith' },
+  { FirstName: 'Mary', LastName: 'Harden' }
+];
+mselectObject = [ this.mobjectOptions[1], this.mobjectOptions[2] ];
+
+showSelection() {
+  console.log(this.mselectObject);
+}
+```
+```html
+<select multiple [(ngModel)]="mselectObject" >
+  <option *ngFor="let o of mobjectOptions" [ngValue]="o">{{ o.FirstName + ' ' + o.LastName }}</option>
+</select>
+<button (click)="showSelection()">Show Selection</button>
+```
