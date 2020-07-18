@@ -225,13 +225,6 @@ const fontSize = 9;
 ### How to resolve selector conflict
 Angular does not provide a way to the library user to choose the prefix for selectors introduced from an imported library, it is determined by the library author when creating the library with the `-prefix` parameter. Thus what happens when we import two libraries that contain the same selector? The suggestion in https://stackoverflow.com/questions/39533051/angular-2-change-component-selector is when such situation happens, wrap one of them in our own component with our own selector in a separate module, then import that module to the main module.
 
-### --save option is not needed for npm install
-> As of npm 5.0.0, installed modules are added as a dependency by default, so the --save option is no longer needed. The other save options still exist and are listed in the documentation for npm install.
-
-See https://stackoverflow.com/questions/19578796/what-is-the-save-option-for-npm-install/19578808
-
-Also notice the shortcut for `--save-dev` is `-D`.
-
 ### Deploy to IIS
 
 Essentially just need to run ng build then copy the output folder to IIS. But notice when we run project in Angular developement server, when you navigate from browser address bar to url within the project root url, e.g. http://localhost:4200/mytest would be redirected to http://localhost:4200/index.html. In IIS, same request would likely got 404 response. In order to make the application to behave the same as the Angular Development Server, we need to install  URL Rewrite Module, then need to config the rewrite rule in web.config. For details, see Todd Palmer, [Deploy an Angular Application to IIS](https://medium.com/angular-in-depth/deploy-an-angular-application-to-iis-60a0897742e7)
