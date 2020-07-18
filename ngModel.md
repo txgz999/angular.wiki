@@ -24,7 +24,7 @@ textValue = 'This is a test';
 ```
 which can be bound to a boolean or a string of true/false value:
 ```typescript
-checkboxValue = true;
+checkboxValue = true; // or checkboxValue = 'true';
 ```
 
 ##### Radio Buttons
@@ -51,6 +51,28 @@ which can be bound to a string:
 ```typescript
 selectValue = 'Yellow';
 ```
+
+We can also bind dropdown list to object:
+```typescript
+objectOptions = [
+  { FirstName: 'Cindy', LastName: 'Johnson' },
+  { FirstName: 'John', LastName: 'Smith' },
+  { FirstName: 'Mary', LastName: 'Harden' }
+];
+selectObject = this.objectOptions[1];
+```
+```html
+<select [(ngModel)]="selectObject">
+  <option *ngFor="let o of objectOptions" [ngValue]="o">{{o.FirstName + ' ' + o.LastName}}</option>
+</select>
+{{selectObject.FirstName + ' ' + selectObject.LastName}}
+```
+Notice that
+* we need to use `[ngValue]` instead of `[value]`when assigning object as option value
+* if we want to pre-select, set bound value to an item in the array, not an item with same property values as an item in the array, i.e. the following would not work:
+```typescript
+selectObject = { FirstName: 'John', LastName: 'Smith' };
+``` 
 
 ##### Muiti-Select List
 ```html
