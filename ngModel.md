@@ -4,7 +4,7 @@
 ```html
 <input type="text" [(ngModel)]="inputValue" />{{inputValue}}
 ```
-can be bound to a string:
+which can be bound to a string:
 ```typescript
 inputValue = 'Input Value';
 ```
@@ -13,7 +13,7 @@ inputValue = 'Input Value';
 ```html
 <textarea [(ngModel)]="textValue"></textarea>{{textValue}}
 ```
-can be bound to a string:
+which can be bound to a string:
 ```typescript
 textValue = 'This is a test';
 ```
@@ -22,7 +22,7 @@ textValue = 'This is a test';
 ```html
 <input type="checkbox" [(ngModel)]="checkboxValue" />{{checkboxValue}}
 ```
-can be bound to a boolean or a string of true/false value:
+which can be bound to a boolean or a string of true/false value:
 ```typescript
 checkboxValue = true;
 ```
@@ -34,7 +34,7 @@ checkboxValue = true;
 </span>
 {{radioValue}}
 ```
-can be bound to a string:
+which can be bound to a string:
 ```typescript
 radioValue = 'Green';
 ```
@@ -47,7 +47,20 @@ radioValue = 'Green';
 </select> 
 {{selectValue}}
 ```
-can be bound to a string:
+which can be bound to a string:
 ```typescript
 selectValue = 'Yellow';
+```
+
+##### Muiti-Select List
+```html
+<select multiple [(ngModel)]="msValues">
+  <option *ngFor="let option of ['White', 'Red', 'Yellow', 'Green', 'Blue']"
+    [value]="option">{{option}}</option>
+</select>
+{{msValues}}
+```
+which can be bound to an array:
+```typescript
+msValues = [ 'Yellow' ];
 ```
