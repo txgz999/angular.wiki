@@ -1,4 +1,4 @@
-`ngModel` is a directive that supports two-way data binding.
+`ngModel` is a directive that supports two-way data binding for input, textarea and select elements.
 
 ##### Text Box
 ```html
@@ -106,3 +106,65 @@ showSelection() {
 </select>
 <button (click)="showSelection()">Show Selection</button>
 ```
+
+##### Attempts to implement my own `ngModel`
+```typescript
+@Directive({
+  selector: '[myModel]'
+})
+export class MyModelDirective {
+  constructor(private elementRef: ElementRef) {}
+
+  @Output()
+  myModelChange = new EventEmitter();
+  
+  @Input()
+  set myModel(value: string) {
+    const el = this.elementRef.nativeElement;
+    if (el.tagName === 'INPUT' && el.type === 'radio') {
+      if (el.value === value) el.checked = true;
+    }
+    else if (el.tagName === 'INPUT' && el.type === 'checkbox') {
+      if (el.value == 'true') el.checked = true;
+    }
+    else if (el.tagName === 'SELECT' && el.type === 'select-one') {
+      window.addEventListener('load', (function(){
+        for (let i = 0; i < el.options.length; i++) {             
+          if (el.options[i].value === value) el.options[i].selected = true;
+        }
+      }));
+    }
+    else if (el.tagName === 'SELECT' && el.type === 'select-multiple') {
+      window.addEventListener('load', (function(){
+        for (let i = 0; i < el.options.length; i++) {             
+          if (value.includes(el.options[i].value)) el.options[i].selected = true;
+        }
+      }));
+    }
+    else {
+        el.value = value;
+    }
+  }
+
+  @HostListener('input')
+  input() {
+    const el = this.elementRef.nativeElement;
+    let value;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') {
+        value = (el.checked) ? 'true' : 'false';
+    }
+    else if (el.tagName === 'SELECT' && el.type === 'select-multiple') {
+      value = [];
+      for (let i = 0; i < el.options.length; i++) {             
+          if (el.options[i].selected)value.push(el.options[i].value);
+      }
+    }
+    else {
+      value = el.value;
+    }
+    this.myModelChange.emit(value);
+  }
+}
+```
+
+This directive can replace `ngModel` in all the examples above except the last two regarding binding to objects since html does not support setting object as option value. But the implementation doesn't look good because it needs to treat different elements in different way, so if some day we need to support a new element, we have to modify this directive. It is better to abstract those detail outside directive definition. 
