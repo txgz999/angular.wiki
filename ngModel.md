@@ -107,7 +107,7 @@ showSelection() {
 <button (click)="showSelection()">Show Selection</button>
 ```
 
-##### Attempts to implement my own `ngModel`
+##### Attempt to implement own `ngModel`
 As we know
 ```html
 [(ngModel)]="val"
@@ -178,4 +178,6 @@ export class MyModelDirective {
 ```
 
 This directive can be applied to all those examples above except the last two, with the word `ngModel` being replaced by `myModel`. The last two examples don't work since they are about binding to objects and html does not support setting object as option value. But the implementation doesn't look good because it needs to treat different elements in different way, so if some day we need to support a new element, we have to modify this directive. It is better to abstract those detail outside directive definition.
+
+##### Support `ngModel` in custom components and directives
 
