@@ -108,6 +108,16 @@ showSelection() {
 ```
 
 ##### Attempts to implement my own `ngModel`
+As we know
+```html
+[(ngModel)]="val"
+```
+is equivalent to
+```html
+[ngModel]="val" (ngModelChange)="val=$event"
+```
+therefore we can implement those attributes and events directly, like follows
+
 ```typescript
 @Directive({
   selector: '[myModel]'
@@ -167,4 +177,5 @@ export class MyModelDirective {
 }
 ```
 
-This directive can replace `ngModel` in all the examples above except the last two regarding binding to objects since html does not support setting object as option value. But the implementation doesn't look good because it needs to treat different elements in different way, so if some day we need to support a new element, we have to modify this directive. It is better to abstract those detail outside directive definition. 
+This directive can be applied to all those examples above except the last two, with the word `ngModel` being replaced by `myModel`. The last two examples don't work since they are about binding to objects and html does not support setting object as option value. But the implementation doesn't look good because it needs to treat different elements in different way, so if some day we need to support a new element, we have to modify this directive. It is better to abstract those detail outside directive definition.
+
