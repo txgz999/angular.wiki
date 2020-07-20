@@ -183,7 +183,7 @@ This directive can be applied to all those examples above except the last two, w
 
 The forms API provides `ngModel` directive that supports input, textarea and select elements. We can add support to `ngModel` for custom components and directives. The forms API provides an interface `ControlValueAccessor` as the bridge between forms API and the component/directive. Once an component/directive supports this interface, then elements this component/directive applies to may have `[(ngModel)]` attribute. In this way, a two-way data binding can be established between this component/directive and a property of a component that contains the host of that component/directive.
 
-`ControlValueAccessor` contains 4 methods, including the following methods that passign data in both ways:
+`ControlValueAccessor` contains 4 methods, including the following that pass data in both ways:
 * `writeValue`: this function is called by forms API to pass the value to the component/directive
 * `registerOnChange`: the forms API provides a function to be called by the component/directive to pass the new value when it changes the value
 
