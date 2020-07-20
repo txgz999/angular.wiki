@@ -1,4 +1,4 @@
-`ngModel` is a directive that supports two-way data binding for input, textarea and select elements. It belongs to the `FormsModule`, therefore remember to import this module from @angular/forms package first.
+`ngModel` is a directive that supports two-way data binding for input, textarea and select elements. It belongs to `FormsModule`, therefore remember to import this module from @angular/forms package first.
 
 ##### Text Box
 ```html
