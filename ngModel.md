@@ -206,16 +206,16 @@ export class CustomSelectDirective implements AfterViewInit, ControlValueAccesso
   @Input('options') _options: any[];
 
   constructor(private elementRef: ElementRef) { 
-    elementRef.nativeElement.addEventListener('change', () => { this.updateValue(); });
+    elementRef.nativeElement.addEventListener('change', () => { this.valueChanged(); });
   }
 
   ngAfterViewInit(): void {
     this._checkboxes = this.elementRef.nativeElement.querySelectorAll('input[type="checkbox"]');
   }
 
-  updateValue() {
+  valueChanged() {
     let value = [];
-    for (let i=0; i< this._options.length; i++) {
+    for (let i=0; i<this._options.length; i++) {
       if (this._checkboxes[i].checked) value.push(this._options[i]);      
     }
     this.onChange(value);
@@ -223,7 +223,7 @@ export class CustomSelectDirective implements AfterViewInit, ControlValueAccesso
 
   writeValue(value: any): void {
     if (value) {
-      for (let i=0; i< this._options.length; i++) {
+      for (let i=0; i<this._options.length; i++) {
         if (value.includes(this._options[i])) this._checkboxes[i].checked = true;
       }
     }
