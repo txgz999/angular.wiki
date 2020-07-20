@@ -181,3 +181,4 @@ This directive can be applied to all those examples above except the last two, w
 
 ##### Support `ngModel` in custom components and directives
 
+The forms API provides `ngModel` directive that supports input, textarea and select elements. We can add support to `ngModel` for custom components and directives. The forms API provides an interface `ControlValueAccessor` as the bridge between forms API and the component/directive. Once an component/directive supports this interface, then elements this component/directive applies to may have `[(ngModel)]` attribute.
