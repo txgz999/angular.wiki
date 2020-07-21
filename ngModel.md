@@ -207,15 +207,9 @@ export class MyTextboxComponent implements ControlValueAccessor {
   onChange: any;
   onTouched: any;
 
-  writeValue(obj: any): void {
-      this.value = obj;
-  }
-  registerOnChange(fn: any): void {
-    this.onChange = fn;
-  }
-  registerOnTouched(fn: any): void {
-    this.onTouched = fn;
-  }
+  writeValue(obj: any): void { this.value = obj; }
+  registerOnChange(fn: any): void { this.onChange = fn; }
+  registerOnTouched(fn: any): void { this.onTouched = fn; }
   setDisabledState?(isDisabled: boolean): void {}
 }
 ```
@@ -241,15 +235,9 @@ export class MyTextboxComponent implements ControlValueAccessor {
     ngModel.valueAccessor = this;
   }
 
-  writeValue(obj: any): void {
-      this.value = obj;
-  }
-  registerOnChange(fn: any): void {
-    this.onChange = fn;
-  }
-  registerOnTouched(fn: any): void {
-    this.onTouched = fn;
-  }
+  writeValue(obj: any): void { this.value = obj; }
+  registerOnChange(fn: any): void { this.onChange = fn; }
+  registerOnTouched(fn: any): void { this.onTouched = fn; }
   setDisabledState?(isDisabled: boolean): void {}
 }
 ```
@@ -295,14 +283,8 @@ export class CustomSelectDirective implements AfterViewInit, ControlValueAccesso
     }
   }
 
-  registerOnChange(fn: any): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: any): void {
-    this.onTouched = fn;
-  }
-
+  registerOnChange(fn: any): void { this.onChange = fn; }
+  registerOnTouched(fn: any): void { this.onTouched = fn; }
   setDisabledState?(isDisabled: boolean): void {}
 }
 ```
