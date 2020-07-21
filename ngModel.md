@@ -218,7 +218,7 @@ Then we can use the component like the following:
 <my-textbox [(ngModel)]="myValue"></my-textbox>
 ```
 
-In order use the `NgModel` directive for a host, the host needs to have a component or a directive that knows how to interpret the meaning of value of the host, i.e. provides NG_VALUE_ACCESSOR. We can indicate our component provide this service as we do above (notice implementing the `ControlValueAccessor` interface is not enough because interface concept is not preserved when the code is converted from typescript to javascript, see [here](https://stackoverflow.com/questions/45659742/angular4-no-value-accessor-for-form-control/45659791), or alternatively, we can set `valueAccessor` property for the `NgModel` directive explicitly:
+In order use the `NgModel` directive for a host, the host needs to have a component or a directive that knows how to interpret the meaning of value of the host, i.e. provides `NG_VALUE_ACCESSOR`. We can indicate our component provide this service as we do above (notice implementing the `ControlValueAccessor` interface is not enough because interface concept is not preserved when the code is converted from typescript to javascript, see [here](https://stackoverflow.com/questions/45659742/angular4-no-value-accessor-for-form-control/45659791), or alternatively, we can set `valueAccessor` property for the `NgModel` directive explicitly:
 ```typescript
 @Component({
   selector: 'my-textbox',
