@@ -189,16 +189,80 @@ Once a component/directive supports this interface, then elements this component
 * `writeValue`: this function is called by forms API to pass the value to the component/directive
 * `registerOnChange`: the forms API provides a function to be called by the component/directive to pass the new value when it changes the value
 
+In the following we develop a wrapper component to textbox that supports `ngModel`:
+```typescript
+@Component({
+  selector: 'my-textbox',
+  template: `
+    <input [(ngModel)]="value" (input)="onChange($event.target.value)" (blur)="onTouched()">
+  `,
+  providers: [{ 
+    provide: NG_VALUE_ACCESSOR,
+    multi: true,
+    useExisting: forwardRef(() => MyTextboxComponent)
+  }]
+})
+export class MyTextboxComponent implements ControlValueAccessor {
+  value: any;
+  onChange: any;
+  onTouched: any;
+
+  writeValue(obj: any): void {
+      this.value = obj;
+  }
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+  setDisabledState?(isDisabled: boolean): void {}
+}
+```
+Then we can use the component like the following:
+```html
+<my-textbox [(ngModel)]="myValue"></my-textbox>
+```
+
+In order use the `NgModel` directive for a host, the host needs to have a component or a directive that knows how to interpret the meaning of value of the host, i.e. provides NG_VALUE_ACCESSOR. We can indicate our component provide this service as we do above (notice implementing the `ControlValueAccessor` interface is not enough because interface concept is not preserved when the code is converted from typescript to javascript, see [here](https://stackoverflow.com/questions/45659742/angular4-no-value-accessor-for-form-control/45659791), or alternatively, we can set `valueAccessor` property for the `NgModel` directive explicitly:
+```typescript
+@Component({
+  selector: 'my-textbox',
+  template: `
+    <input [(ngModel)]="value" (input)="onChange($event.target.value)" (blur)="onTouched()">
+  `
+})
+export class MyTextboxComponent implements ControlValueAccessor {
+  value: any;
+  onChange: any;
+  onTouched: any;
+
+  constructor(@Self() ngModel: NgModel) { 
+    ngModel.valueAccessor = this;
+  }
+
+  writeValue(obj: any): void {
+      this.value = obj;
+  }
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+  setDisabledState?(isDisabled: boolean): void {}
+}
+```
+
 The following is an example of multi-select checkboxes of items and the value is the array of those selected items.
 ```typescript
 @Directive({
   selector: '[appCustomSelect]',
-  providers: [     
-    {       provide: NG_VALUE_ACCESSOR, 
-            useExisting: forwardRef(() => CustomSelectDirective),
-            multi: true     
-    }   
-  ]
+  providers: [{       
+    provide: NG_VALUE_ACCESSOR, 
+    multi: true,
+    useExisting: forwardRef(() => CustomSelectDirective)
+  }]
 })
 export class CustomSelectDirective implements AfterViewInit, ControlValueAccessor { 
   _checkboxes: any[];
