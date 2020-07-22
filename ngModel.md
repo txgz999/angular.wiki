@@ -224,7 +224,7 @@ where `myValue` is a property of the component whose template contains the code 
 ```html
 <my-textbox [(ngModel)]="myValue" #n="ngModel"></my-textbox>
 ```
-``typescript
+```typescript
 @ViewChild('n') n: NgModel;
 
 ngAfterViewInit(): void {
