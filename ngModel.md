@@ -196,7 +196,8 @@ In the following we develop a wrapper component to textbox that supports `ngMode
 @Component({
   selector: 'my-textbox',
   template: `
-    <input [(ngModel)]="value" (input)="onChange($event.target.value)" (blur)="onTouched()" [disabled]="isDisabled">
+    <input [(ngModel)]="value" (input)="onChange($event.target.value)" 
+      (blur)="onTouched()" [disabled]="isDisabled">
   `,
   providers: [{ 
     provide: NG_VALUE_ACCESSOR,
@@ -241,7 +242,8 @@ In order to use `NgModel` directive for a host, the host needs to have a compone
 @Component({
   selector: 'my-textbox',
   template: `
-    <input [(ngModel)]="value" (input)="onChange($event.target.value)" (blur)="onTouched()" [disabled]="isDisabled">
+    <input [(ngModel)]="value" (input)="onChange($event.target.value)" 
+      (blur)="onTouched()" [disabled]="isDisabled">
   `
 })
 export class MyTextboxComponent implements ControlValueAccessor {
