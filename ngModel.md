@@ -179,9 +179,11 @@ export class MyModelDirective {
 
 This directive can be applied to all those examples above except the last two, with the word `ngModel` being replaced by `myModel`. The last two examples don't work since they are about binding to objects and html does not support setting object as option value. But the implementation doesn't look good because it needs to treat different elements in different way, so if some day we need to support a new element, we have to modify this directive. It is better to abstract those detail outside directive definition.
 
-##### Support `NgModel` in custom components and directives
+##### Control Value Accessor
 
-The forms API provides the `NgModel` directive, whose selector is `ngModel`, to support two-way data binding for input, textarea and select elements. The `control` property of this directive, of type `FormControl`, provides an object presentation of the host control that the directive applies to. So the two way binding is between the view (host control) and the `control` property of 'NgModel' (model). A control is an UI section that accepts user input, e.g. a textbox for user to enter data and a list of items for user to select. Such controls hold certain data, e.g. the context in a textbox and the selected items of a list. Only controls themselves know how to derive this value from UI, and user actions may change this value. A form normally contain multiple such controls. When a form is loaded, we want to pass data to these controls, so these controls can display the data we want to display, after user modify these data from UI, we want to get new values from these controls and save them. The form does not know how to get or set value for each control. The forms API provides an interface `ControlValueAccessor` that serves as the bridge between the view and the model. If a host control has component or directive that implements the `ControlValueAccessor` interface, then the form can get and set value for each control through this interface. Then the `NgModel` directive can be applied to this control to provide two-way data binding. 
+We now discuss how to extend the support of `NgModel` in custom components and directives
+
+`ngModel` is the selector of the `NgModel` directive provided in the forms API. The `control` property of this directive, of type `FormControl`, provides an object presentation of the host control that the directive applies to. So the two way binding is between the view (host control) and the `control` property of 'NgModel' (model). A control is an UI section that accepts user input, e.g. a textbox for user to enter data and a list of items for user to select. Such controls hold certain data, e.g. the context in a textbox and the selected items of a list. Only controls themselves know how to derive this value from UI, and user actions may change this value. A form normally contain multiple such controls. When a form is loaded, we want to pass data to these controls, so these controls can display the data we want to display, after user modify these data from UI, we want to get new values from these controls and save them. The form does not know how to get or set value for each control. The forms API provides an interface `ControlValueAccessor` that serves as the bridge between the view and the model. If a host control has component or directive that implements the `ControlValueAccessor` interface, then the form can get and set value for each control through this interface. Then the `NgModel` directive can be applied to this control to provide two-way data binding. 
 
 `ControlValueAccessor` contains 4 methods for passing data from model to view and vice verse:
 * `writeValue`: forms API calls this method to pass value from model to component/directive
@@ -234,7 +236,7 @@ ngAfterViewInit(): void {
 ```
 The `timeout` call is necessary because otherwise we would get an error "ExpressionChangedAfterItHasBeenCheckedError: Expression has changed after it was checked", see [here](https://blog.angular-university.io/angular-debugging/).
 
-`ngModel` is the selector of the `NgModel` directive. In order to use this directive for a host, the host needs to have a component or a directive that knows how to interpret the meaning of value of the host, which means it need to provide the `NG_VALUE_ACCESSOR` token. We can indicate our component provide this service as we do above (notice that implementing the `ControlValueAccessor` interface is not enough, and not even needed, because the concept of interface is not preserved when the code is converted from typescript to javascript, see [here](https://stackoverflow.com/questions/45659742/angular4-no-value-accessor-for-form-control/45659791), or alternatively, we can set `valueAccessor` property for the `NgModel` directive explicitly:
+In order to use `NgModel` directive for a host, the host needs to have a component or a directive that knows how to interpret the meaning of value of the host, which means it need to provide the `NG_VALUE_ACCESSOR` token. We can indicate our component provide this service as we do above (notice that implementing the `ControlValueAccessor` interface is not enough, and not even needed, because the concept of interface is not preserved when the code is converted from typescript to javascript, see [here](https://stackoverflow.com/questions/45659742/angular4-no-value-accessor-for-form-control/45659791), or alternatively, we can set `valueAccessor` property for the `NgModel` directive explicitly:
 ```typescript
 @Component({
   selector: 'my-textbox',
@@ -332,6 +334,51 @@ showSelections() {
 </div>
 ```
 
+##### Control Value Validation
+
+`ngModel` does more than just two-way data binding, it also supports data validation. In order for use it for a host control, there need to be a component or directive associated with the host that provides the service for the NG_VALIDATORS token, or we can set explicit the `validator` for the `NgModel` instance.
+
+In the following we extend the `MyTextboxComponent` example above to support data validation.
+```typescript
+@Component({
+  selector: 'my-textbox',
+  template: `
+    <input [(ngModel)]="value" (input)="onChange($event.target.value)" (blur)="onTouched()" [disabled]="isDisabled" >
+  `
+})
+export class MyTextboxComponent implements ControlValueAccessor, Validator {
+  constructor(@Self() ngModel: NgModel) { 
+    ngModel.valueAccessor = this;
+    ngModel.control.setValidators(ngModel.control.validator? 
+      [ngModel.control.validator, this.validate]: this.validate);
+  }
+
+  value: any;
+  onChange: any;
+  onTouched: any;
+  isDisabled: boolean;
+
+  writeValue(obj: any): void { this.value = obj; }
+  registerOnChange(fn: any): void { this.onChange = fn; }
+  registerOnTouched(fn: any): void { this.onTouched = fn; }
+  setDisabledState?(isDisabled: boolean): void { this.isDisabled = true; }
+
+  validate(control: AbstractControl): ValidationErrors {
+    if (control.value==='') return { 'required': {value: control.value} }
+    if (control.value==='bob') return { 'badValue': {value: control.value} }
+    return null;
+  }
+
+  registerOnValidatorChange?(fn: () => void): void {}
+}
+```
+```html
+<my-textbox [(ngModel)]="myValue" #n="ngModel"></my-textbox>
+<div *ngIf="n.errors && n.errors.required">Name is required.</div>
+<div *ngIf="n.errors && n.errors.badValue">Bad value.</div>
+```
+
 ##### Resources
 * [ControlValueAccessor](https://angular.io/api/forms/ControlValueAccessor)
+* [Validating form input](https://angular.io/guide/form-validation)
 * Netanel Basal, [Angular Custom Form Controls Made Easy](https://netbasal.com/angular-custom-form-controls-made-easy-4f963341c8e2)  
