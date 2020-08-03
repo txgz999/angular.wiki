@@ -1,3 +1,9 @@
+##### HttpClient
+
+One place we would use Rxjs is making calls to backend services using `HttpClient`. The reason is such calls returns `Observable`, see https://angular.io/guide/http. This kind of observable might not be a typical observable we may imagine. When we play with Rxjs and create observables there, those observables might emit values from time to time, such as observable of click event, but http calls return data only once. This kind of behavior is still considered as observable, because we don’t know when data would come.
+
+
+
 ##### DI
 * https://angular.io/guide/dependency-injection
 > Injectors are inherited, which means that if a given injector can't resolve a dependency, it asks the parent injector to resolve it. A component can get services from its own injector, from the injectors of its component ancestors, from the injector of its parent NgModule, or from the root injector.
