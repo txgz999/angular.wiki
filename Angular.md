@@ -2,7 +2,7 @@
 
 One place we would use Rxjs is making calls to backend services using `HttpClient`. The reason is such calls returns `Observable`, see https://angular.io/guide/http. This kind of observable might not be a typical observable we may imagine. When we play with Rxjs and create observables there, those observables might emit values from time to time, such as observable of click event, but http calls return data only once. This kind of behavior is still considered as observable, because we don’t know when data would come.
 
-
+Another thing to remember is when ever we use `HttpClient`, we have to keep the subscription, then unsubscribe it at OnDestroy handler. Can we just unsubscribe when the call finishes? We can’t because user might navigate to another page before getting the call to `HttpClient` finishes. So if we unsubscribe when the call finishes, it might never be called.
 
 ##### DI
 * https://angular.io/guide/dependency-injection
