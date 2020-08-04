@@ -1,3 +1,9 @@
+##### Dialog
+
+To display a dialog box, we need to have two components, the first one is the page that opens the dialog box, the second one is the component displayed inside the dialog box. I will call them page component and dialog component respectively.
+
+The dialog box does not include even the close button, which needs to be added in the dialog component. The dialog feature provides an `open` method to `MatDialog`, which can be injected to the constructor of the page component. Then the page can call this method and pass the dialog component to it as a parameter. So the dialog component needs to be an entry component. 
+
 ##### Angular Material
 Angular Material Design provides a set of UI components to use in the Angular applications. It is very easy to set up (see https://material.angular.io/guide/getting-started). Basically after creating an Angular project, run
 ```cmd
