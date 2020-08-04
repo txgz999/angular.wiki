@@ -8,6 +8,8 @@ How can these two components exchange data? The `open` method accepts a `data` p
 
 When the `close` method has one parameter. The dialog component can put the data here to pass to the page dialog. Then when `afterClosed` gets called, the parameter contains the data passed from the `close` method.
 
+Material provides several directives that can be used in the dialog component template, to add title, content, close and cancel buttons, with consistent styles.
+
 ##### Angular Material
 Angular Material Design provides a set of UI components to use in the Angular applications. It is very easy to set up (see https://material.angular.io/guide/getting-started). Basically after creating an Angular project, run
 ```cmd
