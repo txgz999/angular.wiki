@@ -379,6 +379,7 @@ export class MyTextboxComponent implements ControlValueAccessor, Validator {
 <div *ngIf="n.errors && n.errors.required">Name is required.</div>
 <div *ngIf="n.errors && n.errors.badValue">Bad value.</div>
 ```
+The `validate` method is called every time the value changes.
 
 ##### Resources
 * [ControlValueAccessor](https://angular.io/api/forms/ControlValueAccessor)
