@@ -191,7 +191,39 @@ We now discuss how to extend the support of `NgModel` in custom components and d
 * `registerOnChange`: a function provided by forms API to be called by the component/directive to pass new value to model when the control changes the value
 * `registerOnTouched`: a function provided by forms API to be called by the component/directive to inform model that the control has been touched by user
 
-In the following we develop a wrapper component to textbox that supports `ngModel`:
+In the following we develop a wrapper component to textbox that supports `ngModel`. There are multiple ways to connect `ControlValueAccessor` methods with the textbox. The first one just use bing to the textbox DOM properties and events:
+```typescript
+@Component({
+  selector: 'my-textbox',
+  template: `
+    <input [value]="value" (input)="onChange($event.target.value)" 
+      (blur)="onTouched()" [disabled]="isDisabled">
+  `,
+  providers: [{ 
+    provide: NG_VALUE_ACCESSOR,
+    multi: true,
+    useExisting: forwardRef(() => MyTextboxComponent)
+  }]
+})
+export class MyTextboxComponent implements ControlValueAccessor {
+  value: any;
+  isDisabled: boolean;
+  onChange: any;
+  onTouched: any;
+
+  writeValue(obj: any): void { this.value = obj; }
+  registerOnChange(fn: any): void { this.onChange = fn; }
+  registerOnTouched(fn: any): void { this.onTouched = fn; }
+  setDisabledState?(isDisabled: boolean): void { this.isDisabled = isDisabled; }
+}
+```
+Then we can use this new component like the following:
+```html
+<my-textbox [(ngModel)]="myValue" [disabled]="myDisabled"></my-textbox>
+```
+where `myValue` is a property of the component whose template contains the code above. When we set a value to `myValue`, the `writeValue` method of the `MyTextboxComponent` would be called to give it the opportunity to update the DOM element. Also when we set a value boolean to `myDisabled`, the `setDisabledState` method of the `MyTextboxComponent` would be called to give it the opportunity to update the DOM element. 
+
+Since `NgModel` directive supports textbox, we can also connect `ControlValueAccessor` methods to the textbox through this directive: 
 ```typescript
 @Component({
   selector: 'my-textbox',
@@ -217,11 +249,8 @@ export class MyTextboxComponent implements ControlValueAccessor {
   setDisabledState?(isDisabled: boolean): void { this.isDisabled = isDisabled; }
 }
 ```
-Then we can use the component like the following:
-```html
-<my-textbox [(ngModel)]="myValue" [disabled]="myDisabled"></my-textbox>
-```
-where `myValue` is a property of the component whose template contains the code above. When we set a value to `myValue`, the `writeValue` method of the `MyTextboxComponent` would be called to give it the opportunity to update the DOM element. Also when we set a value boolean to `myDisabled`, the `setDisabledState` method of the `MyTextboxComponent` would be called to give it the opportunity to update the DOM element. The `control` property of the `NgModel` directive is of type  `FormControl`, and we can also set these two values from this property:
+
+The `control` property of the `NgModel` directive is of type  `FormControl`, and we can also set these two values from this property:
 ```html
 <my-textbox [(ngModel)]="myValue" #n="ngModel"></my-textbox>
 ```
@@ -286,6 +315,37 @@ export class MyTextboxComponent implements ControlValueAccessor {
 }
 ```
 
+Instead of using the `NgModel` directive for the textbox, we can also use the reactive form:
+```typescript
+@Component({
+  selector: 'my-textbox',
+  template: `
+    <input [formControl]="tb" (blur)="onTouched()">
+  `
+})
+export class MyTextboxComponent implements ControlValueAccessor {
+  tb: FormControl;
+  isDisabled: boolean;
+  onChange: any;
+  onTouched: any;
+
+  constructor(@Self() ngModel: NgModel) { 
+    ngModel.valueAccessor = this;
+    this.tb = new FormControl({ value: '', disabled: this.disabled });
+    this.tb.valueChanges.subscribe(val => {
+      this.onChange(val);
+    });
+  }
+
+  writeValue(obj: any): void { this.tb.setValue(obj); }
+  registerOnChange(fn: any): void { this.onChange = fn; }
+  registerOnTouched(fn: any): void { this.onTouched = fn; }
+  setDisabledState?(isDisabled: boolean): void { this.isDisabled = isDisabled; }
+}
+```
+
+The important thing to remember is there are multiple ways to connect `ControlValueAccessor` methods with the textbox, an the fact that `NgModel` supports textbox.
+ 
 The following is an example of multi-select checkboxes of items and the value is the array of those selected items.
 ```typescript
 @Directive({
