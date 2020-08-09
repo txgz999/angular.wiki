@@ -197,7 +197,7 @@ In the following we develop a wrapper component to textbox that supports `ngMode
   selector: 'my-textbox',
   template: `
     <input [value]="value" (input)="onChange($event.target.value)" 
-      (blur)="onTouched()" [disabled]="isDisabled">
+      (focus)="onTouched()" [disabled]="isDisabled">
   `,
   providers: [{ 
     provide: NG_VALUE_ACCESSOR,
@@ -229,7 +229,7 @@ Since `NgModel` directive supports textbox, we can also connect `ControlValueAcc
   selector: 'my-textbox',
   template: `
     <input [(ngModel)]="value" (input)="onChange($event.target.value)" 
-      (blur)="onTouched()" [disabled]="isDisabled">
+      (focus)="onTouched()" [disabled]="isDisabled">
   `,
   providers: [{ 
     provide: NG_VALUE_ACCESSOR,
@@ -272,7 +272,7 @@ In order to use `NgModel` directive for a host, the host needs to have a compone
   selector: 'my-textbox',
   template: `
     <input [(ngModel)]="value" (input)="onChange($event.target.value)" 
-      (blur)="onTouched()" [disabled]="isDisabled">
+      (focus)="onTouched()" [disabled]="isDisabled">
   `
 })
 export class MyTextboxComponent implements ControlValueAccessor {
@@ -295,12 +295,12 @@ export class MyTextboxComponent implements ControlValueAccessor {
 The code above relies to the `input` method to detect value change inside the textbox and import the host of this change. An alternative more generic approach is to use the `ngModelChange` event brought by the `NgModel` directive, as follows:
 ```html
 <input [(ngModel)]="value" (onModelChange)="onChange(value)" 
-  (blur)="onTouched()" [disabled]="isDisabled">
+  (focus)="onTouched()" [disabled]="isDisabled">
 ```
 
 One more approach is to make the bound value as a get/set property, in this way we can detect its change and inform host:
 ```html
-<input [(ngModel)]="value" (blur)="onTouched()" [disabled]="isDisabled">
+<input [(ngModel)]="value" (focus)="onTouched()" [disabled]="isDisabled">
 ```
 ```typescript
 export class MyTextboxComponent implements ControlValueAccessor {
@@ -320,7 +320,7 @@ Instead of using the `NgModel` directive for the textbox, we can also use the re
 @Component({
   selector: 'my-textbox',
   template: `
-    <input [formControl]="tb" (blur)="onTouched()">
+    <input [formControl]="tb" (focus)="onTouched()">
   `
 })
 export class MyTextboxComponent implements ControlValueAccessor {
@@ -428,7 +428,7 @@ In the following we extend the `MyTextboxComponent` example above to support dat
 @Component({
   selector: 'my-textbox',
   template: `
-    <input [(ngModel)]="value" (input)="onChange($event.target.value)" (blur)="onTouched()" [disabled]="isDisabled" >
+    <input [(ngModel)]="value" (input)="onChange($event.target.value)" (focus)="onTouched()" [disabled]="isDisabled" >
   `
 })
 export class MyTextboxComponent implements ControlValueAccessor, Validator {
