@@ -1,4 +1,4 @@
-`NgModel` is a directive that supports two-way data binding for input, textarea and select elements. It’s selector is `ngModel`. It belongs to `FormsModule`, therefore remember to import this module from @angular/forms package first.
+`NgModel` is a directive that supports two-way data binding for input, textarea and select elements. It’s selector is `ngModel`. It belongs to `FormsModule`, therefore remember to import this module from @angular/forms package first. For details, see https://angular.io/api/forms/NgModel.
 
 ##### Text Box
 ```html
@@ -181,7 +181,7 @@ This directive can be applied to all those examples above except the last two, w
 
 ##### Control Value Accessor
 
-We now discuss how to extend the support of `NgModel` in custom components and directives
+We now discuss how to extend the support of `NgModel` in custom components and directives.
 
 `ngModel` is the selector of the `NgModel` directive provided in the forms API. The `control` property of this directive, of type `FormControl`, provides an object presentation of the host control that the directive applies to. So the two way binding is between the view (host control) and the `control` property of `NgModel` (model). `FormControl` is a first-class citizen in reactive forms, but sit behind the scene when we use `NgModel`. A control is an UI section that accepts user input, e.g. a textbox for user to enter data and a list of items for user to select. Such controls hold certain data, e.g. the context in a textbox and the selected items of a list. Only controls themselves know how to derive this value from UI, and user actions may change this value. A form normally contain multiple such controls. When a form is loaded, we want to pass data to these controls, so these controls can display the data we want to display, after user modify these data from UI, we want to get new values from these controls and save them. The form does not know how to get or set value for each control. The forms API provides an interface `ControlValueAccessor` that serves as the bridge between the view and the model. If a host control has component or directive that implements the `ControlValueAccessor` interface, then the form can get and set value for each control through this interface. Then the `NgModel` directive can be applied to this control to provide two-way data binding. 
 
@@ -219,9 +219,9 @@ export class MyTextboxComponent implements ControlValueAccessor {
 ```
 Then we can use the component like the following:
 ```html
-<my-textbox [(ngModel)]="myValue"></my-textbox>
+<my-textbox [(ngModel)]="myValue" [disabled]="myDisabled"></my-textbox>
 ```
-where `myValue` is a property of the component whose template contains the code above. When we set a value to `myValue`, the `writeValue` method would be called to give `MyTextboxComponent` the importunately to update the DOM element. We cannot make disable `MyTextboxComponent` through `myValue`, but we can do that via the `control` property of `NgModel`:
+where `myValue` is a property of the component whose template contains the code above. When we set a value to `myValue`, the `writeValue` method of the `MyTextboxComponent` would be called to give it the opportunity to update the DOM element. Also when we set a value boolean to `myDisabled`, the `setDisabledState` method of the `MyTextboxComponent` would be called to give it the opportunity to update the DOM element. The `control` property of the `NgModel` directive is of type  `FormControl`, and we can also set these two values from this property:
 ```html
 <my-textbox [(ngModel)]="myValue" #n="ngModel"></my-textbox>
 ```
@@ -260,6 +260,29 @@ export class MyTextboxComponent implements ControlValueAccessor {
   registerOnChange(fn: any): void { this.onChange = fn; }
   registerOnTouched(fn: any): void { this.onTouched = fn; }
   setDisabledState?(isDisabled: boolean): void { this.isDisabled = isDisabled; }
+}
+```
+
+The code above relies to the `input` method to detect value change inside the textbox and import the host of this change. An alternative more generic approach is to use the `ngModelChange` event brought by the `NgModel` directive, as follows:
+```html
+<input [(ngModel)]="value" (onModelChange)="onChange(value)" 
+  (blur)="onTouched()" [disabled]="isDisabled">
+```
+
+One more approach is to make the bound value as a get/set property, in this way we can detect its change and inform host:
+```html
+<input [(ngModel)]="value" (blur)="onTouched()" [disabled]="isDisabled">
+```
+```typescript
+export class MyTextboxComponent implements ControlValueAccessor {
+  _value: any;
+  get value() { return this._value; }
+  set value (v: any) {
+    if (this._value !== v) { this._value = v; this.onChange(v); }
+  }
+
+  writeValue(obj: any): void { this._value = obj; }
+  ...
 }
 ```
 
