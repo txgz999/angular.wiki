@@ -33,6 +33,8 @@ onSubmit() {
 }
 ```
 
+Notice that formGroup directive is not for form element only, it can be applied to other elements like div and table. In these situations, we cannot use `ngSubmit` anymore. We can handle the button click event, then in the event handler, maybe send data in Ajax way via HttpClient class.
+
 ###### form builder service
 The form builder service simplies the form group object creation
 ```typescript 
