@@ -80,4 +80,4 @@ We can also utilize the Bootstrap class to indicate invalid fields, see
 
 ##### markAllAsTouched
 
-Normally we don’t want to indicate a field is not valid, say a required filed is empty, before user touch it. We can include a checking of the `touched` property to in the display condition for validation message. But when user clicks the button to submit the form, then we need to show validation message even if the field has not been touched by the user. How can we achieve that? The trick is to call markAllAsTouched method at that time.
+Normally we don’t want to indicate a field is not valid, say a required filed is empty, before user touch it. We can include a checking of the `touched` property to in the display condition for validation message. But when user clicks the button to submit the form, then we need to show validation message even if the field has not been touched by the user. How can we achieve that? The trick is to call `markAllAsTouched` method at that time.
