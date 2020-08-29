@@ -421,7 +421,7 @@ showSelections() {
 
 ##### Control Value Validation
 
-`ngModel` does more than just two-way data binding, it also supports data validation. In order for use it for a host control, there need to be a component or directive associated with the host that provides the service for the NG_VALIDATORS token, or we can set explicit the `validator` for the `NgModel` instance.
+`ngModel` does more than just two-way data binding, it also supports data validation. In order to use it for a host control, there needs to be a component or directive associated with the host that provides the service for the NG_VALIDATORS token, or we can set explicit the `validator` for the `NgModel` instance.
 
 In the following we extend the `MyTextboxComponent` example above to support data validation.
 ```typescript
@@ -467,4 +467,6 @@ The `validate` method is called every time the value changes.
 ##### Resources
 * [ControlValueAccessor](https://angular.io/api/forms/ControlValueAccessor)
 * [Validating form input](https://angular.io/guide/form-validation)
-* Netanel Basal, [Angular Custom Form Controls Made Easy](https://netbasal.com/angular-custom-form-controls-made-easy-4f963341c8e2)  
+* Netanel Basal, 
+  * [Angular Custom Form Controls Made Easy](https://netbasal.com/angular-custom-form-controls-made-easy-4f963341c8e2)  
+  * [Adding Integrated Validation to Custom Form Controls in Angular](https://netbasal.com/adding-integrated-validation-to-custom-form-controls-in-angular-dc55e49639ae)
