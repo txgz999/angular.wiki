@@ -77,3 +77,7 @@ Based on these information, we can add visual error indication like the followin
 We can also utilize the Bootstrap class to indicate invalid fields, see
 * Tomasz Kula, [Attribute Directives ❤ Angular Forms](https://netbasal.com/attribute-directives-angular-forms-b40503643089)
 * https://stackoverflow.com/questions/44119219/angular-form-validation-and-bootstrap-styles.
+
+##### markAllAsTouched
+
+Normally we don’t want to indicate a field is not valid, say a required filed is empty, before user touch it. We can include a checking of the `touched` property to in the display condition for validation message. But when user clicks the button to submit the form, then we need to show validation message even if the field has not been touched by the user. How can we achieve that? The trick is to call markAllAsTouched method at that time.
