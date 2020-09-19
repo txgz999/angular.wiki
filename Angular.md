@@ -1,3 +1,9 @@
+##### Display JSON Object in Browser
+```html
+<pre>{{ data | json }}</pre>
+```
+see https://stackoverflow.com/questions/37308420/angular-2-pipe-that-transforms-json-object-to-pretty-printed-json.
+
 ##### HttpClient
 
 One place we would use Rxjs is making calls to backend services using `HttpClient`. The reason is such calls returns `Observable`, see https://angular.io/guide/http. This kind of observable might not be a typical observable we may imagine. When we play with Rxjs and create observables there, those observables might emit values from time to time, such as observable of click event, but http calls return data only once. This kind of behavior is still considered as observable, because we don’t know when data would come.
