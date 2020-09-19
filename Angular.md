@@ -1,4 +1,4 @@
-##### Display JSON Object in Browser
+##### Display JSON Object Content in Browser
 ```html
 <pre>{{ data | json }}</pre>
 ```
