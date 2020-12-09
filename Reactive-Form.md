@@ -23,7 +23,7 @@ nameForm = new FormGroup({
 </form>
 ```
 
-Form Group brings a `ngSubmit` event:
+The `ngSubmit` event is brought to every form once `FormsModule` is imported:
 ```html
 <form [formGroup]="nameForm" (ngSubmit)="onSubmit">
 ```
@@ -36,7 +36,7 @@ onSubmit() {
 Notice that formGroup directive is not for form element only, it can be applied to other elements like div and table. In these situations, we cannot use `ngSubmit` anymore. We can handle the button click event, then in the event handler, maybe send data in Ajax way via HttpClient class.
 
 ###### form builder service
-The form builder service simplies the form group object creation
+The form builder service simplifies the form group object creation:
 ```typescript 
 constructor(private fb: FormBuilder) {}
 
@@ -80,4 +80,4 @@ We can also utilize the Bootstrap class to indicate invalid fields, see
 
 ##### markAllAsTouched
 
-Normally we don’t want to indicate a field is not valid, say a required filed is empty, before user touch it. We can include a checking of the `touched` property to in the display condition for validation message. But when user clicks the button to submit the form, then we need to show validation message even if the field has not been touched by the user. How can we achieve that? The trick is to call `markAllAsTouched` method at that time.
+Normally we don’t want to show visual indication that a field is invalid, say a required filed is empty, until user touchs it. We can include a checking of the `touched` property to in the display condition for validation message. But when user clicks the button to submit the form, then we need to show validation message even if the field has not been touched by the user. How can we achieve that? The trick is to call `markAllAsTouched` method at that time.
