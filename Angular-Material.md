@@ -1,4 +1,4 @@
-##### Add filters to Material Tables
+##### Add filter to Table
 ```html
 <table mat-table
   [dataSource]="dataSource">
