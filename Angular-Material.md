@@ -67,9 +67,9 @@ In a sense, `filter` and `filterPredicate` are not absolute essential for suppor
 
 To display a dialog box, we need to have two components, the first one is the page that opens the dialog box, the second one is the component displayed inside the dialog box. I will call them page component and dialog component respectively.
 
-The dialog box does not include even the close button, which needs to be added in the dialog component. The dialog feature provides an `open` method to `MatDialog`, which can be injected to the constructor of the page component. Then the page can call this method and pass the dialog component to it as a parameter. So the dialog component needs to be an entry component. When we call this method, we get a `MatDialogRef` object back, and we can add a listener to its `afterClosed` method. The dialog component can get a `MaDialogRef` in its constructor, and calls its `close` method to close the dialog box.
+The dialog box does not include even the close button, which needs to be added in the dialog component. The dialog feature provides an `open` method to `MatDialog`, which can be injected to the constructor of the page component. Then the page can call this method and pass the dialog component to it as a parameter. So the dialog component needs to be an entry component. When we call this method, we get a `MatDialogRef` object back, and we can add a listener to its `afterClosed` method. The dialog component can get a `MatDialogRef` in its constructor, and calls its `close` method to close the dialog box.
 
-How can these two components exchange data? The `open` method accepts a `data` parameter, and that is the place page component passes data to the dialog component. Then thedialog component can inject a `MAT_DIALOG_DATA` to get the data passed from the page component.
+How can these two components exchange data? The `open` method accepts a `data` parameter, and that is the place page component passes data to the dialog component. Then the dialog component can inject a `MAT_DIALOG_DATA` to get the data passed from the page component.
 
 When the `close` method has one parameter. The dialog component can put the data here to pass to the page dialog. Then when `afterClosed` gets called, the parameter contains the data passed from the `close` method.
 
