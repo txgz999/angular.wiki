@@ -1,4 +1,6 @@
 ##### Table
+https://material.angular.io/components/table/overview
+
 * import `MatTableModule`, also import `MatSortModule`, `MatPaginatorModule` if we want to add sorting and paging feature, respectively
 
 ```html
@@ -16,10 +18,25 @@
 ```
 What does `let row` do? See https://stackoverflow.com/questions/59748312
 ```html
-<tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="toggleSelection(row)">
+  <tr mat-header-row *matHeaderRowDef="displayedFilterColumns"></tr>
 ```
 ```ts
 displayedColumns: string[] = ['position', 'name', 'weight', 'symbol'];
+```
+Most often we see the same array, `displayedColumns`, appear in both `mat-header-row` and `mat-row`, but that does not need to be always true. For example, we can add a second `mat-header-row` to display column-level filters, then its definitions might look like the following:
+```html
+  <ng-container matColumnDef="symbol_filter">
+    <th mat-header-cell *matHeaderCellDef> 
+      <input [(ngModel)]="filter.symbol" 
+          (ngModelChange)="applyFilter()" > 
+    </th>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedFilterColumns"></tr>
+```
+```ts
+filter = { position: '', name: '', weight: '', symbol: ''};
+displayedFilterColumns: string[] = ['position_filter', 'name_filter', 'weight_filter', 'symbol_filter'];
 ```
 
 ##### Add filter to Table
