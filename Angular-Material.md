@@ -18,6 +18,9 @@ What does `let row` do? See https://stackoverflow.com/questions/59748312
 ```html
 <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="toggleSelection(row)">
 ```
+```ts
+displayedColumns: string[] = ['position', 'name', 'weight', 'symbol'];
+```
 
 ##### Add filter to Table
 ```html
