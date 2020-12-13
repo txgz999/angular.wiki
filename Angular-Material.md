@@ -1,3 +1,25 @@
+##### Table
+* import `MatTableModule`, also import `MatSortModule`, `MatPaginatorModule` if we want to add sorting and paging feature, respectively
+
+```html
+<table mat-table [dataSource]="dataSource">
+  ...
+  <!-- Symbol Column -->
+  <ng-container matColumnDef="symbol">
+    <th mat-header-cell *matHeaderCellDef> Symbol </th>
+    <td mat-cell *matCellDef="let element"> {{element.symbol}} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+```
+What does `let row` do? See https://stackoverflow.com/questions/59748312
+```html
+<tr mat-row *matRowDef="let row; columns: displayedColumns;"
+    (click)="selection.toggle(row)">
+```
+
 ##### Add filter to Table
 ```html
 <table mat-table
