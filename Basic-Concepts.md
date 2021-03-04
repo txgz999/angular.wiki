@@ -58,7 +58,7 @@ Why can we have `routerLink` in the following template file app.component.html:
 <a routerLink="/">Home</a>
 ```
 That is because AppModule imports AppRoutingModule, which has RouterModule in its exports array, and thus be able to use all declarable classes in the declaration array of RouterModule, include the directive RouterLink (see https://angular.io/api/router/RouterLink):
-* RouterLink is in the declarations array of RouterModule
+* RouterLink is in the exports array of RouterModule
 * AppRoutingModule exports RouterModule
 * AppModule imports AppRoutingModule
 
