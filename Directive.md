@@ -18,13 +18,13 @@ export class RedDirective {
   }
 }
 ``` 
-This directive would be applied to elements like the following:
+This directive can be applied to elements like the following:
 ```html
 <p appRed>Hello World</p>
 ```
-and make its text to appear on red. We call the element that the directive applies to the **host** (or host DOM element) of the directive.
+and make its text to appear in red. We call the element that the directive applies to the **host** (or host DOM element) of the directive.
 
-Notice that the selector does not need to be unique, there can be multiple directives that apply to the same element. Most often, the selector of a directive is an attribute name. But it can instead be an element tag name. 
+Notice that the selector does not need to be unique, there can be multiple directives that apply to the same element. The selector of a directive can be either an attribute name or a tag name like the following
 ```typescript
 @Directive({
   selector: 'p'
@@ -35,34 +35,35 @@ export class RedDirective {
   }
 }
 ``` 
-In such situation, there is no need to alter template for applying this directive, and we cannot detect the existence of the directive by inspecting the element template:
+When the selector of the directive is a tag name, there is no need to alter template for applying this directive, and we cannot detect the existence of the directive by inspecting the element template:
 ```html
 <p>Hello World</p>
 ```
 
-For example, the `NgForm` directive applies to every form element, except those that has a `ngNoForm` attribute, as soon as we import `NgFormModule` in the app module since its selector is
+`NgForm` directive is such an example, it applies to every form element, except those having the `ngNoForm` attribute, as soon as we import `NgFormModule` in the app module since its selector is
 ```typescript
 @Directive({
   aselector: 'form:not([ngNoForm]):not([formGroup]),ngForm,ng-form,[ngForm]',
 })
 ```
 
-Selector can contain more than one items, and each item can contain both element tag and attribute name, for example
+Selector can contain more than one items, and each item can contain both tag and attribute names, for example
 ```typescript
-  selector: 'h3[appRed], h4'
+  selector: 'h3[appRed][appBold], h4'
 ```
 This directive would be applied to the following elements
 ```html
-<h3 appRed>Hello</h3>
+<h3 appRed appBold>Hello</h3>
 <h4>World</h4>
 ```
 but not to
 ```html
 <h3>Hello</h3>
+<h3 appRed>Hello</h3>
 ```
 For more details, see https://netbasal.com/angular-directive-selectors-can-do-more-than-you-think-7aefa4e6f30. According to https://angular.io/api/core/Directive, the selector supports CSS selector, although it seems to me it does not support CSS selectors like `div span[appColor]`.
 
-The example above can be implemented using Renderer2 class as well, and is the recommended approach, see https://www.digitalocean.com/community/tutorials/angular-using-renderer2
+The example above can be implemented using `Renderer2` class as well, which is the recommended approach, see https://www.digitalocean.com/community/tutorials/angular-using-renderer2
 > The Renderer2 class is an abstraction provided by Angular in the form of a service that allows to manipulate elements of your app without having to touch the DOM directly. This is the recommended approach because it then makes it easier to develop apps that can be rendered in environments that don’t have DOM access, like on the server, in a web worker or on native mobile.
 ```typescript
 @Directive({
@@ -90,7 +91,7 @@ export class BaconDirective {
 ```html
 <span>Bacon Test</span>
 ```
-Notice that the 'bacon' text is added before the element original text. The reason is 'bacon' is added at constructor and at that time the element has no child. If we want the 'bacon' to appear after the child sub-node (Bacon Test), call the same code in ngOnInit:
+Notice that the text 'bacon' is added before the element original text. The reason is 'bacon' is added at constructor and at that time the element has no child. If we want the 'bacon' to appear after the child sub-node (Bacon Test), call the same code in `ngOnInit`:
 ```typescript
 @Directive({
   selector: '[appBacon]'
@@ -106,9 +107,12 @@ export class BaconDirective implements OnInit {
 ```
 For more explanation, see https://stackoverflow.com/questions/56957907/how-to-append-after-last-child-element-with-angular-renderer2.
 
-Consider if the selector is a custom name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore this directive is kind like a component, except a component knows how to convert a template string to DOM element creation calls using `Renderer2` like code in this example. I will elaborate this comparison later.
+Consider the situation when the selector is a custom tag name like app-comp1, then this directive fills the inside of this tag with DOM elements created in the constructor. Therefore directives just like components can alter DOM tree. The difference is components know how to convert a template string to DOM element creation calls using `Renderer2`, similar to the code in this example. I will elaborate this comparison more later.
 
-An attribute directive can access host attribute values:
+Often we have the need to take some parameters when applying directive. We can set that either on different attributes of the host, or on the selector attribute. An attribute directive can access host attribute values:
+```html
+<p appColor color='Green'>Hello World</p>
+```
 ```typescript
 @Directive({
   selector: '[appColor]'
@@ -123,12 +127,10 @@ export class ColorDirective implements OnInit {
   }  
 }
 ```
+Notice the value of the property decorated by `Input` would not be available when the constructor is called, and therefore we access it in `ngOnInit`. We can also supply a value to the attribute specified in the directive selector:
 ```html
-<p appColor color='Green'>Hello World</p>
+<p appColor='Green'>Hello World</p>
 ```
-Notice the value of the property decorated by `Input` would not be available when the constructor is called, and therefore we access it in the `ngOnInit`.
-
-We can also supply a value to the attribute specified in the directive selector:
 ```typescript
 @Directive({
   selector: '[appColor]'
@@ -143,61 +145,34 @@ export class ColorDirective implements OnInit {
   }
 }
 ```
-```html
-<p appColor='Green'>Hello World</p>
-```
 
-The `Input` decorator maps host's attribute value to directive's property value. These two names don't need to be the same. We can map them as follows:
+The `Input` decorator maps host attribute value to directive property value. These two names don't have to be the same. We can map them as follows:
 ```typescript
-@Directive({
-  selector: '[appColor]'
-})
-export class ColorDirective implements OnInit {
-  @Input('color') color2;
-
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
-
-  ngOnInit(): void {
-    this.renderer.setStyle(this.el.nativeElement, 'color', this.color2);
-  }
-}
+@Input('color') color2;
 ```
  
 The `Input` decorator can also be applied to a property:
 ```typescript
-@Directive({
-  selector: '[appColor]'
-})
-export class ColorDirective implements OnInit {
-  color2: string;
+color2: string;
 
-  @Input()
-  set color(value: string) {
-    this.color2 = value;
-  }
-
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
-
-  ngOnInit(): void {
-    this.renderer.setStyle(this.el.nativeElement, 'color', this.color2);
-  }
+@Input()
+set color(value: string) {
+  this.color2 = value;
 }
 ```
 
-The `Input` decorator passes data from host to directive. There is also a `HostBinding` decorator which is like the opposite of the `Input` decorator. It passes data from directive to host, i.e. it maps the directive property value to host attribute value. For example, the following directive makes every hyperlink to be opened in new window:
+The `Input` decorator passes data from host to directive. There is also a `HostBinding` decorator that is like the opposite of the `Input` decorator. It binds host attribute value to directive property value. In other words, it passes data from directive to host, i.e. it maps the directive property value to host attribute value. For example, the following directive makes every hyperlink to be opened in new window:
 ```typescript
 @Directive({
   selector: 'a'
 })
 export class TargetDirective {
-  constructor() { }
-
   @HostBinding()
   target = '_blank';
 }
 ```
 
-Just like `HostBinding` which provides attribute value to the host from directive, there is also a `HosterListener` decorator which provides event handler to host from directive. The following example comes from https://itnext.io/using-renderer2-in-angular-8f80da6756f8:
+Just like `HostBinding` that provides attribute value to the host from directive, there is also a `HosterListener` decorator that provides event handler to host from directive. The following example comes from https://itnext.io/using-renderer2-in-angular-8f80da6756f8:
 ```typescript
 @Directive({
   selector: '[appAnimate]'
@@ -257,6 +232,35 @@ test;
 test2;
 ```
 
+Attribute directives can be used not only adding DOM elements, but also adding components. For example, it is really boring to add Material paginator in components, then associate it with a Material table in code. Instead we can make a Material table to have paginator automatically by adding a directive:
+```typescript
+@Directive({
+  selector: '[mat-table]'
+})
+export class PagedDirective implements AfterViewInit {
+  constructor(
+    private factory: ComponentFactoryResolver,
+    private vcRef: ViewContainerRef,
+    private table: MatTable<any>
+  ) { }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      if (this.table.dataSource instanceof MatTableDataSource) {
+        if (!this.table.dataSource.paginator) {
+          const factory = this.factory.resolveComponentFactory(MatPaginator);
+          const pager = this.vcRef.createComponent(factory);
+          pager.instance.pageSize = 5;
+          pager.instance.showFirstLastButtons = true;
+          this.table.dataSource.paginator = pager.instance;
+          this.vcRef.insert(pager.hostView);
+        }
+      }
+    }, 0);
+  }
+}
+```
+
 ##### Structural Directive
 Structural directives add or remove elements in DOM. Their names always start with an asterisk prefix, e.g. *ngIf.
 
@@ -268,7 +272,8 @@ The following example provides something similar to `ngIf`, found in https://www
 export class ShowDirective {
   constructor(private vc: ViewContainerRef, private tr: TemplateRef<any>) { }
 
-  @Input() set appShow(condition: boolean) {
+  @Input() 
+  set appShow(condition: boolean) {
     if (condition) {
       this.vc.createEmbeddedView(this.tr);
     }
@@ -282,7 +287,7 @@ export class ShowDirective {
 <p *appShow="false">Test My If</p>
 ```
 
-The asterisk makes the directive an structural directive. If we create an empty attribute directive and apply it to an element, that element is rendered as if the directive does not exists. But it we create an empty structural directive and apply it to an element, that element would not render anything. The reason is the element becomes a template when the structural directive applies to it, so the directive decides who to render it. The asterisk is mandatory, if we use the example above without the asterisk, we would get an error "No provider for TemplateRef".
+The asterisk makes the directive an structural directive. If we create an empty attribute directive and apply it to an element, that element is rendered as if the directive does not exist. But it we create an empty structural directive and apply it to an element, that element would not render anything. The reason is the element becomes a template when the structural directive applies to it, so the directive decides how to render it. The asterisk is mandatory, if we use the example above without the asterisk, we would get an error "No provider for TemplateRef".
 
 The following vanilla structural directive would render the element as if the directive does not exist.
 ```typescript
@@ -298,7 +303,7 @@ export class NoChangeDirective implements OnInit {
 }
 ```
 
-The following shows how to create a structural directive that mimics [*ngForOf](https://angular.io/api/common/NgForOf), from Adrian Fâciu, [Creating structural directives in Angular](https://medium.com/@adrianfaciu/creating-structural-directives-in-angular-ff17211c7b28):
+The following code shows how to create a structural directive that mimics [*ngForOf](https://angular.io/api/common/NgForOf), from Adrian Fâciu, [Creating structural directives in Angular](https://medium.com/@adrianfaciu/creating-structural-directives-in-angular-ff17211c7b28):
 ```typescript
 @Directive({
   selector: '[appLoop]'
@@ -324,7 +329,7 @@ export class LoopDirective implements OnChanges {
 ```
 
 ##### Component vs Directive
-Let's continue our discussion about regarding the similarity between directive and component. Let's create a 'bacon' directive:
+Let's continue our discussion regarding the similarity between directive and component. Let's create a 'bacon' directive:
 ```typescript
 @Directive({
   selector: 'app-bacon'
@@ -351,7 +356,7 @@ Next we create a component that does basically the same thing:
 export class BaconComponent {}
 ```
 
-One big difference between this two approaches is `Renderer2` does not initiate components and directives that apply to elements it creates. So if we create a custom element say with `app-comp1` tag this way, it just render nothing even when there exisets a component that applies to this tag name. Similarly if we create a html element this way, those directives that suppose to apply to this element, say set font color, would do nothing. For details, see https://stackoverflow.com/questions/54453661/angular-6-renderer-2-rendering-custom-components-using-renderer2-is-not-work. That being that, we can create component in directive and then add it to the DOM tree, as explained in https://stackoverflow.com/questions/38093727/angular2-insert-a-dynamic-component-as-child-of-a-container-in-the-dom:
+One big difference between this two approaches is `Renderer2` does not initiate components and directives that apply to elements it creates. So if we create a custom element say with `app-comp1` tag this way, it just render nothing even when there exists a component that applies to this tag name. Similarly if we create a html element this way, those directives that suppose to apply to this element, say set font color, would do nothing. For details, see https://stackoverflow.com/questions/54453661/angular-6-renderer-2-rendering-custom-components-using-renderer2-is-not-work. That being that, we can create component dynamically using directive and then add it to the DOM tree, as explained in https://stackoverflow.com/questions/38093727/angular2-insert-a-dynamic-component-as-child-of-a-container-in-the-dom:
 ```typescript
 // Assume there is a component Comp2Component with selector app-comp2
 @Directive({
@@ -370,20 +375,20 @@ export class D1Directive implements AfterViewInit{
     const factory = this.cfResolver.resolveComponentFactory(Comp2Component);
     const comp2 = this.vcRef.createComponent(factory);
     this.renderer.appendChild(this.elementRef.nativeElement, comp2.location.nativeElement);
-    // or (elementRef.nativeElement and vcRef.element.nativeElement are the same object)
+    // elementRef.nativeElement and vcRef.element.nativeElement refer to the same object
     const comp2a = this.vcRef.createComponent(factory);
     this.renderer.appendChild(this.vcRef.element.nativeElement, comp2a.location.nativeElement);
   }  
 }
-// Notice that we need to add Comp2Component to the entryComponents list for CLI before 10
+// Notice that we need to add Comp2Component to the `entryComponents` list for CLI version older than 10
 // If there are directives apply to app-comp2, their instances are created automatically
 ```
 
-It is possible that there are multiple components and directives match one DOM node via their selectors. Angular requires each DOM node can be matched by one component. For example, if the selector of first component is `app-comp1` and the one of the second component is `[test]`. Then the following node is not allowed
+Just like directives, the selector of components can be either tag name or attribute name. It is possible that there are multiple components and directives match one DOM node via their selectors. Angular requires each DOM node can be matched by only one component. For example, if the selector of first component is `app-comp1` and the one of the second component is `[test]`. Then the following node is not allowed
 ```html
 <app-comp1 test></app-comp1>
 ```
-Otherwise we would get an runtime error: `Multiple components match node with tagname app-comp1`.
+Otherwise we would get an runtime error: `Multiple components match node with tagname app-comp1`. Most often the selector of components is tag name, thus the error above would not appear as long as the selector of each component is a distinct tag name.
 
 It is possible a DOM node matches with one component and several directives. Within one component/directive, we are able to find other component/directives that match the same node via DI, see https://stackoverflow.com/questions/46014761/how-to-access-host-component-from-directive. For example, we can have the following two directives 
 ```typescript
@@ -443,7 +448,7 @@ Secondly, if the component/directive instance we ask DI to find does not exist, 
   constructor(@Optional() d2: D2Directive) { 
 ``` 
 
-The example in https://angular.io/api/core/HostBinding shows how to create a custom directive that references Angular’s [`NgModel`](https://angular.io/api/forms/NgModel) directive. It adds some CSS class to the host element based on properties of `NgModel`. In a way it behaves like an extension to `NgModel`.
+An example in https://angular.io/api/core/HostBinding shows how to create a custom directive that references Angular’s [`NgModel`](https://angular.io/api/forms/NgModel) directive. It adds some CSS class to the host element based on properties of `NgModel`. In a way it behaves like an extension to `NgModel`.
 
 Most often, components match element tag name and directives match attribute name, and also often each component has its dedicated element tag name. But these are just conventions. It is possible components match attribute name and directive match element tag name. Since element matching is based on selector of components/directives, it is easy to understand components and directives are in the same position when applying to a DOM element. We saw the use of `HostBinding` and `HostListener` for directives before, these decorators can also be used for components, since the element that components/directives apply to is the host to both the components and the directives. 
 
@@ -458,8 +463,6 @@ Most often, components match element tag name and directives match attribute nam
   `
 })
 export class Comp1Component {
-  constructor() { }
-
   @Output() 
   Yes = new EventEmitter();
 
@@ -486,8 +489,6 @@ Then I have a directive that applies to the same host, and listens to this custo
   selector: 'app-comp1'
 })
 export class D1Directive {
-  constructor() { }
-
   @HostListener('Yes')
   Yes() { console.log ('Check Passed'); }
 }
@@ -500,7 +501,7 @@ We call the following a DOM element, where `t` is called a tag,  and `a` is call
 ```
 If the tag `t` is a native html tag (e.g. div), then we call this DOM element a html element.
 
-Sometimes we might call that `a` a directive, which is wrong. It is just an attribute. It changes the rendering of the element only if there is a directive whose selector matches this attribute. We cannot tell the name of the directive from the element markup, and we cannot even tell if a directive exists from that. The directive is a function defined else where, it is applied to selected elements based on the criteria set in its selector.
+Sometimes we might call that `a` a directive, which is wrong. It is just an attribute. It changes the rendering of the element only if there is a directive whose selector matches this attribute. We cannot tell the name of the directive from the element markup, and we cannot even tell if such a directive exists from that. The directive is a function defined else where, it is applied to selected elements based on the criteria set in its selector.
 
 ##### Resources
 * Christian Janker, [Having fun with Structural Directives in Angular](https://medium.com/angular-in-depth/having-fun-with-structural-directives-in-angular-69b4d229ad93)
