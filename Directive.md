@@ -287,7 +287,7 @@ export class ShowDirective {
 <p *appShow="false">Test My If</p>
 ```
 
-The asterisk makes the directive an structural directive. If we create an empty attribute directive and apply it to an element, that element is rendered as if the directive does not exist. But it we create an empty structural directive and apply it to an element, that element would not render anything. The reason is the element becomes a template when the structural directive applies to it, so the directive decides how to render it. The asterisk is mandatory, if we use the example above without the asterisk, we would get an error "No provider for TemplateRef".
+The asterisk makes the directive a structural directive. If we create an empty attribute directive and apply it to an element, that element is rendered as if the directive does not exist. But it we create an empty structural directive and apply it to an element, that element would not render anything. The reason is the element becomes a template when the structural directive applies to it, so the directive decides how to render it. The asterisk is mandatory, if we use the example above without the asterisk, we would get an error "No provider for TemplateRef".
 
 The following vanilla structural directive would render the element as if the directive does not exist.
 ```typescript
